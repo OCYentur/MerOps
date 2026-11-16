@@ -1,0 +1,15 @@
+services:
+  agent:
+    build: .
+    image: merops-agent
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8080:8080"
+    volumes:
+      - agent-data:/app/data
+    command: ["python", "-m", "agent.main", "web"]
+
+volumes:
+  agent-data:

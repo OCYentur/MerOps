@@ -1,0 +1,194 @@
+{
+  "currency_note": "All prices are list prices in USD and exclude VAT and shipping.",
+  "products": [
+    {
+      "id": "PRD-1001",
+      "name": "Meridian Espresso Machine E1",
+      "category": "coffee-machines",
+      "price": 1299.0,
+      "currency": "USD",
+      "stock": 12,
+      "description": "Single-boiler espresso machine with PID temperature control, steam wand and a 58mm portafilter. Suitable for a small office or home bar.",
+      "tags": ["espresso", "coffee", "office", "single boiler", "pid"],
+      "attributes": {
+        "boiler": "single 1400W stainless steel",
+        "pump": "vibration pump, 9 bar",
+        "tank": "2.1 L removable",
+        "warmup_minutes": 6,
+        "warranty_months": 24,
+        "dimensions_cm": "32 x 38 x 40",
+        "weight_kg": 14.2
+      }
+    },
+    {
+      "id": "PRD-1002",
+      "name": "Meridian Espresso Machine E2 Pro",
+      "category": "coffee-machines",
+      "price": 2499.0,
+      "currency": "USD",
+      "stock": 5,
+      "description": "Dual-boiler prosumer espresso machine with saturated group head, PID on both boilers and a rotary pump. Designed for a busy office kitchen.",
+      "tags": ["espresso", "coffee", "office", "dual boiler", "pro", "rotary pump"],
+      "attributes": {
+        "boiler": "dual 1400W + 1400W",
+        "pump": "rotary, 12 bar",
+        "tank": "3.8 L, plumbed option",
+        "warmup_minutes": 12,
+        "warranty_months": 36,
+        "dimensions_cm": "46 x 50 x 48",
+        "weight_kg": 29.5
+      }
+    },
+    {
+      "id": "PRD-1003",
+      "name": "Meridian Filter Coffee Brewer B1",
+      "category": "coffee-machines",
+      "price": 249.0,
+      "currency": "USD",
+      "stock": 34,
+      "description": "Batch filter brewer for up to 12 cups with a timer and a stainless steel carafe.",
+      "tags": ["filter", "coffee", "office", "brewer"],
+      "attributes": {
+        "capacity_cups": 12,
+        "warranty_months": 12,
+        "power_w": 900,
+        "weight_kg": 3.1
+      }
+    },
+    {
+      "id": "PRD-2001",
+      "name": "Burr Grinder G5",
+      "category": "grinders",
+      "price": 429.0,
+      "currency": "USD",
+      "stock": 21,
+      "description": "Conical burr grinder with 40 grind settings, timed dosing and a low-noise motor.",
+      "tags": ["grinder", "burr", "coffee", "espresso"],
+      "attributes": {
+        "burr": "48mm conical",
+        "settings": 40,
+        "hopper_l": 0.35,
+        "warranty_months": 24,
+        "noise_db": 68
+      }
+    },
+    {
+      "id": "PRD-2002",
+      "name": "Hand Grinder H2",
+      "category": "grinders",
+      "price": 89.0,
+      "currency": "USD",
+      "stock": 76,
+      "description": "Stainless steel hand grinder for filter and immersion brews.",
+      "tags": ["grinder", "hand", "coffee", "travel"],
+      "attributes": {
+        "burr": "38mm conical",
+        "settings": 18,
+        "warranty_months": 12,
+        "weight_kg": 0.6
+      }
+    },
+    {
+      "id": "PRD-3001",
+      "name": "Scale & Timer S1",
+      "category": "accessories",
+      "price": 129.0,
+      "currency": "USD",
+      "stock": 44,
+      "description": "Brew scale with a built-in timer, 0.1g precision and a silicone mat.",
+      "tags": ["scale", "accessory", "coffee", "espresso"],
+      "attributes": {
+        "capacity_g": 3000,
+        "precision_g": 0.1,
+        "warranty_months": 12
+      }
+    },
+    {
+      "id": "PRD-3002",
+      "name": "Milk Pitcher & Tamper Kit",
+      "category": "accessories",
+      "price": 59.0,
+      "currency": "USD",
+      "stock": 58,
+      "description": "600ml stainless steel milk pitcher with a matching 58mm tamper.",
+      "tags": ["accessory", "pitcher", "tamper", "espresso"],
+      "attributes": {
+        "capacity_ml": 600,
+        "material": "304 stainless steel"
+      }
+    },
+    {
+      "id": "PRD-4001",
+      "name": "Desk Speaker Pair D3",
+      "category": "audio",
+      "price": 349.0,
+      "currency": "USD",
+      "stock": 18,
+      "description": "Active desktop speakers with USB-C and Bluetooth 5.3, 2x20W.",
+      "tags": ["audio", "speaker", "desk", "bluetooth"],
+      "attributes": {
+        "power_w": 40,
+        "connection": "USB-C, Bluetooth 5.3, 3.5mm",
+        "warranty_months": 24
+      }
+    },
+    {
+      "id": "PRD-4002",
+      "name": "Conference Microphone M2",
+      "category": "audio",
+      "price": 199.0,
+      "currency": "USD",
+      "stock": 26,
+      "description": "Cardioid USB microphone with a mute button and a zero-latency monitor port.",
+      "tags": ["audio", "microphone", "usb", "meeting"],
+      "attributes": {
+        "pattern": "cardioid",
+        "connection": "USB-C",
+        "warranty_months": 24
+      }
+    },
+    {
+      "id": "PRD-5001",
+      "name": "Service Plan - Coffee (12 months)",
+      "category": "services",
+      "price": 179.0,
+      "currency": "USD",
+      "stock": 999,
+      "description": "Annual service plan covering one espresso machine: two preventive maintenance visits and unlimited repair labour.",
+      "tags": ["service", "plan", "warranty", "coffee"],
+      "attributes": {
+        "visits_per_year": 2,
+        "covers": "labour and parts on listed models"
+      }
+    },
+    {
+      "id": "PRD-5002",
+      "name": "Onboarding Workshop (half day)",
+      "category": "services",
+      "price": 450.0,
+      "currency": "USD",
+      "stock": 12,
+      "description": "Half-day on-site workshop covering espresso basics, dial-in and milk texturing, for up to 8 people.",
+      "tags": ["service", "training", "workshop", "coffee"],
+      "attributes": {
+        "duration_hours": 4,
+        "max_people": 8,
+        "location": "customer site"
+      }
+    },
+    {
+      "id": "PRD-5003",
+      "name": "Maintenance Visit (single)",
+      "category": "services",
+      "price": 95.0,
+      "currency": "USD",
+      "stock": 999,
+      "description": "Single preventive maintenance visit for one machine, including descaling and gasket replacement.",
+      "tags": ["service", "maintenance", "visit"],
+      "attributes": {
+        "duration_hours": 1.5,
+        "includes": "descale, gasket, calibration"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Secrets: never commit a real environment file.
+# Keep .env.example - it holds no secrets and is the template users copy.
+.env
+.env.*
+!.env.example
+
+.venv/
+__pycache__/
+*.pyc
+data/*.sqlite
+data/*.sqlite-journal
+data/*.sqlite-wal
+data/*.sqlite-shm
+data/google_token.json
+data/gmail_stub.json
+data/calendar_stub.json
+data/data/
+data/outbox/
+.pytest_cache/
