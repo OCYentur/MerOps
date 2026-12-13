@@ -1,0 +1,46 @@
+pipeline:
+  id: pipeline_OCYentur_MerOps_build_2059
+  name: pipeline_OCYentur_MerOps_build_2059
+  stages:
+    - name: Build and Test
+      id: build_and_test
+      runtime: cloud
+      platform:
+        os: linux
+        arch: amd64
+      clone:
+        enabled: true
+      cache:
+        enabled: true
+      steps:
+        - name: Setup Python and Install Dependencies
+          id: setup_python
+          run:
+            shell: bash
+            script: |-
+              cd MerOpsAgent
+              sudo apt-get update -qq
+              sudo apt-get install -y -qq python3.12 python3.12-venv python3.12-dev
+              python3.12 -m venv .venv
+              source .venv/bin/activate
+              python --version
+              pip install --upgrade pip
+              pip install -e ".[dev]"
+        - name: Run Tests
+          id: run_tests
+          run:
+            shell: bash
+            script: |-
+              cd MerOpsAgent
+              source .venv/bin/activate
+              export CI=true
+              export PYTHONUNBUFFERED=1
+              export PYTHONDONTWRITEBYTECODE=1
+              mkdir -p .harness/reports
+              pytest --junitxml=.harness/reports/junit.xml tests/
+            report:
+              type: junit
+              paths:
+                - MerOpsAgent/.harness/reports/junit.xml
+  tags:
+    onboarding: "true"
