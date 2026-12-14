@@ -14,8 +14,17 @@ class CliChannel(Channel):
 
     name = "cli"
 
-    def __init__(self, agent: Any, store: Any, settings: Settings, approvals: Any = None) -> None:
-        super().__init__(agent, store, settings, approvals)
+    def __init__(
+        self,
+        agent: Any,
+        store: Any,
+        settings: Settings,
+        approvals: Any = None,
+        failure_log: Any = None,
+        customers: Any = None,
+        notifier: Any = None,
+    ) -> None:
+        super().__init__(agent, store, settings, approvals, failure_log, customers, notifier)
         self.user_id = "local"
 
     # -- approval --------------------------------------------------------
@@ -61,3 +70,4 @@ class CliChannel(Channel):
                 self.run_once(line)
             except Exception as exc:  # noqa: BLE001 - keep the REPL alive
                 print(f"error: {exc}", file=sys.stderr)
+                self.report(exc)

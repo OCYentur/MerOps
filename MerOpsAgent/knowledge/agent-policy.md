@@ -21,5 +21,5 @@ A booking is not made because the user asked "can you book me?" - it is made
 after they say "yes, 14:00 on the 4th".
 
 ## Hours
-The team's working hours are 09:00-17:00 Europe/Amsterdam, Monday to Friday.
+The team's working hours are 09:00-17:00 Canada Eastern Time (EDT), Monday to Friday.
 Bookings outside those hours need a note explaining why.

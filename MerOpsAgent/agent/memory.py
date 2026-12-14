@@ -17,6 +17,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from . import db
+
 MAX_OBSERVATION_CHARS = 4000
 
 
@@ -55,24 +57,25 @@ class SessionStore:
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._local = threading.local()
         self._init_lock = threading.RLock()  # reentrant: _connect() locks it too
-        self._connections: list[sqlite3.Connection] = []
         with self._init_lock:
             conn = self._connect()
             conn.executescript(_SCHEMA)
             conn.commit()
+            self._migrate(conn)
         atexit.register(self.close)
 
+    def _migrate(self, conn: sqlite3.Connection) -> None:
+        """Add columns that later versions need, without breaking old databases."""
+        columns = {
+            row["name"]
+            for row in conn.execute("PRAGMA table_info(sessions)").fetchall()
+        }
+        if "customer_id" not in columns:
+            conn.execute("ALTER TABLE sessions ADD COLUMN customer_id TEXT")
+            conn.commit()
+
     def _connect(self) -> sqlite3.Connection:
-        conn = getattr(self._local, "conn", None)
-        if conn is None:
-            conn = sqlite3.connect(self.db_path, timeout=15, isolation_level=None)
-            conn.row_factory = sqlite3.Row
-            conn.execute("PRAGMA journal_mode=WAL")
-            conn.execute("PRAGMA foreign_keys=ON")
-            self._local.conn = conn
-            with self._init_lock:
-                self._connections.append(conn)
-        return conn
+        return db.connect(self.db_path)
 
     # -- sessions --------------------------------------------------------
     def session_id_for(self, channel: str, user_id: str) -> str:
@@ -91,6 +94,19 @@ class SessionStore:
             (session_id, channel, user_id, _now(), _now()),
         )
         return session_id
+
+    def set_customer(self, session_id: str, customer_id: str) -> None:
+        """Link a session to the customer record it belongs to."""
+        self._connect().execute(
+            "UPDATE sessions SET customer_id = ? WHERE id = ?", (customer_id, session_id)
+        )
+
+    def sessions_for_customer(self, customer_id: str) -> list[str]:
+        rows = self._connect().execute(
+            "SELECT id FROM sessions WHERE customer_id = ? ORDER BY updated_at DESC",
+            (customer_id,),
+        ).fetchall()
+        return [str(row["id"]) for row in rows]
 
     def touch(self, session_id: str) -> None:
         self._connect().execute(
@@ -170,16 +186,8 @@ class SessionStore:
         return messages
 
     def close(self) -> None:
-        """Close every connection (needed to release the file on Windows)."""
-        with self._init_lock:
-            connections = list(self._connections)
-            self._connections.clear()
-        for conn in connections:
-            try:
-                conn.close()
-            except Exception:  # noqa: BLE001
-                pass
-        self._local = threading.local()
+        """Close the shared connections (needed to release the file on Windows)."""
+        db.close_all(self.db_path)
 
     def append_turn(self, session_id: str, user_message: str, result: Any) -> None:
         """Persist a user turn plus the assistant's reply and tool calls."""

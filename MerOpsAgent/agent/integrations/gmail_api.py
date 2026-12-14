@@ -18,6 +18,7 @@ from email.utils import format_datetime, parsedate_to_datetime
 from pathlib import Path
 from typing import Any
 
+from ..emailutil import sanitize_address, sanitize_header, sanitize_subject
 from .google_oauth import GoogleAuth
 from .http import request_json
 
@@ -157,15 +158,31 @@ class RealGmailClient(MailClient):
         in_reply_to: str = "",
         thread_id: str = "",
     ) -> dict[str, Any]:
+        # The model supplies these values, so they are untrusted: a newline in
+        # a subject or address would make the mail library raise.
+        recipients = [address.strip() for address in to.split(",") if address.strip()]
+        if not recipients:
+            raise ValueError("at least one recipient is required")
+        cc_list = [address.strip() for address in cc.split(",") if address.strip()]
+
+        clean_to = sanitize_address(", ".join(recipients))
+        clean_cc = sanitize_address(", ".join(cc_list))
+        clean_subject = sanitize_subject(subject)
+        clean_in_reply_to = sanitize_header(in_reply_to)
+        if not clean_to:
+            raise ValueError("at least one valid recipient is required")
+        if not clean_subject:
+            raise ValueError("subject is required")
+
         message = EmailMessage()
-        message["To"] = to
-        if cc:
-            message["Cc"] = ", ".join(cc)
-        message["Subject"] = subject
+        message["To"] = clean_to
+        if clean_cc:
+            message["Cc"] = clean_cc
+        message["Subject"] = clean_subject
         message.set_content(body)
-        if in_reply_to:
-            message["In-Reply-To"] = in_reply_to
-            message["References"] = in_reply_to
+        if clean_in_reply_to:
+            message["In-Reply-To"] = clean_in_reply_to
+            message["References"] = clean_in_reply_to
         message["Date"] = format_datetime(datetime.now(timezone.utc))
 
         raw = base64.urlsafe_b64encode(message.as_bytes()).decode("ascii")
@@ -178,8 +195,8 @@ class RealGmailClient(MailClient):
         return {
             "id": response.get("id"),
             "thread_id": response.get("threadId"),
-            "to": to,
-            "subject": subject,
+            "to": clean_to,
+            "subject": clean_subject,
             "backend": self.backend,
         }
 
@@ -273,14 +290,20 @@ class StubGmailClient(MailClient):
         in_reply_to: str = "",
         thread_id: str = "",
     ) -> dict[str, Any]:
+        # Same sanitising as the real client, so local and live behave alike.
+        clean_to = sanitize_address(to)
+        clean_subject = sanitize_subject(subject)
+        clean_cc = sanitize_address(", ".join(cc or []))
+        clean_in_reply_to = sanitize_header(in_reply_to)
+
         record = {
             "id": f"stub_{uuid.uuid4().hex[:12]}",
             "thread_id": thread_id or f"stub_thread_{uuid.uuid4().hex[:8]}",
-            "to": to,
-            "cc": cc or [],
-            "subject": subject,
+            "to": clean_to,
+            "cc": clean_cc,
+            "subject": clean_subject,
             "body": body,
-            "in_reply_to": in_reply_to,
+            "in_reply_to": clean_in_reply_to,
             "date": datetime.now(timezone.utc).isoformat(),
         }
         with self._lock:

@@ -84,6 +84,7 @@ class Settings:
 
     # Agent
     agent_name: str = "MerOps Assistant"
+    company_name: str = "MerOps Company"
     timezone: str = "UTC"
     sandbox_roots: list[str] = field(default_factory=lambda: ["knowledge", "data"])
     max_steps: int = 14
@@ -91,9 +92,14 @@ class Settings:
     max_session_turns: int = 24
     require_approval: bool = False
 
+    # Support: where a problem report is mailed, and how often.
+    support_email: str = ""
+    support_rate_limit_seconds: int = 300
+
     # Storage
     project_root: Path = PROJECT_ROOT
     db_path: Path = PROJECT_ROOT / "data" / "agent.sqlite"
+    failure_log_path: Path = PROJECT_ROOT / "data" / "failures.jsonl"
 
     # Integrations
     catalog_path: Path = PROJECT_ROOT / "data" / "catalog.json"
@@ -139,14 +145,18 @@ def load_settings() -> Settings:
         llm_timeout=env_float("LLM_TIMEOUT_SECONDS", 60.0),
         llm_temperature=env_float("LLM_TEMPERATURE", 0.0),
         agent_name=env("AGENT_NAME", "MerOps Assistant"),
+        company_name=env("AGENT_COMPANY_NAME", "MerOps Company"),
         timezone=env("AGENT_TIMEZONE", "UTC"),
         sandbox_roots=env_list("AGENT_SANDBOX_ROOTS", "knowledge;data"),
         max_steps=env_int("AGENT_MAX_STEPS", 14),
         max_tool_output_chars=env_int("AGENT_MAX_TOOL_OUTPUT_CHARS", 4000),
         max_session_turns=env_int("AGENT_MAX_SESSIONS_TURNS", 24),
         require_approval=env_bool("AGENT_REQUIRE_APPROVAL", False),
+        support_email=env("AGENT_SUPPORT_EMAIL"),
+        support_rate_limit_seconds=env_int("AGENT_SUPPORT_RATE_LIMIT_SECONDS", 300),
         project_root=PROJECT_ROOT,
         db_path=env_path("AGENT_DB_PATH", "data/agent.sqlite"),
+        failure_log_path=env_path("AGENT_FAILURE_LOG_PATH", "data/failures.jsonl"),
         catalog_path=env_path("CATALOG_PATH", "data/catalog.json"),
         google_token_path=env_path("GOOGLE_TOKEN_PATH", "data/google_token.json"),
         google_client_id=env("GOOGLE_CLIENT_ID"),

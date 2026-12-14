@@ -33,6 +33,8 @@ def register_catalog_tools(registry: ToolRegistry, clients: Clients, settings: S
             "count": len(results),
             "products": results,
             "categories": catalog.categories(),
+            "currency_note": catalog.currency_note
+            or "all catalog prices are in the currency given in price_display",
         }
 
     def get_product(product_id: str) -> dict[str, Any]:

@@ -6,7 +6,11 @@ levels and technical attributes. Search it with `search_products` and read
 one item with `get_product`.
 
 ## Prices
-- All list prices are in USD and exclude VAT and shipping.
+- The currency is whatever the catalog says for that product. Use the
+  `price_display` field (or `currency`) from `search_products` / `get_product`
+  verbatim - never a currency you assume. Do not name a currency here; the
+  catalog is the single source of truth and it can change.
+- List prices exclude VAT and shipping.
 - A quotation is valid for 30 days.
 - Standard discount for a new customer: up to 10%. Above 10% needs a human.
 

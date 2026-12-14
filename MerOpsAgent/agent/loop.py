@@ -10,8 +10,10 @@ import json
 from dataclasses import dataclass, field
 from typing import Any, Callable, Sequence
 
+from .context import get_turn_context
 from .llm import LLMError, LLMReply
 from .prompts import build_system_prompt
+from .support import AGENT_ERROR, MODEL_ERROR, SupportNotifier
 from .tools import Tool, ToolCall, ToolEnvelope, ToolRegistry
 
 Tracer = Callable[[str, dict[str, Any]], None]
@@ -36,11 +38,17 @@ class AgentResult:
     tool_calls: list[dict[str, Any]] = field(default_factory=list)
     history: list[dict[str, Any]] = field(default_factory=list)
     stopped_reason: str = "completed"
+    error: str = ""
     usage: dict[str, Any] = field(default_factory=dict)
 
     @property
     def tools_used(self) -> list[str]:
         return [c["name"] for c in self.tool_calls]
+
+    @property
+    def ok(self) -> bool:
+        """True when the model finished the turn and produced an answer."""
+        return self.stopped_reason == "completed" and bool(self.output.strip())
 
 
 def _truncate(text: str, limit: int) -> str:
@@ -85,6 +93,7 @@ class Agent:
         config: AgentConfig | None = None,
         confirm_fn: Callable[[Tool, dict[str, Any], str], bool] | None = None,
         tracer: Tracer | None = None,
+        notifier: SupportNotifier | None = None,
     ) -> None:
         self.llm = llm
         self.registry = registry
@@ -92,6 +101,7 @@ class Agent:
         self.config = config or AgentConfig()
         self.confirm_fn = confirm_fn
         self.tracer = tracer
+        self.notifier = notifier
         self._current_user_text = ""
 
     # -- tracing ---------------------------------------------------------
@@ -174,7 +184,13 @@ class Agent:
 
     # -- main loop -------------------------------------------------------
     def run(self, user_input: str, history: Sequence[dict[str, Any]] | None = None) -> AgentResult:
-        """Run one user turn to completion."""
+        """Run one user turn to completion.
+
+        A model that cannot be reached (an expired token plan, a prompt the
+        provider refuses) and an unexpected crash are both reported to the
+        support address. The report is sent from here rather than from the
+        channel so that it happens even when the agent is driven directly.
+        """
         self._current_user_text = user_input
         messages: list[dict[str, Any]] = [{"role": "system", "content": self.system_prompt}]
         messages.extend(_as_message_dict(m) for m in self._trim_history(history or []))
@@ -183,77 +199,104 @@ class Agent:
         result = AgentResult(output="")
         usage: dict[str, Any] = {}
 
-        for step in range(1, self.config.max_steps + 1):
-            result.steps = step
-            self._trace("llm_request", {"step": step, "messages": len(messages)})
+        try:
+            for step in range(1, self.config.max_steps + 1):
+                result.steps = step
+                self._trace("llm_request", {"step": step, "messages": len(messages)})
 
-            try:
-                reply: LLMReply = self.llm.chat(messages, self.registry.schemas())
-            except LLMError as exc:
-                result.output = f"The assistant could not reach its model backend: {exc}"
-                result.stopped_reason = "llm_error"
-                self._trace("llm_error", {"step": step, "error": str(exc)})
-                break
+                try:
+                    reply: LLMReply = self.llm.chat(messages, self.registry.schemas())
+                except LLMError as exc:
+                    result.output = ""
+                    result.error = str(exc)
+                    result.stopped_reason = "llm_error"
+                    self._trace("llm_error", {"step": step, "error": str(exc)})
+                    self._report(exc, category=MODEL_ERROR)
+                    break
 
-            usage = reply.usage or usage
-            self._trace(
-                "llm_reply",
-                {
-                    "step": step,
-                    "output": reply.output,
-                    "tool_calls": [c.name for c in reply.tool_calls],
-                    "finish_reason": reply.finish_reason,
-                },
-            )
+                usage = reply.usage or usage
+                self._trace(
+                    "llm_reply",
+                    {
+                        "step": step,
+                        "output": reply.output,
+                        "tool_calls": [c.name for c in reply.tool_calls],
+                        "finish_reason": reply.finish_reason,
+                    },
+                )
 
-            if not reply.tool_calls:
-                result.output = reply.output.strip()
-                result.stopped_reason = "completed"
-                messages.append({"role": "assistant", "content": reply.output})
-                break
+                if not reply.tool_calls:
+                    result.output = reply.output.strip()
+                    result.stopped_reason = "completed"
+                    if not result.output:
+                        result.error = "the model returned an empty answer"
+                    messages.append({"role": "assistant", "content": reply.output})
+                    break
 
-            assistant_message: dict[str, Any] = {"role": "assistant", "content": reply.output or ""}
-            assistant_message["tool_calls"] = [
-                {
-                    "id": call.id,
-                    "type": "function",
-                    "function": {"name": call.name, "arguments": call.raw_arguments or "{}"},
-                }
-                for call in reply.tool_calls
-            ]
-            messages.append(assistant_message)
-
-            for call in reply.tool_calls:
-                envelope = self._execute(call, step)
-                result.tool_calls.append(
+                assistant_message: dict[str, Any] = {"role": "assistant", "content": reply.output or ""}
+                assistant_message["tool_calls"] = [
                     {
                         "id": call.id,
-                        "name": call.name,
-                        "arguments": call.arguments,
-                        "ok": envelope.ok,
-                        "error": envelope.error,
-                        "data": envelope.data if envelope.ok else None,
+                        "type": "function",
+                        "function": {"name": call.name, "arguments": call.raw_arguments or "{}"},
                     }
+                    for call in reply.tool_calls
+                ]
+                messages.append(assistant_message)
+
+                for call in reply.tool_calls:
+                    envelope = self._execute(call, step)
+                    result.tool_calls.append(
+                        {
+                            "id": call.id,
+                            "name": call.name,
+                            "arguments": call.arguments,
+                            "ok": envelope.ok,
+                            "error": envelope.error,
+                            "data": envelope.data if envelope.ok else None,
+                        }
+                    )
+                    messages.append(
+                        {
+                            "role": "tool",
+                            "tool_call_id": call.id,
+                            "name": call.name,
+                            "content": _stringify(envelope.to_observation()),
+                        }
+                    )
+            else:
+                result.stopped_reason = "max_steps"
+                result.error = (
+                    f"the assistant used its whole step budget of {self.config.max_steps} "
+                    "without producing an answer"
                 )
-                messages.append(
-                    {
-                        "role": "tool",
-                        "tool_call_id": call.id,
-                        "name": call.name,
-                        "content": _stringify(envelope.to_observation()),
-                    }
-                )
-        else:
-            result.stopped_reason = "max_steps"
-            result.output = (
-                result.output
-                or "I reached my step budget for this request. Here is what I have so far."
-            )
+                result.output = ""
+        except Exception as exc:  # noqa: BLE001 - report, then let it out
+            result.error = f"{type(exc).__name__}: {exc}"
+            result.stopped_reason = "agent_error"
+            self._report(exc, category=AGENT_ERROR)
+            result.usage = usage
+            result.history = [m for m in messages if m.get("role") != "system"]
+            raise
 
         result.usage = usage
         result.history = [m for m in messages if m.get("role") != "system"]
         self._trace("run_complete", {"steps": result.steps, "reason": result.stopped_reason})
         return result
+
+    # -- support ----------------------------------------------------------
+    def _report(self, exc: BaseException, *, category: str) -> bool:
+        """Tell the operator something broke. Never raises."""
+        if self.notifier is None:
+            return False
+        try:
+            return self.notifier.notify(
+                exc,
+                category=category,
+                channel=get_turn_context().channel,
+            )
+        except Exception:  # noqa: BLE001 - reporting must not break the run
+            return False
 
     # -- tool execution --------------------------------------------------
     def _execute(self, call: ToolCall, step: int) -> ToolEnvelope:
@@ -300,5 +343,10 @@ class Agent:
         return envelope
 
     # -- convenience -----------------------------------------------------
+    @property
+    def model_name(self) -> str:
+        """The id of the model behind this agent (for logs and diagnostics)."""
+        return getattr(self.llm, "model", None) or type(self.llm).__name__
+
     def answer(self, user_input: str, history: Sequence[dict[str, Any]] | None = None) -> str:
         return self.run(user_input, history).output

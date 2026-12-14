@@ -22,16 +22,25 @@ from email.utils import make_msgid, parsedate_to_datetime
 from typing import Any
 
 from ..config import Settings
+from ..customers import split_display_name
+from ..emailutil import sanitize_address, sanitize_header, sanitize_subject, unfold
+from ..support import CHANNEL_ERROR
 from .base import Channel, Inbound
 
 
 def _decode(value: str | None) -> str:
+    """Decode an RFC 2047 header and unfold it.
+
+    Long headers are folded across lines; the folding has to go before the
+    value is used as a header or shown to the model.
+    """
     if not value:
         return ""
     try:
-        return str(make_header(decode_header(value)))
+        decoded = str(make_header(decode_header(value)))
     except Exception:  # noqa: BLE001
-        return value
+        decoded = value
+    return unfold(decoded)
 
 
 def _plain_body(message: email.message.Message) -> str:
@@ -52,13 +61,85 @@ def _plain_body(message: email.message.Message) -> str:
     return ""
 
 
+# Senders that cannot receive a reply.
+NO_REPLY_SENDERS = (
+    "noreply",
+    "no-reply",
+    "no_reply",
+    "donotreply",
+    "do-not-reply",
+    "mailer-daemon",
+    "postmaster",
+    "bounces",
+)
+
+
+def _first_address(value: str) -> str:
+    """The first address in a (possibly folded, possibly multi) From header.
+
+    ``parseaddr`` does not split comma-separated lists, so use
+    ``getaddresses`` and take the first one - a reply goes to the sender,
+    not to everyone the header happens to mention.
+    """
+    if not value:
+        return ""
+    try:
+        addresses = email.utils.getaddresses([value])
+    except Exception:  # noqa: BLE001
+        addresses = []
+    for _, address in addresses:
+        if address:
+            return address
+    return email.utils.parseaddr(value)[1] or value
+
+
+def _no_reply_reason(sender: str, subject: str, body: str) -> str:
+    """Return why this mail must not be answered, or an empty string.
+
+    Only clear automated senders are skipped. A person who happens to be
+    named "noreply" is far less likely than a mail robot, but this is still a
+    judgement call - so it is logged, never silent.
+    """
+    address = (sender or "").lower()
+    if not address:
+        return ""
+    local = address.split("@")[0]
+    for marker in NO_REPLY_SENDERS:
+        if marker in local:
+            return f"'{sender}' is an automated sender and cannot receive a reply"
+    return ""
+
+
+def _display_name(from_header: str) -> str:
+    """The name part of a From header.
+
+    ``"Ada Lovelace <ada@example.com>"`` -> ``"Ada Lovelace"``.
+    """
+    try:
+        name = email.utils.parseaddr(from_header or "")[0]
+    except Exception:  # noqa: BLE001 - a broken header is not a name
+        name = ""
+    return " ".join(name.split())
+
+
 class EmailChannel(Channel):
     """IMAP in, SMTP out."""
 
     name = "email"
+    # A failed turn is logged, never emailed.
+    failure_action = "email_not_sent"
 
-    def __init__(self, agent: Any, store: Any, settings: Settings, approvals: Any = None) -> None:
-        super().__init__(agent, store, settings, approvals)
+    def __init__(
+        self,
+        agent: Any,
+        store: Any,
+        settings: Settings,
+        approvals: Any = None,
+        failure_log: Any = None,
+        customers: Any = None,
+        notifier: Any = None,
+    ) -> None:
+        super().__init__(agent, store, settings, approvals, failure_log, customers, notifier)
 
     # -- configuration ----------------------------------------------------
     @property
@@ -82,54 +163,169 @@ class EmailChannel(Channel):
                 return 0
 
             for number in data[0].split():
-                status, payload = connection.fetch(number, "(BODY.PEEK[])")
-                if status != "OK" or not payload or not isinstance(payload[0], tuple):
-                    continue
-                raw = payload[0][1]
-                message = email.message_from_bytes(raw)
-                body = _plain_body(message).strip()
-                subject = _decode(message.get("Subject"))
-                sender = _decode(message.get("From"))
-                sender_addr = email.utils.parseaddr(sender)[1] or sender
-
-                text = body
-                if subject and subject.lower() not in text.lower()[:200]:
-                    text = f"{subject}\n\n{body}"
-
+                # One poisonous message must never stop the poll: every other
+                # unseen mail still deserves an answer, and the bad one is
+                # recorded instead of retried forever.
                 try:
-                    reply = self.dispatch(
-                        Inbound(
-                            text=text,
-                            user_id=sender_addr or "unknown",
-                            channel=self.name,
-                            metadata={
-                                "message_id": message.get("Message-ID", ""),
-                                "subject": subject,
-                                "from": sender,
-                            },
-                        )
-                    )
+                    handled += self._handle_message(connection, number)
                 except Exception as exc:  # noqa: BLE001
-                    reply = f"Sorry, I could not handle that request: {exc}"
-
-                if reply:
-                    self.send_reply(
-                        to=sender_addr,
-                        subject=subject or "Re: your message",
-                        body=reply,
-                        in_reply_to=message.get("Message-ID", ""),
-                        references=message.get("References", ""),
+                    print(f"[email] could not process message {number}: {exc}")
+                    reported = self.report(exc, category=CHANNEL_ERROR)
+                    self.failure_log.record(
+                        user_input=f"<message {number.decode()}>",
+                        error=f"{type(exc).__name__}: {exc}",
+                        reason="processing_error",
+                        channel=self.name,
+                        session_id="",
+                        user_id="",
+                        action="email_not_sent",
+                        extra={"support_notified": reported},
                     )
-                handled += 1
-
-                # Mark processed so the next poll skips it.
-                connection.store(number, "+FLAGS", "\\Seen")
+                    self._mark_seen(connection, number)
+                    # It was processed (and will not be retried), so it counts.
+                    handled += 1
         finally:
             try:
                 connection.logout()
             except Exception:  # noqa: BLE001
                 pass
         return handled
+
+    # -- one message -------------------------------------------------------
+    def _handle_message(self, connection: imaplib.IMAP4_SSL, number: bytes) -> int:
+        """Process a single message. Returns 1 if it was handled."""
+        status, payload = connection.fetch(number, "(BODY.PEEK[])")
+        if status != "OK" or not payload or not isinstance(payload[0], tuple):
+            return 0
+
+        raw = payload[0][1]
+        message = email.message_from_bytes(raw)
+        body = _plain_body(message).strip()
+        subject = _decode(message.get("Subject"))
+        sender = _decode(message.get("From"))
+        sender_addr = _first_address(sender)
+        message_id = sanitize_header(message.get("Message-ID", ""))
+        references = sanitize_header(message.get("References", ""))
+
+        text = body
+        if subject and subject.lower() not in text.lower()[:200]:
+            text = f"{subject}\n\n{body}"
+
+        # Automated senders cannot receive a reply. Answering a no-reply
+        # address is noise, so do not even try.
+        skip_reason = _no_reply_reason(sender_addr, subject, body)
+        if not skip_reason:
+            skip_reason = self._self_report_reason(sender_addr)
+        if skip_reason:
+            self.failure_log.record(
+                user_input=text,
+                error=skip_reason,
+                reason="no_reply_required",
+                channel=self.name,
+                session_id=self.session_for(sender_addr or "unknown"),
+                user_id=sender_addr or "unknown",
+                action="email_not_sent_no_reply_address",
+            )
+            print(f"[email] skipped {sender_addr}: {skip_reason}")
+            self._mark_seen(connection, number)
+            return 1
+
+        # The customer stated their name in the From header. That is as much a
+        # statement as anything in the body, so it goes on the record even
+        # when the model forgets to call save_customer. The model still wins:
+        # save_customer overwrites a known name with what the body said.
+        self._capture_display_name(sender_addr, sender)
+
+        try:
+            turn = self.turn(
+                Inbound(
+                    text=text,
+                    user_id=sender_addr or "unknown",
+                    channel=self.name,
+                    metadata={
+                        "message_id": message_id,
+                        "subject": subject,
+                        "from": sender,
+                        "display_name": _display_name(sender),
+                    },
+                )
+            )
+        except Exception as exc:  # noqa: BLE001
+            self.failure_log.record(
+                user_input=text,
+                error=f"{type(exc).__name__}: {exc}",
+                reason="channel_error",
+                channel=self.name,
+                session_id=self.session_for(sender_addr or "unknown"),
+                user_id=sender_addr or "unknown",
+                action="email_not_sent",
+            )
+            self._mark_seen(connection, number)
+            return 1
+
+        if not turn.ok:
+            # The model did not produce an answer. Do not reply with the
+            # failure text - the failure is in the log instead.
+            print(f"[email] not replying to {sender_addr}: {turn.error}")
+            self._mark_seen(connection, number)
+            return 1
+
+        if turn.output:
+            self.send_reply(
+                to=sender_addr,
+                subject=subject or "Re: your message",
+                body=turn.output,
+                in_reply_to=message_id,
+                references=references,
+            )
+
+        self._mark_seen(connection, number)
+        return 1
+
+    @staticmethod
+    def _mark_seen(connection: imaplib.IMAP4_SSL, number: bytes) -> None:
+        """Mark processed so the next poll skips it. Never raises."""
+        try:
+            connection.store(number, "+FLAGS", "\\Seen")
+        except Exception:  # noqa: BLE001
+            pass
+
+    def _self_report_reason(self, sender: str) -> str:
+        """Why a message from the support address must not be answered.
+
+        The support address is where the agent reports its own failures. If
+        it is also the mailbox being polled, answering the report would
+        make the agent talk to itself - so those messages are left alone.
+        """
+        support = (self.settings.support_email or "").strip().lower()
+        if not support or not sender:
+            return ""
+        if sender.strip().lower() == support:
+            return f"'{sender}' is the support address; issue reports are not answered"
+        return ""
+
+    def _capture_display_name(self, sender_addr: str, sender: str) -> None:
+        """Record the name the customer sends their mail under.
+
+        A mail client puts the sender's name in the From header; that is
+        the customer stating who they are, exactly like the address in the
+        same header. It is captured here so the record survives a model
+        that forgets to call save_customer.
+        """
+        if not sender_addr:
+            return
+        first, last = split_display_name(_display_name(sender))
+        if not (first or last):
+            return
+        try:
+            self.customers.upsert(
+                channel=self.name,
+                external_id=sender_addr,
+                first_name=first,
+                last_name=last,
+            )
+        except Exception as exc:  # noqa: BLE001 - a name never costs a turn
+            print(f"[email] could not record the name of {sender_addr}: {exc}")
 
     # -- outbound ---------------------------------------------------------
     def send_reply(
@@ -144,14 +340,30 @@ class EmailChannel(Channel):
         """Send a reply over SMTP."""
         settings = self.settings
         message = EmailMessage()
-        message["From"] = settings.email_from or settings.email_smtp_user
-        message["To"] = to
-        message["Subject"] = subject if subject.lower().startswith("re:") else f"Re: {subject}"
+
+        # Every header value is sanitised: a folded or model-supplied value
+        # would otherwise raise "Header values may not contain linefeed or
+        # carriage return characters".
+        sender = sanitize_address(settings.email_from or settings.email_smtp_user)
+        recipient = sanitize_address(to)
+        clean_subject = sanitize_subject(subject)
+        if clean_subject and not clean_subject.lower().startswith("re:"):
+            clean_subject = f"Re: {clean_subject}"
+        clean_in_reply_to = sanitize_header(in_reply_to)
+        clean_references = sanitize_header(references)
+
+        message["From"] = sender
+        message["To"] = recipient
+        message["Subject"] = clean_subject
         message.set_content(body)
-        if in_reply_to:
-            message["In-Reply-To"] = in_reply_to
-            message["References"] = f"{references} {in_reply_to}".strip() if references else in_reply_to
-        message["Message-ID"] = make_msgid(domain=email.utils.parseaddr(message["From"])[1] or None)
+        if clean_in_reply_to:
+            message["In-Reply-To"] = clean_in_reply_to
+            message["References"] = (
+                f"{clean_references} {clean_in_reply_to}".strip()
+                if clean_references
+                else clean_in_reply_to
+            )
+        message["Message-ID"] = make_msgid(domain=email.utils.parseaddr(sender)[1] or None)
         message["Date"] = email.utils.formatdate(localtime=True)
 
         with smtplib.SMTP(settings.email_smtp_host, settings.email_smtp_port, timeout=30) as server:
@@ -161,7 +373,11 @@ class EmailChannel(Channel):
                 server.login(settings.email_smtp_user, settings.email_smtp_password)
             server.send_message(message)
 
-        return {"to": to, "subject": message["Subject"], "message_id": message["Message-ID"]}
+        return {
+            "to": recipient,
+            "subject": clean_subject,
+            "message_id": message["Message-ID"],
+        }
 
     # -- loop -------------------------------------------------------------
     def run_forever(self) -> None:
@@ -176,4 +392,5 @@ class EmailChannel(Channel):
                 return
             except Exception as exc:  # noqa: BLE001 - keep polling
                 print(f"[email] poll failed: {exc}")
+                self.report(exc, category=CHANNEL_ERROR)
             time.sleep(max(10, self.settings.email_poll_seconds))

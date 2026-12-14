@@ -28,6 +28,39 @@ class LLMError(RuntimeError):
     """Raised when the model backend fails."""
 
 
+# Provider wording for "your plan is over". Every one of these means the
+# same thing to the operator: no more tokens until somebody pays.
+PLAN_MARKERS = (
+    "insufficient balance",
+    "insufficient quota",
+    "insufficient funds",
+    "insufficient credit",
+    "quota exceeded",
+    "plan has expired",
+    "plan expired",
+    "token plan",
+    "billing",
+    "arrearage",
+    "credit balance",
+    "payment required",
+    "no credits",
+    "account has been closed",
+)
+
+# Provider wording for "I could not read your prompt".
+PROMPT_MARKERS = (
+    "invalid prompt",
+    "context length",
+    "context_length",
+    "too long",
+    "maximum context",
+    "could not process",
+    "unable to process",
+    "prompt is invalid",
+    "invalid_request_error",
+)
+
+
 @dataclass
 class LLMReply:
     """What the model said: either prose, or tool calls."""
@@ -130,9 +163,18 @@ class ChatLLM:
                 f"Run 'python -m agent.main models' to list the ids this provider serves. "
                 f"Provider said: {detail}"
             )
+        # The plan ran out: no credits, an expired token plan, a lapsed
+        # subscription. This is the failure an operator has to act on, so it
+        # says so in as few words as possible.
+        if status == 402 or any(marker in lowered for marker in PLAN_MARKERS):
+            return LLMError(
+                f"the model provider reports the token plan is exhausted or expired "
+                f"(HTTP {status}). Top up or renew the plan, or point the agent at "
+                f"another provider. Provider said: {detail}"
+            )
         if status == 401 or status == 403:
             return LLMError(f"the model API rejected the key (HTTP {status}): {detail}")
-        if status == 529 or "overloaded" in detail.lower() or "high load" in detail.lower():
+        if status == 529 or "overloaded" in lowered or "high load" in lowered:
             return LLMError(
                 f"the model provider is overloaded (HTTP {status}) and did not recover "
                 f"after {self.max_retries} attempts. Try again shortly. Provider said: {detail}"
@@ -141,6 +183,11 @@ class ChatLLM:
             return LLMError(
                 f"the endpoint {self.base_url}/chat/completions was not found (HTTP 404). "
                 f"Check LLM_BASE_URL. Provider said: {detail}"
+            )
+        if status == 400 and any(marker in lowered for marker in PROMPT_MARKERS):
+            return LLMError(
+                f"the model provider could not process the prompt (HTTP 400). The prompt "
+                f"may be too long or malformed. Provider said: {detail}"
             )
         return LLMError(f"HTTP {status} from model API: {detail}")
 

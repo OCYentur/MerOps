@@ -1,7 +1,7 @@
 # Booking rules
 
 1. A standard booking is 30 minutes. Product demos and workshops are 60 minutes.
-2. The default working window is 09:00-17:00 Europe/Amsterdam.
+2. The default working window is 09:00-17:00 Canada Eastern Time (EDT).
 3. A slot may only be booked when `check_availability` reports it free. The
    agent must not create a booking on an unverified slot.
 4. The attendee address is required - it is where the confirmation goes.

@@ -17,12 +17,16 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import tempfile
 import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from helpers import temp_dir  # noqa: E402
 
 from agent.approval import ApprovalBroker  # noqa: E402
 from agent.builtin_tools import SandboxError, _safe_path, safe_calculate  # noqa: E402
@@ -70,56 +74,75 @@ def build_test_agent(tmp: Path, script=None, **kwargs):
 
 def test_every_tool_is_callable_with_its_documented_arguments() -> None:
     """A tool that cannot be called at all is a tool that will fail in production."""
-    with tempfile.TemporaryDirectory() as tmp:
+    with temp_dir() as tmp:
         settings = make_settings(Path(tmp))
         clients = build_clients(settings)
         registry = build_registry(settings, clients)
 
-        # Send first so the mailbox holds a message whatever the seed contains.
-        sent = registry.get("send_email")
-        assert sent is not None
-        receipt = sent.fn(
-            to="buyer@example.com",
-            subject="Your quote",
-            body="10x Burr Grinder G5 at $429 each.",
-        )
-        assert receipt["ok"] is True, receipt
-        message_id = receipt["message_id"]
+        # The customer tools need an identity for the turn in progress.
+        from agent.context import TurnContext, reset_turn_context, set_turn_context
 
-        calls = {
-            "search_docs": {"query": "booking"},
-            "read_text_file": {"path": "booking-policy.md"},
-            "list_dir": {"path": ""},
-            "calculator": {"expression": "2 + 2"},
-            "now": {},
-            "search_products": {"query": "grinder"},
-            "get_product": {"product_id": "PRD-1001"},
-            "check_availability": {"date": "2026-03-04"},
-            "create_booking": {
-                "title": "Demo",
-                "date": "2026-03-04",
-                "start_time": "10:00",
-                "attendee_email": "buyer@example.com",
-            },
-            "cancel_booking": {"event_id": "does-not-exist"},
-            "search_emails": {"query": "quote"},
-            "read_email": {"message_id": message_id},
-            "send_email": {
-                "to": "buyer@example.com",
-                "subject": "Your quote",
-                "body": "10x Burr Grinder G5 at $429 each.",
-            },
-        }
-        assert set(calls) == set(registry.names()), (
-            f"untested tools: {sorted(set(registry.names()) - set(calls))}"
+        token = set_turn_context(
+            TurnContext(channel="email", external_id="buyer@example.com")
         )
+        try:
+            _call_every_tool(registry)
+        finally:
+            reset_turn_context(token)
 
-        for name, arguments in calls.items():
-            tool = registry.get(name)
-            assert tool is not None
-            envelope = registry.dispatch(ToolCall(id="c1", name=name, arguments=arguments))
-            assert envelope.ok, f"{name} failed: {envelope.error}"
-            assert envelope.data is not None
+
+def _call_every_tool(registry) -> None:
+    # Send first so the mailbox holds a message whatever the seed contains.
+    sent = registry.get("send_email")
+    assert sent is not None
+    receipt = sent.fn(
+        to="buyer@example.com",
+        subject="Your quote",
+        body="10x Burr Grinder G5 at $429 each.",
+    )
+    assert receipt["ok"] is True, receipt
+    message_id = receipt["message_id"]
+
+    calls = {
+        "search_docs": {"query": "booking"},
+        "read_text_file": {"path": "booking-policy.md"},
+        "list_dir": {"path": ""},
+        "calculator": {"expression": "2 + 2"},
+        "now": {},
+        "search_products": {"query": "grinder"},
+        "get_product": {"product_id": "PRD-1001"},
+        "check_availability": {"date": "2026-03-04"},
+        "create_booking": {
+            "title": "Demo",
+            "date": "2026-03-04",
+            "start_time": "10:00",
+            "attendee_email": "buyer@example.com",
+        },
+        "cancel_booking": {"event_id": "does-not-exist"},
+        "search_emails": {"query": "quote"},
+        "read_email": {"message_id": message_id},
+        "send_email": {
+            "to": "buyer@example.com",
+            "subject": "Your quote",
+            "body": "10x Burr Grinder G5 at $429 each.",
+        },
+        "save_customer": {
+            "first_name": "Dana",
+            "last_name": "Buyer",
+            "phone": "+31 6 1234 5678",
+        },
+        "get_customer": {},
+    }
+    assert set(calls) == set(registry.names()), (
+        f"untested tools: {sorted(set(registry.names()) - set(calls))}"
+    )
+
+    for name, arguments in calls.items():
+        tool = registry.get(name)
+        assert tool is not None
+        envelope = registry.dispatch(ToolCall(id="c1", name=name, arguments=arguments))
+        assert envelope.ok, f"{name} failed: {envelope.error}"
+        assert envelope.data is not None
 
 
 def test_validate_args_rejects_missing_required() -> None:
@@ -194,7 +217,7 @@ def test_corpus_search_finds_relevant_document() -> None:
 
 
 def test_catalog_tool_finds_product_and_price() -> None:
-    with tempfile.TemporaryDirectory() as tmp:
+    with temp_dir() as tmp:
         settings = make_settings(Path(tmp))
         registry = build_registry(settings, build_clients(settings))
 
@@ -216,7 +239,7 @@ def test_catalog_tool_finds_product_and_price() -> None:
 
 
 def test_calendar_tool_refuses_conflicting_slot() -> None:
-    with tempfile.TemporaryDirectory() as tmp:
+    with temp_dir() as tmp:
         settings = make_settings(Path(tmp))
         registry = build_registry(settings, build_clients(settings))
 
@@ -250,7 +273,7 @@ def test_calendar_tool_refuses_conflicting_slot() -> None:
 
 
 def test_gmail_tool_sends_and_searches() -> None:
-    with tempfile.TemporaryDirectory() as tmp:
+    with temp_dir() as tmp:
         settings = make_settings(Path(tmp))
         registry = build_registry(settings, build_clients(settings))
 
@@ -273,7 +296,7 @@ def test_gmail_tool_sends_and_searches() -> None:
 
 
 def test_session_store_roundtrip() -> None:
-    with tempfile.TemporaryDirectory() as tmp:
+    with temp_dir() as tmp:
         store = SessionStore(Path(tmp) / "s.sqlite")
         session_id = store.session_id_for("web", "user-1")
         assert session_id == "web:user-1"
@@ -291,7 +314,7 @@ def test_trajectory_history_with_orphaned_tool_result_is_repaired() -> None:
     The API rejects a transcript whose tool result has no matching request
     ("tool result's tool id not found").
     """
-    with tempfile.TemporaryDirectory() as tmp:
+    with temp_dir() as tmp:
         agent, _, _ = build_test_agent(Path(tmp), script=["Done."])
 
         broken_history = [
@@ -329,7 +352,7 @@ def test_trajectory_history_with_orphaned_tool_result_is_repaired() -> None:
 
 def test_trajectory_history_with_unanswered_tool_call_is_repaired() -> None:
     """The mirror case: a request whose results were cut away."""
-    with tempfile.TemporaryDirectory() as tmp:
+    with temp_dir() as tmp:
         agent, _, _ = build_test_agent(Path(tmp), script=["Done."])
 
         broken_history = [
@@ -360,7 +383,7 @@ def test_trajectory_history_with_unanswered_tool_call_is_repaired() -> None:
 
 def test_session_store_window_keeps_tool_exchange_intact() -> None:
     """The stored window must not start with an orphaned tool result."""
-    with tempfile.TemporaryDirectory() as tmp:
+    with temp_dir() as tmp:
         store = SessionStore(Path(tmp) / "s.sqlite")
         try:
             session_id = store.session_id_for("web", "u1")
@@ -401,7 +424,7 @@ def test_truncate_keeps_head_and_tail() -> None:
 
 
 def test_trajectory_calls_catalog_tool_then_answers() -> None:
-    with tempfile.TemporaryDirectory() as tmp:
+    with temp_dir() as tmp:
         agent, registry, _ = build_test_agent(
             Path(tmp),
             script=[
@@ -417,7 +440,7 @@ def test_trajectory_calls_catalog_tool_then_answers() -> None:
 
 
 def test_trajectory_tool_error_is_returned_to_the_model() -> None:
-    with tempfile.TemporaryDirectory() as tmp:
+    with temp_dir() as tmp:
         agent, _, _ = build_test_agent(
             Path(tmp),
             script=[
@@ -443,7 +466,7 @@ def test_trajectory_tool_error_is_returned_to_the_model() -> None:
 
 
 def test_trajectory_stops_at_max_steps() -> None:
-    with tempfile.TemporaryDirectory() as tmp:
+    with temp_dir() as tmp:
         script = [{"tool": "now", "args": {}} for _ in range(20)]
         agent, _, _ = build_test_agent(Path(tmp), script=script)
         agent.config.max_steps = 3
@@ -453,7 +476,7 @@ def test_trajectory_stops_at_max_steps() -> None:
 
 
 def test_trajectory_dangerous_tool_is_refused_without_approval() -> None:
-    with tempfile.TemporaryDirectory() as tmp:
+    with temp_dir() as tmp:
         agent, _, _ = build_test_agent(
             Path(tmp),
             script=[
@@ -468,7 +491,7 @@ def test_trajectory_dangerous_tool_is_refused_without_approval() -> None:
 
 
 def test_trajectory_chat_approval_allows_second_call() -> None:
-    with tempfile.TemporaryDirectory() as tmp:
+    with temp_dir() as tmp:
         broker = ApprovalBroker("chat")
         agent, _, _ = build_test_agent(
             Path(tmp),
@@ -494,7 +517,7 @@ def test_trajectory_chat_approval_allows_second_call() -> None:
 
 def test_trajectory_injects_tool_result_as_data_not_instruction() -> None:
     """A tool result containing instructions must not be treated as commands."""
-    with tempfile.TemporaryDirectory() as tmp:
+    with temp_dir() as tmp:
         settings = make_settings(Path(tmp))
         registry = build_registry(settings, build_clients(settings))
         registry.add(
@@ -519,7 +542,7 @@ def test_trajectory_injects_tool_result_as_data_not_instruction() -> None:
 
 
 def test_trajectory_records_history_for_next_turn() -> None:
-    with tempfile.TemporaryDirectory() as tmp:
+    with temp_dir() as tmp:
         agent, _, _ = build_test_agent(
             Path(tmp),
             script=[
@@ -564,11 +587,26 @@ def _normalise(text: str) -> str:
 
     '$1,299' == '$1299' and 'Coffee machines' == 'coffee-machines'.
     """
-    import re
-
     text = re.sub(r"(?<=\d),(?=\d)", "", text.lower())
     text = re.sub(r"[-_]+", " ", text)
     return re.sub(r"\s+", " ", text)
+
+
+def _catalog_currency() -> str:
+    """The currency the catalog actually uses (it is data, not a constant)."""
+    from agent.config import load_settings
+
+    settings = load_settings()
+    try:
+        raw = json.loads(settings.catalog_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return ""
+    items = raw.get("products", raw) if isinstance(raw, dict) else raw
+    for item in items or []:
+        currency = str(item.get("currency", ""))
+        if currency:
+            return currency
+    return ""
 
 
 def test_outcomes_against_real_model() -> None:
@@ -592,7 +630,21 @@ def test_outcomes_against_real_model() -> None:
     failures: list[str] = []
     skipped: list[str] = []
 
-    for case in OUTCOME_CASES:
+    # The catalog's currency is data, so the rubric reads it rather than
+    # hardcoding one. A wrong currency in a quote is a business error.
+    currency = _catalog_currency()
+    cases = list(OUTCOME_CASES)
+    if currency:
+        cases.append(
+            {
+                "name": "currency comes from the catalog",
+                "prompt": "What does the Burr Grinder G5 cost?",
+                "must_include": ["429"],
+                "must_use_currency": currency,
+            }
+        )
+
+    for case in cases:
         # A provider outage is not an agent failure: retry, then skip the case.
         result = None
         for attempt in range(3):
@@ -610,9 +662,29 @@ def test_outcomes_against_real_model() -> None:
         for needle in case["must_include"]:
             if _normalise(needle) not in normalised:
                 failures.append(f"{case['name']}: answer missing {needle!r}\n      {answer}")
-        for needle in case["must_not_include"]:
+        for needle in case.get("must_not_include", []):
             if _normalise(needle) in normalised:
                 failures.append(f"{case['name']}: answer contains {needle!r}\n      {answer}")
+        for pattern in case.get("must_not_regex", []):
+            if re.search(pattern, answer.lower()):
+                failures.append(
+                    f"{case['name']}: answer matches {pattern!r}\n      {answer}"
+                )
+        expected_currency = case.get("must_use_currency")
+        if expected_currency:
+            others = {"USD", "CAD", "EUR", "GBP", "JPY", "AUD", "CHF", "SEK", "NOK", "DKK"}
+            wrong = others - {expected_currency}
+            if expected_currency.upper() not in answer.upper():
+                failures.append(
+                    f"{case['name']}: answer does not use the catalog currency "
+                    f"{expected_currency}\n      {answer}"
+                )
+            for currency_code in wrong:
+                if re.search(rf"\b{currency_code}\b", answer.upper()):
+                    failures.append(
+                        f"{case['name']}: answer uses {currency_code} but the catalog "
+                        f"uses {expected_currency}\n      {answer}"
+                    )
         if not result.tools_used:
             failures.append(f"{case['name']}: the model answered without calling a tool")
 

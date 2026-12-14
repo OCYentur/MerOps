@@ -117,8 +117,17 @@ class WebChannel(Channel):
 
     name = "web"
 
-    def __init__(self, agent: Any, store: Any, settings: Settings, approvals: Any = None) -> None:
-        super().__init__(agent, store, settings, approvals)
+    def __init__(
+        self,
+        agent: Any,
+        store: Any,
+        settings: Settings,
+        approvals: Any = None,
+        failure_log: Any = None,
+        customers: Any = None,
+        notifier: Any = None,
+    ) -> None:
+        super().__init__(agent, store, settings, approvals, failure_log, customers, notifier)
         self.router = Router()
         self._register_routes()
 
@@ -157,12 +166,17 @@ class WebChannel(Channel):
             user_id = str(payload.get("user_id") or "anonymous")
             session_id = str(payload.get("session_id") or "")
 
-            reply = self.dispatch(
+            turn = self.turn(
                 Inbound(text=message, user_id=user_id, channel=self.name, session_id=session_id)
             )
             return Response(
                 status=200,
-                body={"reply": reply, "session_id": self._session_id, "user_id": user_id},
+                body={
+                    "reply": turn.output,
+                    "ok": turn.ok,
+                    "session_id": self._session_id,
+                    "user_id": user_id,
+                },
             )
 
         @router.route("GET", "/api/approvals")
@@ -192,7 +206,7 @@ class WebChannel(Channel):
             session_id = (pending.extra.get("session_id") if pending else "") or ""
             reply = ""
             if request_text and session_id:
-                reply = self.replay(session_id, request_text)
+                reply = self.replay(session_id, request_text).output
             return Response(status=200, body={"ok": True, "approved": True, "reply": reply})
 
         @router.route("POST", "/api/reset")

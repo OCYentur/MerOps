@@ -42,8 +42,17 @@ class SlackChannel(Channel):
 
     name = "slack"
 
-    def __init__(self, agent: Any, store: Any, settings: Settings, approvals: Any = None) -> None:
-        super().__init__(agent, store, settings, approvals)
+    def __init__(
+        self,
+        agent: Any,
+        store: Any,
+        settings: Settings,
+        approvals: Any = None,
+        failure_log: Any = None,
+        customers: Any = None,
+        notifier: Any = None,
+    ) -> None:
+        super().__init__(agent, store, settings, approvals, failure_log, customers, notifier)
         self.router = Router()
         self._register_routes()
 

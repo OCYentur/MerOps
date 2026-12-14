@@ -7,9 +7,14 @@ from typing import Any
 
 from ..approval import ApprovalBroker
 from ..config import Settings
-from ..loop import Agent
+from ..context import TurnContext, reset_turn_context, set_turn_context
+from ..customers import CustomerStore
+from ..failures import FailureLog
+from ..loop import Agent, AgentResult
 from ..memory import SessionStore
+from ..support import AGENT_ERROR, CHANNEL_ERROR, SupportNotifier
 from ..tools import Tool
+from ..validation import ValidationResult, validate_reply
 
 
 @dataclass
@@ -23,6 +28,34 @@ class Inbound:
     metadata: dict[str, Any] | None = None
 
 
+@dataclass
+class Turn:
+    """The outcome of one turn, including whether it was a usable answer."""
+
+    result: AgentResult
+    validation: ValidationResult
+    customer: Any = None
+
+    @property
+    def ok(self) -> bool:
+        return self.validation.ok
+
+    @property
+    def output(self) -> str:
+        """The text to show the user.
+
+        On failure this is the user-facing explanation, never the internal
+        failure text.
+        """
+        if self.validation.ok:
+            return self.result.output
+        return self.validation.user_message
+
+    @property
+    def error(self) -> str:
+        return self.validation.error
+
+
 class Channel:
     """Shared behaviour for every channel."""
 
@@ -34,11 +67,22 @@ class Channel:
         store: SessionStore,
         settings: Settings,
         approvals: ApprovalBroker | None = None,
+        failure_log: FailureLog | None = None,
+        customers: CustomerStore | None = None,
+        notifier: SupportNotifier | None = None,
     ) -> None:
         self.agent = agent
         self.store = store
         self.settings = settings
         self.approvals = approvals or ApprovalBroker("auto")
+        self.customers = customers or CustomerStore(settings.db_path)
+        self.failure_log = failure_log or FailureLog(
+            settings.failure_log_path,
+            agent_name=settings.agent_name,
+            model=agent.model_name,
+            base_url=settings.llm_base_url,
+        )
+        self.notifier = notifier
         self._session_id = ""
         self._user_text = ""
         # The channel owns the approval policy: it knows how to ask a human.
@@ -72,20 +116,139 @@ class Channel:
 
     # -- main entry point -------------------------------------------------
     def dispatch(self, inbound: Inbound) -> str:
-        """Run one turn and persist it. Returns the agent's reply text."""
+        """Run one turn and persist it. Returns the text to show the user."""
+        return self.turn(inbound).output
+
+    def turn(self, inbound: Inbound) -> Turn:
+        """Run one turn, validate it, and log it if it failed.
+
+        A turn that did not produce a real answer is never presented as one:
+        the failure is recorded with enough context to reproduce it, and the
+        caller decides whether to tell the user (web, Slack) or stay silent
+        (email).
+
+        The customer is recorded on every turn, whether or not the model
+        remembers to save them - the tools only add what the customer said.
+        """
         session_id = inbound.session_id or self.session_for(inbound.user_id)
         self._session_id = session_id
         self._user_text = inbound.text
         history = self.history_for(session_id)
-        result = self.agent.run(inbound.text, history)
-        self.store.append_turn(session_id, inbound.text, result)
-        return result.output
 
-    def replay(self, session_id: str, text: str) -> str:
+        metadata = inbound.metadata or {}
+        context = TurnContext(
+            channel=self.name,
+            external_id=inbound.user_id,
+            display_name=str(metadata.get("display_name") or metadata.get("from", "")),
+            metadata=metadata,
+        )
+        token = set_turn_context(context)
+        try:
+            customer, _created = self.customers.upsert(
+                channel=self.name,
+                external_id=inbound.user_id,
+                metadata={"display_name": context.display_name} if context.display_name else None,
+            )
+            self.store.set_customer(session_id, customer.id)
+
+            try:
+                result = self.agent.run(inbound.text, history)
+            except Exception as exc:  # noqa: BLE001 - one bad turn, not a dead channel
+                # The agent already reported it; this catches anything raised
+                # before or after the loop. Reporting is idempotent per
+                # exception, so the operator gets one mail, not two.
+                reported = self.report(exc, category=AGENT_ERROR)
+                result = AgentResult(
+                    output="",
+                    stopped_reason="agent_error",
+                    error=f"{type(exc).__name__}: {exc}",
+                )
+                self.store.append_turn(session_id, inbound.text, result)
+                validation = validate_reply(result)
+                self.log_failure(
+                    inbound=inbound,
+                    session_id=session_id,
+                    result=result,
+                    validation=validation,
+                    action=self.failure_action,
+                    extra={"support_notified": reported},
+                )
+                return Turn(result=result, validation=validation, customer=customer)
+
+            self.store.append_turn(session_id, inbound.text, result)
+
+            validation = validate_reply(result)
+            if not validation.ok:
+                self.log_failure(
+                    inbound=inbound,
+                    session_id=session_id,
+                    result=result,
+                    validation=validation,
+                    action=self.failure_action,
+                )
+
+            # Re-read: the model may have added a name, phone or profile.
+            final_customer = self.customers.find_by_identity(self.name, inbound.user_id)
+            return Turn(result=result, validation=validation, customer=final_customer)
+        finally:
+            reset_turn_context(token)
+
+    # -- failure handling -------------------------------------------------
+    failure_action = "reported_to_user"
+
+    def report(self, exc: BaseException, *, category: str = CHANNEL_ERROR) -> bool:
+        """Mail a short issue report to the support address. Never raises."""
+        if self.notifier is None:
+            return False
+        try:
+            return self.notifier.notify(exc, category=category, channel=self.name)
+        except Exception:  # noqa: BLE001 - reporting must not break the channel
+            return False
+
+    def log_failure(
+        self,
+        *,
+        inbound: Inbound,
+        session_id: str,
+        result: AgentResult,
+        validation: ValidationResult,
+        action: str = "",
+        extra: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        """Record a failed turn: model, time, agent, input and error."""
+        if extra is None and inbound.metadata:
+            extra = {"metadata": inbound.metadata}
+        return self.failure_log.record(
+            user_input=inbound.text,
+            error=validation.error,
+            reason=validation.reason,
+            channel=self.name,
+            session_id=session_id,
+            user_id=inbound.user_id,
+            stopped_reason=result.stopped_reason,
+            steps=result.steps,
+            tools_used=result.tools_used,
+            action=action or self.failure_action,
+            extra=extra,
+        )
+
+    def replay(self, session_id: str, text: str) -> Turn:
         """Re-run a turn in a session (used after an out-of-band approval)."""
         self._session_id = session_id
         self._user_text = text
         history = self.history_for(session_id)
-        result = self.agent.run(text, history)
-        self.store.append_turn(session_id, text, result)
-        return result.output
+        token = set_turn_context(TurnContext(channel=self.name, external_id=session_id))
+        try:
+            result = self.agent.run(text, history)
+            self.store.append_turn(session_id, text, result)
+            validation = validate_reply(result)
+            if not validation.ok:
+                self.log_failure(
+                    inbound=Inbound(text=text, user_id=session_id, channel=self.name, session_id=session_id),
+                    session_id=session_id,
+                    result=result,
+                    validation=validation,
+                )
+            return Turn(result=result, validation=validation)
+        finally:
+            reset_turn_context(token)

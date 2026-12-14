@@ -33,6 +33,10 @@ python -m agent.main doctor
 
 # 4. talk to it
 python -m agent.main "which espresso machines do you sell?"
+
+# 5. (optional) get told when something breaks
+#    AGENT_SUPPORT_EMAIL=support@example.com in .env, then:
+python -m agent.main support-test
 ```
 
 Without `LLM_API_KEY` the agent runs in **offline mode**: the model is a stub
@@ -68,6 +72,9 @@ Run `python -m agent.main models` to see the ids your provider accepts.
 | `python -m agent.main email` | poll the mailbox and answer by email |
 | `python -m agent.main tools` | print the tool catalog the model sees |
 | `python -m agent.main models` | list the model ids the configured provider actually serves |
+| `python -m agent.main failures` | show the turns that produced no answer |
+| `python -m agent.main customers` | show the customer records |
+| `python -m agent.main support-test` | send a test issue report to the support address |
 | `python -m agent.main doctor` | show the resolved configuration and backends |
 | `python -m agent.main auth-google` | connect a Google account (Calendar + Gmail) |
 
@@ -162,6 +169,177 @@ Polls IMAP for unseen mail, answers over SMTP, and keeps the reply in the
 original thread via `In-Reply-To`. The sender's address is the session id, so
 each correspondent keeps their own history.
 
+Three rules the email channel enforces:
+
+1. **A reply is only sent when the model actually produced one.** If the
+   turn failed - step budget exhausted, backend unreachable, empty answer -
+   no mail goes out. The failure is logged instead (see below).
+2. **Automated senders are never answered.** `noreply@`, `mailer-daemon@`,
+   `postmaster@` and friends are skipped and recorded.
+3. **The reply stands on its own.** The reader cannot see the transcript, so
+   the mail answers their actual question.
+
+Header handling deserves a note of its own. RFC 5322 lets a long header be
+*folded* across lines, and Python's `email` parser keeps that folding inside
+the value - so `message["Subject"] = subject` raises `ValueError: Header
+values may not contain linefeed or carriage return characters`. Every header
+the agent sets is therefore unfolded and sanitised first
+(`agent/emailutil.py`), including the ones the *model* supplies to the
+`send_email` tool.
+
+### One bad mail cannot wedge the mailbox
+
+Each message is processed in isolation. If one cannot be handled, it is
+recorded in the failure log, marked as read, and the poll continues with the
+next one. Without this, a single folded subject aborted the whole batch and
+the same mail was retried every 60 seconds forever.
+
+---
+
+## Customers
+
+A customer is a **person**, not a channel session. The same person may reach
+the agent by email today and by SMS next week, so a customer record holds
+one or more *identities* and a single preferred method of communication.
+
+| Field | Notes |
+|---|---|
+| `first_name`, `last_name` | captured from what the customer actually said |
+| `email` | known automatically for email conversations |
+| `phone` | captured; matched with digits only, so `+31 6 1234 5678` == `+31612345678` |
+| `social_profile` | a handle or profile URL the customer gave |
+| `preferred_method` | set from the channel of **first** contact, never changed afterwards |
+
+How the channel maps to a method:
+
+| Channel | Method |
+|---|---|
+| `email` | `email` |
+| `sms` | `sms` |
+| `phone` / `voice` | `phone_call` |
+| `whatsapp`, `instagram`, `facebook`, `linkedin`, … | `social_media` |
+| `slack`, `teams` | `slack` / `social_media` |
+| `web` | `web_chat` |
+
+**Every interaction is recorded**, whether or not the model remembers to save
+the customer: the channel creates the record before the agent runs
+(`agent/channels/base.py`), and the `save_customer` tool only adds the
+details the customer stated. A known field is never overwritten with an
+empty value, and the identity comes from the channel, not from the model.
+
+Nothing is guessed. A name reaches the record only from something the
+customer actually wrote - the body (via `save_customer`) or the From header
+of their own mail (`Test Customer1 <test@example.com>`). Handles, addresses
+and department names are not names and are left alone, and if the body says
+something different from the header, the body wins.
+
+```bash
+python -m agent.main customers              # list the records
+python -m agent.main customers --email a@b.com
+```
+
+Run the end-to-end scenario (the agent really is polling the mailbox):
+
+```bash
+python tests/live_customer_scenario.py
+```
+
+---
+
+## When the agent cannot answer
+
+A model can fail in ways that still look like an answer: it can burn its
+step budget, the backend can be down, or it can return nothing. Every reply
+passes a validation gate (`agent/validation.py`) before it is sent.
+
+A turn is only valid when the model **finished** and produced **something to
+say**. Otherwise:
+
+- **email** - nothing is sent. The failure is written to the failure log.
+- **web / Slack / terminal** - the user gets a plain explanation ("I was not
+  able to finish that request"), never the internal error text.
+
+Every failure is appended to `data/failures.jsonl` (JSON Lines) with the
+context needed to reproduce it:
+
+```json
+{
+  "timestamp": "2026-11-29T09:57:45.901654+00:00",
+  "agent_name": "MerOps Assistant",
+  "model": "MiniMax-M3.1-Flash",
+  "channel": "email",
+  "user_id": "buyer@example.com",
+  "input": "Can you book me a demo on Friday?",
+  "error": "the assistant used its whole step budget of 14 without producing an answer",
+  "reason": "step_budget_exhausted",
+  "action": "email_not_sent",
+  "steps": 14,
+  "tools_used": ["search_products", "check_availability"]
+}
+```
+
+Read it with `python -m agent.main failures` (last 20) or tail the file.
+
+---
+
+## When something breaks: the support address
+
+Set one address and the agent mails it a short report every time it hits an
+exception - a model whose token plan expired, a prompt the provider refuses
+to process, a crash in the agent itself.
+
+```bash
+AGENT_SUPPORT_EMAIL=support@example.com
+AGENT_COMPANY_NAME=MerOps Company        # appears in the subject
+AGENT_SUPPORT_RATE_LIMIT_SECONDS=300     # the same error is not mailed twice
+```
+
+The report looks like this:
+
+```
+Subject: Issue MerOps Company
+
+Error: the model provider reports the token plan is exhausted.
+
+Category : model_error
+Agent    : MerOps Assistant
+Model    : MiniMax-M3.1-Flash
+When     : 2026-12-13T18:41:20.216371+00:00
+Channel  : email
+Source   : llm.py:135
+Message  : the model provider reports the token plan is exhausted. Top up or
+           renew the plan, or point the agent at another provider.
+```
+
+The subject is always `Issue <company name>` and the first line of the body
+is always the error in one sentence. Everything below it is context.
+
+Where the report goes:
+
+| Order | Sender | When |
+|---|---|---|
+| 1 | SMTP | the email account is configured (`EMAIL_SMTP_*`) |
+| 2 | the agent's mailbox | Google is linked, or the local stub outbox |
+
+Check the wiring at any time:
+
+```bash
+python -m agent.main doctor        # shows the address and the senders
+python -m agent.main support-test   # sends a test report
+```
+
+Three rules keep the reporting from becoming the outage:
+
+- **Reporting never raises.** A broken sender is printed to stderr and the
+  next one is tried.
+- **One crash, one mail.** The same exception object is reported once, even
+  when it passes through the agent, the channel and the CLI.
+- **The agent never answers itself.** Mail from the support address is
+  skipped by the email channel, so a report cannot start a conversation.
+
+Without an address in `AGENT_SUPPORT_EMAIL` nothing is sent and the agent
+behaves exactly as before.
+
 ### Terminal
 
 ```bash
@@ -183,6 +361,11 @@ prompt:
 | Path sandbox (every path resolved inside `AGENT_SANDBOX_ROOTS`) | `agent/builtin_tools.py:_safe_path` |
 | Least privilege (no shell, no filesystem tool outside the sandbox) | `agent/actions/`, `agent/builtin_tools.py` |
 | Human approval for write actions | `agent/approval.py`, `agent/loop.py:_approved` |
+| Reply validation (a failure is never sent as an answer) | `agent/validation.py`, `agent/channels/base.py` |
+| Header sanitising (folded headers cannot crash a reply) | `agent/emailutil.py`, `agent/channels/email.py` |
+| Per-message isolation (one bad mail cannot wedge the mailbox) | `agent/channels/email.py:_handle_message` |
+| Failure audit trail (model, time, agent, input, error) | `agent/failures.py` |
+| Support reports (an exception is mailed to the support address) | `agent/support.py` |
 | Step budget (`AGENT_MAX_STEPS`) | `agent/loop.py` |
 | Output truncation (`AGENT_MAX_TOOL_OUTPUT_CHARS`) | `agent/loop.py:_truncate` |
 | Transcript integrity (a tool result never outlives its request) | `agent/loop.py:_prune_orphans`, `agent/memory.py:load_history` |
@@ -257,18 +440,25 @@ agent/
   tools.py          Tool, ToolRegistry, schema validation
   loop.py           the agent loop: think -> act -> observe
   memory.py         SQLite sessions and transcripts
+  customers.py      customer records and their channel identities
+  context.py        who the agent is talking to right now
+  db.py             shared SQLite connections
   approval.py       human-in-the-loop broker
+  support.py        issue reports mailed to the support address
+  failures.py       the JSON Lines failure log
   prompts.py        system prompt
   registry.py       assembles the full tool catalog
   clients.py        real Google clients vs local stubs
   builtin_tools.py  search_docs, read_text_file, list_dir, calculator, now
   corpus.py         tiny keyword + IDF index
-  actions/          catalog.py, calendar.py, gmail.py  (one tool per action)
+  actions/          catalog.py, calendar.py, gmail.py, customers.py
   integrations/     google_oauth.py, google_calendar.py, gmail_api.py, catalog_store.py
   channels/         cli.py, web.py, slack.py, email.py, httpserver.py
 knowledge/          what the agent can search (policy, pricing, booking, email)
 data/               catalog.json, gmail_seed.json, sqlite db, stub mailboxes
-tests/              test_agent.py, test_channels.py, smoke_web.py
+tests/              test_agent.py, test_channels.py, test_customers.py,
+                    test_email_headers.py, test_support.py, test_validation.py,
+                    smoke_web.py
 ```
 
 Read it in this order: `loop.py` → `tools.py` → `builtin_tools.py` → `llm.py`.

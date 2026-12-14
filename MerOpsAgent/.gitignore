@@ -14,6 +14,8 @@ data/*.sqlite-shm
 data/google_token.json
 data/gmail_stub.json
 data/calendar_stub.json
+data/failures.jsonl
 data/data/
 data/outbox/
 .pytest_cache/
+opencode.json

@@ -8,6 +8,9 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from helpers import temp_dir  # noqa: E402
 
 from agent.approval import ApprovalBroker  # noqa: E402
 from agent.channels.base import Inbound  # noqa: E402
@@ -47,7 +50,7 @@ def request(router, method: str, path: str, body: dict | None = None, headers: d
 
 
 def test_web_serves_the_chat_page() -> None:
-    with tempfile.TemporaryDirectory() as tmp:
+    with temp_dir() as tmp:
         channel, store = build_web(Path(tmp))
         response = request(channel.router, "GET", "/")
         assert response.status == 200
@@ -57,7 +60,7 @@ def test_web_serves_the_chat_page() -> None:
 
 
 def test_web_chat_endpoint_answers_and_stores_history() -> None:
-    with tempfile.TemporaryDirectory() as tmp:
+    with temp_dir() as tmp:
         channel, store = build_web(Path(tmp), script=["Hi there!"])
         response = request(
             channel.router, "POST", "/api/chat", {"message": "hello", "user_id": "u1"}
@@ -73,7 +76,7 @@ def test_web_chat_endpoint_answers_and_stores_history() -> None:
 
 
 def test_web_requires_api_key_when_configured() -> None:
-    with tempfile.TemporaryDirectory() as tmp:
+    with temp_dir() as tmp:
         channel, store = build_web(Path(tmp), api_key="secret")
         denied = request(channel.router, "POST", "/api/chat", {"message": "hi"})
         assert denied.status == 401
@@ -91,7 +94,7 @@ def test_web_requires_api_key_when_configured() -> None:
 
 def test_web_approval_flow_defers_then_executes() -> None:
     """A dangerous tool must not run until the human approves it."""
-    with tempfile.TemporaryDirectory() as tmp:
+    with temp_dir() as tmp:
         channel, store = build_web(Path(tmp), script=["", "Booked."])
         try:
             _run_web_approval_flow(channel, store)
@@ -177,7 +180,7 @@ def test_slack_signature_verification() -> None:
 def test_slack_url_verification_challenge() -> None:
     from agent.channels.slack import SlackChannel
 
-    with tempfile.TemporaryDirectory() as tmp:
+    with temp_dir() as tmp:
         settings = Settings()
         settings.project_root = Path(tmp)
         settings.db_path = Path(tmp) / "a.sqlite"
@@ -194,7 +197,7 @@ def test_cli_prompt_approval_allows_the_write_action() -> None:
     """The terminal asks the operator, and the action then runs."""
     from agent.channels.cli import CliChannel
 
-    with tempfile.TemporaryDirectory() as tmp:
+    with temp_dir() as tmp:
         settings = Settings()
         settings.project_root = Path(tmp)
         settings.db_path = Path(tmp) / "cli.sqlite"

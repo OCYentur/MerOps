@@ -15,16 +15,20 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import traceback
 from typing import Any
 
 from .approval import ApprovalBroker
 from .clients import build_clients, google_connected
 from .config import SETTINGS, load_settings
+from .customers import CustomerStore
 from .loop import Agent, AgentConfig
 from .llm import ChatLLM, MockLLM
 from .memory import SessionStore
-from .prompts import build_system_prompt
+from .prompts import EMAIL_CHANNEL_RULES, build_system_prompt
 from .registry import build_registry
+from .support import CLI_ERROR, build_support_notifier
+from .timeutil import resolve_timezone_name
 
 
 def _tracer(verbose: bool):
@@ -44,10 +48,13 @@ def build_agent(
     trace: bool = False,
     approval_mode: str = "auto",
     confirm_fn: Any = None,
-) -> tuple[Agent, Any]:
+    system_prompt: str | None = None,
+    notifier: Any = None,
+) -> tuple[Agent, Any, Any, Any]:
     settings = settings or SETTINGS
     clients = build_clients(settings)
-    registry = build_registry(settings, clients)
+    customers = CustomerStore(settings.db_path)
+    registry = build_registry(settings, clients, customers)
 
     if mock:
         llm: Any = MockLLM()
@@ -60,10 +67,13 @@ def build_agent(
             temperature=settings.llm_temperature,
         )
 
+    if notifier is None:
+        notifier = build_support_notifier(settings, clients, model=settings.llm_model)
+
     agent = Agent(
         llm,
         registry,
-        system_prompt=build_system_prompt(),
+        system_prompt=system_prompt or build_system_prompt(),
         config=AgentConfig(
             max_steps=settings.max_steps,
             max_tool_output_chars=settings.max_tool_output_chars,
@@ -72,8 +82,9 @@ def build_agent(
         ),
         confirm_fn=confirm_fn,
         tracer=_tracer(trace),
+        notifier=notifier,
     )
-    return agent, clients
+    return agent, clients, customers, notifier
 
 
 def _approval_mode(args: argparse.Namespace, default: str) -> str:
@@ -81,68 +92,72 @@ def _approval_mode(args: argparse.Namespace, default: str) -> str:
     return getattr(args, "approval", None) or default
 
 
-def cmd_one_shot(args: argparse.Namespace) -> int:
+def _make_channel(
+    args: argparse.Namespace,
+    channel_cls: Any,
+    *,
+    system_prompt: str | None = None,
+    default_approval: str = "auto",
+):
+    """Build a channel with a shared agent, session store and customer store."""
     settings = load_settings()
-    approval_mode = _approval_mode(args, "auto")
-    agent, _ = build_agent(
-        settings, mock=args.mock, trace=args.trace, approval_mode=approval_mode
+    approval_mode = _approval_mode(args, default_approval)
+    agent, _clients, customers, notifier = build_agent(
+        settings,
+        mock=args.mock,
+        trace=args.trace,
+        approval_mode=approval_mode,
+        system_prompt=system_prompt,
     )
     store = SessionStore(settings.db_path)
+    channel = channel_cls(
+        agent, store, settings, ApprovalBroker(approval_mode), customers=customers,
+        notifier=notifier,
+    )
+    return channel, settings, approval_mode
+
+
+def cmd_one_shot(args: argparse.Namespace) -> int:
     from .channels.cli import CliChannel
 
-    channel = CliChannel(agent, store, settings, ApprovalBroker(approval_mode))
+    channel, _settings, _mode = _make_channel(args, CliChannel)
     channel.run_once(args.prompt)
     return 0
 
 
 def cmd_chat(args: argparse.Namespace) -> int:
-    settings = load_settings()
-    approval_mode = _approval_mode(args, "auto")
-    agent, _ = build_agent(
-        settings, mock=args.mock, trace=args.trace, approval_mode=approval_mode
-    )
-    store = SessionStore(settings.db_path)
     from .channels.cli import CliChannel
 
-    channel = CliChannel(agent, store, settings, ApprovalBroker(approval_mode))
+    channel, _settings, _mode = _make_channel(args, CliChannel)
     channel.run_interactive()
     return 0
 
 
 def cmd_web(args: argparse.Namespace) -> int:
-    settings = load_settings()
-    approval_mode = _approval_mode(args, "chat")
-    agent, _ = build_agent(
-        settings, mock=args.mock, trace=args.trace, approval_mode=approval_mode
-    )
-    store = SessionStore(settings.db_path)
     from .channels.web import WebChannel
 
-    channel = WebChannel(agent, store, settings, ApprovalBroker(approval_mode))
+    channel, _settings, _mode = _make_channel(args, WebChannel, default_approval="chat")
     channel.serve_forever()
     return 0
 
 
 def cmd_slack(args: argparse.Namespace) -> int:
-    settings = load_settings()
-    approval_mode = _approval_mode(args, "chat")
-    agent, _ = build_agent(settings, mock=args.mock, trace=args.trace, approval_mode=approval_mode)
-    store = SessionStore(settings.db_path)
     from .channels.slack import SlackChannel
 
-    channel = SlackChannel(agent, store, settings, ApprovalBroker(approval_mode))
+    channel, _settings, _mode = _make_channel(args, SlackChannel, default_approval="chat")
     channel.serve_forever(host=args.host, port=args.port)
     return 0
 
 
 def cmd_email(args: argparse.Namespace) -> int:
-    settings = load_settings()
-    approval_mode = _approval_mode(args, "chat")
-    agent, _ = build_agent(settings, mock=args.mock, trace=args.trace, approval_mode=approval_mode)
-    store = SessionStore(settings.db_path)
     from .channels.email import EmailChannel
 
-    channel = EmailChannel(agent, store, settings, ApprovalBroker(approval_mode))
+    channel, _settings, _mode = _make_channel(
+        args,
+        EmailChannel,
+        system_prompt=build_system_prompt(EMAIL_CHANNEL_RULES),
+        default_approval="chat",
+    )
     if args.once:
         print(f"handled {channel.poll_once()} message(s)")
     else:
@@ -196,6 +211,78 @@ def cmd_models(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_customers(args: argparse.Namespace) -> int:
+    """Show the customer records."""
+    settings = load_settings()
+    store = CustomerStore(settings.db_path)
+    try:
+        if args.email:
+            customer = store.find_by_email(args.email)
+            if customer is None:
+                print(f"no customer with email {args.email}")
+                return 1
+            _print_customer(customer, store)
+            return 0
+
+        customers = store.list(limit=args.limit)
+        if not customers:
+            print(f"no customers recorded yet in {settings.db_path}")
+            return 0
+        print(f"{len(customers)} customer(s) in {settings.db_path}\n")
+        for customer in customers:
+            _print_customer(customer, store)
+        return 0
+    finally:
+        store.close()
+
+
+def _print_customer(customer: Any, store: Any) -> None:
+    print(f"[{customer.id}] {customer.full_name or '(no name on file)'}")
+    print(f"   email          : {customer.email or '-'}")
+    print(f"   phone          : {customer.phone or '-'}")
+    print(f"   social profile : {customer.social_profile or '-'}")
+    print(f"   preferred      : {customer.preferred_method} "
+          f"(first contact via {customer.channel})")
+    identities = store.identities(customer.id)
+    if identities:
+        others = [i for i in identities if i["channel"] != customer.channel]
+        if others:
+            print("   also reachable  : "
+                  + ", ".join(f"{i['channel']}:{i['external_id']}" for i in others))
+    print(f"   created        : {customer.created_at}")
+    print()
+
+
+def cmd_failures(args: argparse.Namespace) -> int:
+    """Show the turns that did not produce an answer."""
+    settings = load_settings()
+    from .failures import FailureLog
+
+    log = FailureLog(
+        settings.failure_log_path,
+        agent_name=settings.agent_name,
+        model=settings.llm_model,
+        base_url=settings.llm_base_url,
+    )
+    entries = log.read(limit=args.limit)
+    if not entries:
+        print(f"no failures recorded in {settings.failure_log_path}")
+        return 0
+
+    print(f"{len(entries)} failure(s) in {settings.failure_log_path}\n")
+    for entry in entries:
+        print(f"[{entry.get('timestamp')}] {entry.get('channel')} / {entry.get('user_id')}")
+        print(f"  agent   : {entry.get('agent_name')}")
+        print(f"  model   : {entry.get('model')}")
+        print(f"  reason  : {entry.get('reason')} ({entry.get('stopped_reason')}, "
+              f"{entry.get('steps')} steps)")
+        print(f"  error   : {entry.get('error')}")
+        print(f"  action  : {entry.get('action')}")
+        print(f"  input   : {str(entry.get('input'))[:200]}")
+        print()
+    return 0
+
+
 def cmd_doctor(args: argparse.Namespace) -> int:
     settings = load_settings()
     clients = build_clients(settings)
@@ -203,6 +290,8 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     print(f"agent name      : {settings.agent_name}")
     print(f"model           : {settings.llm_model} @ {settings.llm_base_url}")
     print(f"api key set     : {'yes' if settings.llm_api_key else 'NO - offline mode'}")
+    print(f"timezone        : {settings.timezone} "
+          f"({resolve_timezone_name(settings.timezone)})")
     print(f"database        : {settings.db_path}")
     print(f"catalog         : {settings.catalog_path} ({len(clients.catalog.products)} products)")
     print(f"calendar backend: {clients.calendar_backend}")
@@ -210,7 +299,40 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     print(f"google linked   : {'yes' if google_connected(settings) else 'no (stub mode)'}")
     print(f"tools           : {', '.join(registry.names())}")
     print(f"approval mode   : {_approval_mode(args, 'auto')}")
+    notifier = build_support_notifier(settings, clients)
+    if notifier.enabled:
+        senders = ", ".join(sender.name for sender in notifier.senders)
+        print(f"support email   : {notifier.address} (subject: '{notifier.subject}')")
+        print(f"support via     : {senders}")
+    else:
+        print("support email   : not set (AGENT_SUPPORT_EMAIL)")
     return 0
+
+
+def cmd_support_test(args: argparse.Namespace) -> int:
+    """Send a test issue report to the support address."""
+    settings = load_settings()
+    notifier = build_support_notifier(settings)
+    if not notifier.enabled:
+        print(
+            "support reporting is off: set AGENT_SUPPORT_EMAIL in .env "
+            "(and configure SMTP or link Google) to enable it."
+        )
+        return 1
+
+    delivered = notifier.notify(
+        args.message or "test report - everything is working",
+        category="test_report",
+        channel="cli",
+    )
+    if delivered:
+        print(f"sent '{notifier.subject}' to {notifier.address}")
+        return 0
+    print(
+        f"could not deliver the report to {notifier.address}"
+        + (f": {notifier.last_error}" if notifier.last_error else "")
+    )
+    return 1
 
 
 def cmd_auth_google(args: argparse.Namespace) -> int:
@@ -282,6 +404,21 @@ def build_parser() -> argparse.ArgumentParser:
     models = sub.add_parser("models", help="list the model ids the provider serves")
     models.set_defaults(func=cmd_models)
 
+    customers_cmd = sub.add_parser("customers", help="show the customer records")
+    customers_cmd.add_argument("--limit", type=int, default=20)
+    customers_cmd.add_argument("--email", help="look up one customer by email")
+    customers_cmd.set_defaults(func=cmd_customers)
+
+    failures = sub.add_parser("failures", help="show turns that produced no answer")
+    failures.add_argument("--limit", type=int, default=20)
+    failures.set_defaults(func=cmd_failures)
+
+    support = sub.add_parser(
+        "support-test", help="send a test issue report to the support address"
+    )
+    support.add_argument("--message", default="", help="the error text to report")
+    support.set_defaults(func=cmd_support_test)
+
     doctor = sub.add_parser("doctor", help="show the resolved configuration")
     doctor.set_defaults(func=cmd_doctor)
 
@@ -299,6 +436,9 @@ COMMANDS = {
     "email",
     "tools",
     "models",
+    "failures",
+    "customers",
+    "support-test",
     "doctor",
     "auth-google",
 }
@@ -339,6 +479,18 @@ def main(argv: list[str] | None = None) -> int:
         return int(args.func(args) or 0)
     except KeyboardInterrupt:
         return 130
+    except SystemExit:
+        raise
+    except Exception as exc:  # noqa: BLE001 - report, then fail loudly
+        # Anything that escapes a command is a bug worth knowing about.
+        try:
+            notifier = build_support_notifier(load_settings())
+            notifier.notify(exc, category=CLI_ERROR, channel="cli")
+        except Exception:  # noqa: BLE001 - reporting must not hide the error
+            pass
+        traceback.print_exc()
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

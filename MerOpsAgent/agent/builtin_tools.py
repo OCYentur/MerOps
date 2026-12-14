@@ -18,6 +18,7 @@ from typing import Any, Callable
 
 from .config import SETTINGS
 from .corpus import Corpus
+from .timeutil import zone_for
 from .tools import ToolRegistry
 
 
@@ -203,23 +204,19 @@ def register_builtin_tools(registry: ToolRegistry, settings: Any = None) -> Tool
         """Return the current date and time in ISO-8601.
 
         Use it whenever the current time matters (today, tomorrow, next
-        week). `timezone_name` is optional; defaults to the configured
-        timezone.
+        week). `timezone_name` is optional and defaults to the configured
+        timezone; give an IANA name such as 'Europe/Amsterdam'. The result
+        carries the offset, so two zones can be compared directly.
         """
-        tz = timezone.utc
-        name = timezone_name or settings.timezone
-        try:
-            from zoneinfo import ZoneInfo
-
-            tz = ZoneInfo(name)
-        except Exception:  # noqa: BLE001 - unknown zone falls back to UTC
-            tz = timezone.utc
+        tz, resolved = zone_for(timezone_name, settings.timezone)
         current = datetime.now(tz)
         return {
             "iso": current.isoformat(),
             "date": current.date().isoformat(),
             "time": current.strftime("%H:%M:%S"),
-            "timezone": name,
+            "timezone": resolved,
+            "timezone_abbreviation": current.strftime("%Z"),
+            "utc_offset": current.strftime("%z"),
             "epoch": int(current.timestamp()),
         }
 

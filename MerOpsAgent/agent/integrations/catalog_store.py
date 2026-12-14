@@ -40,6 +40,9 @@ class Product:
             "category": self.category,
             "price": self.price,
             "currency": self.currency,
+            # One unambiguous string: models pair a bare number with the wrong
+            # currency far less often when the currency is already attached.
+            "price_display": f"{self.price:.2f} {self.currency}",
             "stock": self.stock,
             "tags": self.tags or [],
         }
@@ -58,6 +61,7 @@ class CatalogStore:
         self.path = Path(path)
         self._lock = threading.Lock()
         self.products: list[Product] = []
+        self.currency_note = ""
         self._load()
 
     def _load(self) -> None:
@@ -70,6 +74,9 @@ class CatalogStore:
             self.products = []
             return
         items = raw.get("products", raw) if isinstance(raw, dict) else raw
+        self.currency_note = (
+            str(raw.get("currency_note", "")) if isinstance(raw, dict) else ""
+        )
         products: list[Product] = []
         for item in items or []:
             products.append(
