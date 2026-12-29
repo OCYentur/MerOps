@@ -54,7 +54,7 @@ PAGE = """<!doctype html>
   <input type="text" id="input" placeholder="Ask about the catalog, book a meeting, or reply to an email..." autocomplete="off" />
   <button type="submit" id="send">Send</button>
 </form>
-<p class="hint">Enter a message. Booking and sending email ask for your confirmation first.</p>
+<p class="hint">Enter a message. A booking or an email is carried out when you ask for it; if something goes wrong on our side, the team is notified instead of you being sent the details.</p>
 <script>
 const log = document.getElementById('log'), form = document.getElementById('form'),
       input = document.getElementById('input'), send = document.getElementById('send'),

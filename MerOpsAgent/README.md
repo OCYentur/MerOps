@@ -169,7 +169,7 @@ Polls IMAP for unseen mail, answers over SMTP, and keeps the reply in the
 original thread via `In-Reply-To`. The sender's address is the session id, so
 each correspondent keeps their own history.
 
-Three rules the email channel enforces:
+Four rules the email channel enforces:
 
 1. **A reply is only sent when the model actually produced one.** If the
    turn failed - step budget exhausted, backend unreachable, empty answer -
@@ -178,6 +178,12 @@ Three rules the email channel enforces:
    `postmaster@` and friends are skipped and recorded.
 3. **The reply stands on its own.** The reader cannot see the transcript, so
    the mail answers their actual question.
+4. **A failure on our side is never described.** The customer is told
+   nothing about it; the support address is told instead (see below).
+
+The mailbox runs in `request` approval mode: there is no operator to ask in
+an inbox, so the customer's own request is the authorisation - and only the
+part of the mail they wrote, without the quoted thread, counts.
 
 Header handling deserves a note of its own. RFC 5322 lets a long header be
 *folded* across lines, and Python's `email` parser keeps that folding inside
@@ -282,6 +288,84 @@ Read it with `python -m agent.main failures` (last 20) or tail the file.
 
 ---
 
+## When something breaks on our side
+
+A customer never hears about our machinery. Not the approval policy, not
+the permissions, not the API, not the backend, not "it was rejected on my
+side". A customer hears about *their* request - a slot that is taken, a
+price, a catalogue - and nothing else.
+
+The rule is enforced in code, not in the prompt:
+
+| Situation | What the customer gets | What the operator gets |
+|---|---|---|
+| A tool fails for a reason on our side (approval, permission, API, backend) | **nothing** - the turn is stopped and the reply is withheld | a report on the support address (`tool_error`) |
+| The model writes a reply that describes our machinery | **nothing** - the reply is withheld before it is sent | a report on the support address (`reply_blocked`) |
+| A dangerous action is waiting for a human to say yes | a normal reply - the person is asked to confirm | nothing, this is the normal flow |
+| A human says no | a normal reply - the agent stands down | nothing, a decision was made |
+| A tool call was wrong (bad arguments) or nobody asked for it | a normal reply - the agent carries on | nothing, nothing is broken |
+| The request cannot be satisfied (slot taken, product unknown) | a normal reply | nothing, that is the customer's business |
+
+The classification lives in `agent/toolfailures.py`, the leak guard in
+`agent/validation.py` (`find_leak`), the enforcement in `agent/loop.py`
+and `agent/channels/base.py`.
+
+```python
+from agent.toolfailures import classify, INTERNAL
+
+failure = classify("create_booking", "the user declined this action")
+failure.kind is INTERNAL          # -> stop, report, say nothing
+```
+
+### The stub backend cannot pretend to be a calendar
+
+Without a linked Google account there is no calendar and no mailbox. A
+booking written into the local stub file is not an appointment, so the
+calendar and mail tools refuse to run on the stub and the refusal is
+treated as an internal failure:
+
+```bash
+python -m agent.main auth-google   # link the real account
+```
+
+The sign-in runs a localhost redirect (loopback) flow: a tiny server listens
+on `GOOGLE_REDIRECT_URI` (default `http://localhost:8765/`), the consent URL
+is opened in the browser, and Google redirects the code back to it. If the
+browser cannot return to this machine, paste the full redirect URL (or just
+the code) in the terminal instead.
+
+The old `urn:ietf:wg:oauth:2.0:oob` redirect is gone and Google no longer
+allows it. If the consent page says *"Access blocked: This app's request is
+invalid"*, the OAuth client is a **Web application** whose redirect URI list
+does not contain the loopback URI. Fix it in
+<https://console.cloud.google.com/apis/credentials> in one of two ways:
+
+- **Recommended:** create a **Desktop app** ("native application") OAuth
+  client — it accepts `http://localhost:<any port>/` without registering it.
+  Put its id and secret in `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`.
+- **Or keep the web client:** add the exact `GOOGLE_REDIRECT_URI` value
+  (`http://localhost:8765/`) to *Authorized redirect URIs*.
+
+Set `AGENT_ALLOW_STUB_BACKEND=true` only for local development, where a
+booking in a file is acceptable. `python -m agent.main doctor` shows which
+mode you are in.
+
+### Approval: who says yes
+
+| Mode | Used by | A dangerous tool runs when |
+|---|---|---|
+| `auto` | the terminal | always |
+| `prompt` | the terminal, with `--approval prompt` | the operator types yes |
+| `chat` | the web server | the user confirms in the chat |
+| `request` | the mailbox | the customer asked for that action in their own words |
+
+In the mailbox there is no operator to ask, so the customer's own request
+is the authorisation - and only their own words count. The quoted thread
+of a reply is stripped first, so the agent's own "yes, book it" in an
+earlier mail can never authorise a booking (`agent/channels/email.py:_new_text`).
+
+---
+
 ## When something breaks: the support address
 
 Set one address and the agent mails it a short report every time it hits an
@@ -362,6 +446,9 @@ prompt:
 | Least privilege (no shell, no filesystem tool outside the sandbox) | `agent/actions/`, `agent/builtin_tools.py` |
 | Human approval for write actions | `agent/approval.py`, `agent/loop.py:_approved` |
 | Reply validation (a failure is never sent as an answer) | `agent/validation.py`, `agent/channels/base.py` |
+| Leak guard (a reply describing our own machinery is withheld) | `agent/validation.py:find_leak`, `agent/loop.py` |
+| Failure classification (ours to hide vs. the customer's business) | `agent/toolfailures.py` |
+| No pretend bookings (the stub calendar refuses to book) | `agent/clients.py:require_live_backend`, `agent/actions/calendar.py` |
 | Header sanitising (folded headers cannot crash a reply) | `agent/emailutil.py`, `agent/channels/email.py` |
 | Per-message isolation (one bad mail cannot wedge the mailbox) | `agent/channels/email.py:_handle_message` |
 | Failure audit trail (model, time, agent, input, error) | `agent/failures.py` |
@@ -387,12 +474,16 @@ Approval modes:
 # 1. create an OAuth client (Desktop type) in the Google Cloud console
 export GOOGLE_CLIENT_ID=... GOOGLE_CLIENT_SECRET=...
 
-# 2. link the account
-python -m agent.main auth-google      # prints a consent URL, paste the code back
+# 2. link the account (opens the consent page; redirects back to localhost)
+python -m agent.main auth-google
 
 # 3. verify
 python -m agent.main doctor           # "google linked: yes"
 ```
+
+`GOOGLE_REDIRECT_URI` defaults to `http://localhost:8765/`. A "Desktop app"
+client accepts any localhost port; a web client needs that exact URI listed
+under *Authorized redirect URIs*.
 
 The refresh token is stored at `GOOGLE_TOKEN_PATH` (`data/google_token.json`,
 git-ignored). Without it the agent uses the local stubs, so nothing breaks.
@@ -429,6 +520,60 @@ Two diagnostic scripts:
   tool results
 - `python tests/repro_orphan_bug.py` - show what the old windowing produced
   versus the fixed one
+
+### Customer email test cases
+
+`data/email_test_cases.json` is a repeatable fixture of 100 dummy customer
+emails to `support@merops.example`: 100 unique customers
+(`meropstestcase001@test.com` ... `meropstestcase100@test.com`), each with a
+randomly generated name, an inquiry about a catalog product (definition, price
+or same-category comparison) and the expected short reply from the support
+address. Ten randomly selected cases also request a 60-minute product demo
+booking.
+
+Regenerate it deterministically from `data/catalog.json`:
+
+```bash
+python scripts/generate_email_test_cases.py
+python scripts/generate_email_test_cases.py --count 100 --bookings 10 --seed 20261229
+```
+
+Use `--out` to write a temporary copy, and `--reference-date YYYY-MM-DD` to
+shift the demo booking dates into the future. Each case exposes `email`,
+`name`, `inquiry` (`from`, `to`, `subject`, `body`), `response` (`from`,
+`to`, `subject`, `body`), `booking_requested` and `booking` so it can be fed
+straight into an email channel or a new implementation's test runner.
+`tests/test_email_test_cases.py` validates the fixture and verifies that
+regeneration produces no diff.
+
+Deliver the cases to the configured support mailbox (`AGENT_SUPPORT_EMAIL`):
+
+```bash
+python scripts/send_email_test_cases.py --dry-run
+python scripts/send_email_test_cases.py --transport imap --skip-existing
+python scripts/send_email_test_cases.py --transport smtp --case 001
+```
+
+The default `imap` transport appends the customer mails to the support INBOX,
+which preserves the dummy `From` address; Gmail SMTP rewrites unauthorized
+sender addresses to the authenticated account. Results are written to
+`data/email_test_case_delivery.json`, and `--skip-existing` makes reruns
+idempotent.
+
+Create the corresponding Google Calendar demo bookings on the support
+account's calendar:
+
+```bash
+python scripts/create_booking_test_cases.py --dry-run
+python scripts/create_booking_test_cases.py
+```
+
+It creates one 60-minute `Product demo - <product> - <First Last>` event per
+booking case, checks for busy slots first, skips events that already exist at
+the same time/title, and writes event ids and links to
+`data/email_test_case_bookings.json`. The real `create_booking` tool also
+appends the customer's first and last name after the booking reason
+automatically.
 
 ---
 

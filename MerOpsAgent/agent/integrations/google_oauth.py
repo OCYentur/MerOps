@@ -5,15 +5,26 @@ than an interactive flow. One-time setup:
 
     python -m agent.main auth-google
 
-which prints a consent URL, then exchanges the pasted code for a refresh
-token stored at ``GOOGLE_TOKEN_PATH``.
+The setup runs a localhost redirect (loopback) flow: a tiny HTTP server
+listens on the redirect URI, the consent URL is opened in a browser, and
+Google redirects back to localhost with the code. Google no longer allows
+the old ``urn:ietf:wg:oauth:2.0:oob`` redirect for web clients, and never
+for desktop clients - the loopback URI is the one that works for both,
+provided the OAuth client is a "Desktop app" (native) client or the URI is
+registered on the web client.
+
+The token is stored at ``GOOGLE_TOKEN_PATH``.
 """
 
 from __future__ import annotations
 
 import json
+import queue
+import threading
 import time
 import urllib.parse
+import webbrowser
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from typing import Any
 
@@ -21,6 +32,11 @@ from .http import request_json
 
 TOKEN_URI = "https://oauth2.googleapis.com/token"
 AUTH_URI = "https://accounts.google.com/o/oauth2/v2/auth"
+
+# Google's loopback redirect for installed apps. Any port on localhost is
+# allowed for a "Desktop app" client; a "Web application" client must have
+# this exact URI in its Authorized redirect URIs.
+DEFAULT_REDIRECT_URI = "http://localhost:8765/"
 
 DEFAULT_SCOPES = [
     "https://www.googleapis.com/auth/calendar",
@@ -115,7 +131,7 @@ class GoogleAuth:
         return str(access)
 
     # -- interactive setup -------------------------------------------------
-    def authorize_url(self, redirect_uri: str = "urn:ietf:wg:oauth:2.0:oob") -> str:
+    def authorize_url(self, redirect_uri: str = DEFAULT_REDIRECT_URI) -> str:
         if not self.client_id:
             raise GoogleAuthError("GOOGLE_CLIENT_ID is not set")
         params = urllib.parse.urlencode(
@@ -130,7 +146,9 @@ class GoogleAuth:
         )
         return f"{AUTH_URI}?{params}"
 
-    def exchange_code(self, code: str, redirect_uri: str = "urn:ietf:wg:oauth:2.0:oob") -> dict[str, Any]:
+    def exchange_code(
+        self, code: str, redirect_uri: str = DEFAULT_REDIRECT_URI
+    ) -> dict[str, Any]:
         if not self.client_id or not self.client_secret:
             raise GoogleAuthError("GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET are not set")
         response = request_json(
@@ -159,3 +177,153 @@ class GoogleAuth:
         )
         self.write(response)
         return response
+
+    def login(
+        self,
+        redirect_uri: str = DEFAULT_REDIRECT_URI,
+        *,
+        timeout: float = 300.0,
+        open_browser: bool = True,
+        prompt_input: bool = True,
+        echo: Any = print,
+    ) -> dict[str, Any]:
+        """Run the loopback consent flow and save the resulting token.
+
+        A tiny HTTP server listens on ``redirect_uri`` (which must be a
+        localhost URL). The consent URL is printed and opened in a browser;
+        when Google redirects back with ``?code=...`` the code is exchanged
+        for a refresh token. If the browser cannot reach this machine, the
+        user can paste the full redirect URL (or the code) in the terminal
+        instead - whichever arrives first wins.
+        """
+        parsed = urllib.parse.urlparse(redirect_uri)
+        if parsed.scheme != "http" or not parsed.hostname:
+            raise GoogleAuthError(
+                f"the redirect URI must be an http:// localhost URL, got {redirect_uri!r}"
+            )
+        host = parsed.hostname
+        port = parsed.port or 80
+
+        results: queue.Queue[tuple[str, str]] = queue.Queue()
+
+        class Handler(_CallbackHandler):
+            pass
+
+        try:
+            server = HTTPServer((host, port), Handler)
+        except OSError as exc:
+            raise GoogleAuthError(
+                f"cannot listen on {host}:{port} for the Google sign-in redirect ({exc}). "
+                "Close whatever is using that port, or set GOOGLE_REDIRECT_URI to "
+                "another localhost URL and register it with Google."
+            ) from exc
+        server.result = results  # type: ignore[attr-defined]
+        server.timeout = 0.5
+        stopped = threading.Event()
+
+        def serve() -> None:
+            while not stopped.is_set():
+                try:
+                    server.handle_request()
+                except OSError:
+                    return
+
+        threading.Thread(target=serve, daemon=True, name="google-oauth-callback").start()
+
+        if prompt_input:
+
+            def read_stdin() -> None:
+                try:
+                    while True:
+                        line = input()
+                        if line.strip():
+                            results.put(("pasted", line.strip()))
+                            return
+                except (EOFError, KeyboardInterrupt, OSError):
+                    return
+
+            threading.Thread(target=read_stdin, daemon=True, name="google-oauth-paste").start()
+
+        url = self.authorize_url(redirect_uri)
+        echo("Open this URL in a browser to approve access:\n")
+        echo(url)
+        echo(
+            f"\nWaiting for Google to redirect to {redirect_uri} ...\n"
+            "If the browser cannot return to this machine, copy the full redirect URL "
+            "from the address bar (or just the code) and paste it here, then press Enter.\n"
+        )
+        if open_browser:
+            try:
+                webbrowser.open(url)
+            except Exception:  # noqa: BLE001 - a missing browser is not fatal
+                pass
+
+        code = ""
+        try:
+            deadline = time.monotonic() + timeout
+            while not code:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise GoogleAuthError(
+                        f"timed out after {int(timeout)}s waiting for the Google sign-in redirect"
+                    )
+                try:
+                    kind, value = results.get(timeout=min(remaining, 0.5))
+                except queue.Empty:
+                    continue
+                if kind == "error":
+                    raise GoogleAuthError(f"Google refused the request: {value}")
+                code = extract_code(value) if kind == "pasted" else value
+        finally:
+            stopped.set()
+            try:
+                server.server_close()
+            except OSError:
+                pass
+        return self.exchange_code(code, redirect_uri)
+
+
+class _CallbackHandler(BaseHTTPRequestHandler):
+    """Receives Google's redirect with the authorisation code."""
+
+    def do_GET(self) -> None:  # noqa: N802 - name fixed by BaseHTTPRequestHandler
+        parsed = urllib.parse.urlparse(self.path)
+        params = urllib.parse.parse_qs(parsed.query)
+        error = (params.get("error") or [""])[0]
+        code = (params.get("code") or [""])[0]
+        if error:
+            message = f"Google sign-in failed: {error}. You can close this window."
+            self.server.result.put(("error", error))  # type: ignore[attr-defined]
+        elif code:
+            message = (
+                "Google sign-in complete. You can close this window and return "
+                "to the terminal."
+            )
+            self.server.result.put(("code", code))  # type: ignore[attr-defined]
+        else:
+            message = "Waiting for the Google sign-in redirect..."
+        payload = message.encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(payload)))
+        self.end_headers()
+        self.wfile.write(payload)
+
+    def log_message(self, *args: Any) -> None:
+        """Keep the terminal clean - the browser request is not news."""
+        return None
+
+
+def extract_code(text: str) -> str:
+    """Pull the authorisation code out of a pasted redirect URL or raw code."""
+    text = (text or "").strip().strip('"').strip("'")
+    if not text:
+        return ""
+    if "code=" in text or "error=" in text:
+        query = urllib.parse.urlparse(text).query if "?" in text else text
+        params = urllib.parse.parse_qs(query)
+        if params.get("error"):
+            raise GoogleAuthError(f"Google refused the request: {params['error'][0]}")
+        if params.get("code"):
+            return params["code"][0].strip()
+    return text

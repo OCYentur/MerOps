@@ -14,13 +14,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import traceback
 from typing import Any
 
 from .approval import ApprovalBroker
 from .clients import build_clients, google_connected
-from .config import SETTINGS, load_settings
+from .config import SETTINGS, dotenv_value, load_settings
 from .customers import CustomerStore
 from .loop import Agent, AgentConfig
 from .llm import ChatLLM, MockLLM
@@ -152,11 +153,14 @@ def cmd_slack(args: argparse.Namespace) -> int:
 def cmd_email(args: argparse.Namespace) -> int:
     from .channels.email import EmailChannel
 
+    # "request": there is no operator to ask in an inbox, so the customer's
+    # own request is the authorisation. Anything the customer did not ask
+    # for is refused, reported to support and never mentioned to them.
     channel, _settings, _mode = _make_channel(
         args,
         EmailChannel,
         system_prompt=build_system_prompt(EMAIL_CHANNEL_RULES),
-        default_approval="chat",
+        default_approval="request",
     )
     if args.once:
         print(f"handled {channel.poll_once()} message(s)")
@@ -297,6 +301,12 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     print(f"calendar backend: {clients.calendar_backend}")
     print(f"mail backend    : {clients.mail_backend}")
     print(f"google linked   : {'yes' if google_connected(settings) else 'no (stub mode)'}")
+    if not google_connected(settings) and not settings.allow_stub_backend:
+        print(
+            "                : bookings and mailbox tools are DISABLED until the "
+            "account is linked"
+        )
+        print("                : run 'python -m agent.main auth-google' to link it")
     print(f"tools           : {', '.join(registry.names())}")
     print(f"approval mode   : {_approval_mode(args, 'auto')}")
     notifier = build_support_notifier(settings, clients)
@@ -335,28 +345,57 @@ def cmd_support_test(args: argparse.Namespace) -> int:
     return 1
 
 
+def _mask(secret: str) -> str:
+    if not secret:
+        return "(not set)"
+    if len(secret) <= 24:
+        return secret[:4] + "..."
+    return secret[:16] + "..." + secret[-12:]
+
+
 def cmd_auth_google(args: argparse.Namespace) -> int:
     settings = load_settings()
-    from .integrations.google_oauth import GoogleAuth
+    from .integrations.google_oauth import GoogleAuth, GoogleAuthError
 
     auth = GoogleAuth(
         settings.google_token_path,
         settings.google_client_id,
         settings.google_client_secret,
     )
-    if not settings.google_client_id:
+    if not settings.google_client_id or not settings.google_client_secret:
         print("Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET first.", file=sys.stderr)
         return 1
 
-    print("Open this URL, approve access, then paste the code here:\n")
-    print(auth.authorize_url())
-    code = input("\ncode: ").strip()
-    if not code:
-        print("no code given")
-        return 1
+    redirect_uri = settings.google_redirect_uri
+    print(f"client id    : {_mask(settings.google_client_id)}")
+    print(f"redirect URI : {redirect_uri}")
+    # .env is read with setdefault, so a value exported in the shell wins over
+    # the file. Say so loudly: that is the usual reason a freshly pasted
+    # client id is not the one Google sees.
+    for key in ("GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_REDIRECT_URI"):
+        file_value = dotenv_value(key)
+        effective = os.environ.get(key, "")
+        if file_value and effective and effective != file_value:
+            print(
+                f"WARNING: {key} is set in the shell environment and overrides .env\n"
+                f"         using {_mask(effective)} instead of .env's {_mask(file_value)}\n"
+                f"         clear it with:  Remove-Item Env:{key}",
+                file=sys.stderr,
+            )
+    print()
+    print("If Google says 'Access blocked: This app's request is invalid' or")
+    print("'Error 400: redirect_uri_mismatch', the OAuth client does not accept")
+    print("this redirect URI:")
+    print("  - A 'Desktop app' (native) client accepts any http://localhost:<port>/ URI.")
+    print("  - A 'Web application' client needs this exact URI listed under")
+    print("    Authorized redirect URIs (Google Auth Platform -> Clients -> your client).")
+    print()
     try:
-        auth.exchange_code(code)
-    except Exception as exc:  # noqa: BLE001
+        auth.login(redirect_uri)
+    except GoogleAuthError as exc:
+        print(f"authorisation failed: {exc}", file=sys.stderr)
+        return 1
+    except Exception as exc:  # noqa: BLE001 - the CLI reports, it does not crash
         print(f"authorisation failed: {exc}", file=sys.stderr)
         return 1
     print(f"\nSaved credentials to {settings.google_token_path}")
@@ -369,11 +408,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--trace", action="store_true", help="print a per-step trace to stderr")
     parser.add_argument(
         "--approval",
-        choices=["auto", "prompt", "chat"],
+        choices=["auto", "prompt", "chat", "request"],
         default=None,
         help=(
             "how dangerous tools (booking, sending email) are approved. "
-            "Default: auto in the terminal, chat (user must confirm) on the server."
+            "Default: auto in the terminal, request (the customer asked for it) "
+            "in the mailbox, chat (user must confirm) on the server."
         ),
     )
     sub = parser.add_subparsers(dest="command", required=True)

@@ -40,6 +40,10 @@ MODEL_ERROR = "model_error"
 AGENT_ERROR = "agent_error"
 CHANNEL_ERROR = "channel_error"
 CLI_ERROR = "cli_error"
+# A tool failed for a reason on our side (refused, unreachable, unlinked).
+TOOL_ERROR = "tool_error"
+# A reply was withheld because it described internal machinery.
+REPLY_BLOCKED = "reply_blocked"
 
 MAX_BRIEF_CHARS = 300
 MAX_DETAIL_CHARS = 2000

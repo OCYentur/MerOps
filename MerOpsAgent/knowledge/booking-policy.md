@@ -9,6 +9,10 @@
    time with the timezone, and the event link if one exists.
 6. A booking may be cancelled by the user. Cancellations always need an
    explicit request naming the booking.
+7. The booking title must contain the booking reason followed by the
+   customer's first and last name, e.g.
+   `Product demo - Meridian Espresso Machine E1 - Taylor Torres`.
+   `create_booking` appends the customer name automatically when it is known.
 
 ## Time handling
 

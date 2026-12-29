@@ -24,6 +24,21 @@ from typing import Any, Callable, Sequence
 from .tools import ToolCall
 
 
+# Provider wording for "too many requests right now". This is not a broken
+# plan - it is a busy provider, and the agent simply has to try again.
+RATE_LIMIT_MARKERS = (
+    "rate limit",
+    "rate_limit",
+    "too many requests",
+    "requests per minute",
+    "requests per day",
+    "rpm",
+    "tpm",
+    "concurrency",
+    "slow down",
+)
+
+
 class LLMError(RuntimeError):
     """Raised when the model backend fails."""
 
@@ -129,7 +144,12 @@ class ChatLLM:
                 detail = exc.read().decode("utf-8", "replace")[:800]
                 status = exc.code
                 overloaded = status == 529 or "overloaded" in detail.lower() or "high load" in detail.lower()
-                retryable = status == 429 or status >= 500
+                # A 429 that is really an exhausted plan is not worth
+                # retrying: the money has to be topped up first.
+                plan_over = status == 402 or any(
+                    marker in detail.lower() for marker in PLAN_MARKERS
+                )
+                retryable = (status == 429 and not plan_over) or status >= 500
                 last_error = self._http_error(status, detail)
                 if not retryable or attempt == self.max_retries - 1:
                     raise last_error from exc
@@ -165,12 +185,20 @@ class ChatLLM:
             )
         # The plan ran out: no credits, an expired token plan, a lapsed
         # subscription. This is the failure an operator has to act on, so it
-        # says so in as few words as possible.
+        # says so in as few words as possible. Checked first: MiniMax phrases
+        # this as a rate limit ("Token Plan rate limit reached") but the fix
+        # is to top up, not to wait.
         if status == 402 or any(marker in lowered for marker in PLAN_MARKERS):
             return LLMError(
                 f"the model provider reports the token plan is exhausted or expired "
                 f"(HTTP {status}). Top up or renew the plan, or point the agent at "
                 f"another provider. Provider said: {detail}"
+            )
+        # The provider is busy, not broke: a plain request rate limit.
+        if status == 429 or any(marker in lowered for marker in RATE_LIMIT_MARKERS):
+            return LLMError(
+                f"the model provider is rate limiting requests (HTTP {status}). "
+                f"Try again shortly. Provider said: {detail}"
             )
         if status == 401 or status == 403:
             return LLMError(f"the model API rejected the key (HTTP {status}): {detail}")

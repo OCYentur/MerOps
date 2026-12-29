@@ -149,7 +149,10 @@ class SlackChannel(Channel):
                 )
             )
         except Exception as exc:  # noqa: BLE001
-            reply = f"Sorry, I hit an error: {exc}"
+            # The error text stays on our side: it goes to the support
+            # address, not to the channel.
+            self.report(exc)
+            reply = "I could not complete that just now. Our team has been notified."
 
         if channel:
             self.post_message(channel, reply or "(no reply)", thread_ts)

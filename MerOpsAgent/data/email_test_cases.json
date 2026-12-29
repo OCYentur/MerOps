@@ -1,0 +1,3336 @@
+{
+  "schema_version": 1,
+  "description": "Deterministic customer email test cases for the MerOps support mailbox, including catalog-backed expected replies.",
+  "generated_by": "scripts/generate_email_test_cases.py",
+  "seed": 20261229,
+  "reference_date": "2027-01-04",
+  "catalog": {
+    "path": "data/catalog.json",
+    "currency_note": "All prices are list prices in CAD and exclude VAT and shipping.",
+    "product_count": 12
+  },
+  "support": {
+    "company": "MerOps Company",
+    "email": "clawmain3004@gmail.com",
+    "timezone": "America/Toronto"
+  },
+  "summary": {
+    "total_cases": 100,
+    "booking_requests": 10,
+    "inquiry_types": {
+      "definition": 34,
+      "price": 33,
+      "comparison": 33
+    }
+  },
+  "test_cases": [
+    {
+      "id": "meropstestcase001",
+      "case_number": 1,
+      "email": "meropstestcase001@test.com",
+      "name": "Taylor Torres",
+      "first_name": "Taylor",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-1002",
+          "name": "Meridian Espresso Machine E2 Pro",
+          "category": "coffee-machines",
+          "price_display": "2499.00 CAD"
+        }
+      ],
+      "booking_requested": true,
+      "booking": {
+        "topic": "Product demo - Meridian Espresso Machine E2 Pro - Taylor Torres",
+        "product_id": "PRD-1002",
+        "product_name": "Meridian Espresso Machine E2 Pro",
+        "date": "2027-01-04",
+        "weekday": "Monday",
+        "start_time": "09:30",
+        "end_time": "10:30",
+        "timezone": "America/Toronto",
+        "duration_minutes": 60,
+        "attendee_email": "meropstestcase001@test.com"
+      },
+      "inquiry": {
+        "from": "Taylor Torres <meropstestcase001@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Meridian Espresso Machine E2 Pro",
+        "body": "Hi MerOps team,\n\nMy name is Taylor Torres. I'd like to know the list price of the Meridian Espresso Machine E2 Pro and whether it is available for immediate dispatch.\n\nI would also like to book a 60-minute product demo for the Meridian Espresso Machine E2 Pro on Monday, 2027-01-04 at 09:30 (America/Toronto).\n\nKind regards,\nTaylor Torres"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Taylor Torres <meropstestcase001@test.com>",
+        "subject": "Re: Price inquiry: Meridian Espresso Machine E2 Pro",
+        "body": "Hi Taylor,\n\nThanks for your inquiry. The Meridian Espresso Machine E2 Pro is priced at 2499.00 CAD per unit (list price, excludes VAT and shipping). 5 units are in stock and available for immediate dispatch. Dual-boiler prosumer espresso machine with saturated group head, PID on both boilers and a rotary pump. Designed for a busy office kitchen.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\nProduct demo: I have arranged a 60-minute product demo for the Meridian Espresso Machine E2 Pro on Monday, 2027-01-04 from 09:30 to 10:30 (America/Toronto). A calendar invitation has been sent to meropstestcase001@test.com.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase002",
+      "case_number": 2,
+      "email": "meropstestcase002@test.com",
+      "name": "Nora Cox",
+      "first_name": "Nora",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-5001",
+          "name": "Service Plan - Coffee (12 months)",
+          "category": "services",
+          "price_display": "179.00 CAD"
+        },
+        {
+          "id": "PRD-5002",
+          "name": "Onboarding Workshop (half day)",
+          "category": "services",
+          "price_display": "450.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Nora Cox <meropstestcase002@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Service Plan - Coffee (12 months) vs Onboarding Workshop (half day)",
+        "body": "Hi MerOps team,\n\nMy name is Nora Cox. Could you compare the Service Plan - Coffee (12 months) and the Onboarding Workshop (half day) for me? I'm trying to decide which one fits my needs.\n\nKind regards,\nNora Cox"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Nora Cox <meropstestcase002@test.com>",
+        "subject": "Re: Product comparison: Service Plan - Coffee (12 months) vs Onboarding Workshop (half day)",
+        "body": "Hi Nora,\n\nThanks for your inquiry. Here is a quick comparison of the Service Plan - Coffee (12 months) and the Onboarding Workshop (half day):\n- Service Plan - Coffee (12 months): 179.00 CAD; 999 in stock. Annual service plan covering one espresso machine: two preventive maintenance visits and unlimited repair labour.\n- Onboarding Workshop (half day): 450.00 CAD; 12 in stock. Half-day on-site workshop covering espresso basics, dial-in and milk texturing, for up to 8 people.\n\nThe Service Plan - Coffee (12 months) is the lower-priced option, while the Onboarding Workshop (half day) costs 271.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase003",
+      "case_number": 3,
+      "email": "meropstestcase003@test.com",
+      "name": "Ivy Ward",
+      "first_name": "Ivy",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-5003",
+          "name": "Maintenance Visit (single)",
+          "category": "services",
+          "price_display": "95.00 CAD"
+        }
+      ],
+      "booking_requested": true,
+      "booking": {
+        "topic": "Product demo - Maintenance Visit (single) - Ivy Ward",
+        "product_id": "PRD-5003",
+        "product_name": "Maintenance Visit (single)",
+        "date": "2027-01-05",
+        "weekday": "Tuesday",
+        "start_time": "10:00",
+        "end_time": "11:00",
+        "timezone": "America/Toronto",
+        "duration_minutes": 60,
+        "attendee_email": "meropstestcase003@test.com"
+      },
+      "inquiry": {
+        "from": "Ivy Ward <meropstestcase003@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Maintenance Visit (single)",
+        "body": "Hi MerOps team,\n\nMy name is Ivy Ward. How much does the Maintenance Visit (single) cost, and is it currently in stock?\n\nI would also like to book a 60-minute product demo for the Maintenance Visit (single) on Tuesday, 2027-01-05 at 10:00 (America/Toronto).\n\nKind regards,\nIvy Ward"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Ivy Ward <meropstestcase003@test.com>",
+        "subject": "Re: Price inquiry: Maintenance Visit (single)",
+        "body": "Hi Ivy,\n\nThanks for your inquiry. The Maintenance Visit (single) is priced at 95.00 CAD per unit (list price, excludes VAT and shipping). 999 units are in stock and available for immediate dispatch. Single preventive maintenance visit for one machine, including descaling and gasket replacement.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\nProduct demo: I have arranged a 60-minute product demo for the Maintenance Visit (single) on Tuesday, 2027-01-05 from 10:00 to 11:00 (America/Toronto). A calendar invitation has been sent to meropstestcase003@test.com.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase004",
+      "case_number": 4,
+      "email": "meropstestcase004@test.com",
+      "name": "Adam Green",
+      "first_name": "Adam",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-1001",
+          "name": "Meridian Espresso Machine E1",
+          "category": "coffee-machines",
+          "price_display": "1299.00 CAD"
+        },
+        {
+          "id": "PRD-1003",
+          "name": "Meridian Filter Coffee Brewer B1",
+          "category": "coffee-machines",
+          "price_display": "249.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Adam Green <meropstestcase004@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Meridian Espresso Machine E1 vs Meridian Filter Coffee Brewer B1",
+        "body": "Hi MerOps team,\n\nMy name is Adam Green. What are the main differences between the Meridian Espresso Machine E1 and the Meridian Filter Coffee Brewer B1, including price?\n\nKind regards,\nAdam Green"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Adam Green <meropstestcase004@test.com>",
+        "subject": "Re: Product comparison: Meridian Espresso Machine E1 vs Meridian Filter Coffee Brewer B1",
+        "body": "Hi Adam,\n\nThanks for your inquiry. Here is a quick comparison of the Meridian Espresso Machine E1 and the Meridian Filter Coffee Brewer B1:\n- Meridian Espresso Machine E1: 1299.00 CAD; 12 in stock. Single-boiler espresso machine with PID temperature control, steam wand and a 58mm portafilter. Suitable for a small office or home bar.\n- Meridian Filter Coffee Brewer B1: 249.00 CAD; 34 in stock. Batch filter brewer for up to 12 cups with a timer and a stainless steel carafe.\n\nThe Meridian Filter Coffee Brewer B1 is the lower-priced option, while the Meridian Espresso Machine E1 costs 1050.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase005",
+      "case_number": 5,
+      "email": "meropstestcase005@test.com",
+      "name": "Mason Collins",
+      "first_name": "Mason",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-2001",
+          "name": "Burr Grinder G5",
+          "category": "grinders",
+          "price_display": "429.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Mason Collins <meropstestcase005@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Burr Grinder G5",
+        "body": "Hi MerOps team,\n\nMy name is Mason Collins. I'm looking for a short overview of the Burr Grinder G5. What kind of product is it and what does it include?\n\nKind regards,\nMason Collins"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Mason Collins <meropstestcase005@test.com>",
+        "subject": "Re: Product overview request: Burr Grinder G5",
+        "body": "Hi Mason,\n\nThanks for reaching out. The Burr Grinder G5 is a conical burr grinder with 40 grind settings, timed dosing and a low-noise motor. It is listed at 429.00 CAD (list price, excludes VAT and shipping), and 21 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase006",
+      "case_number": 6,
+      "email": "meropstestcase006@test.com",
+      "name": "Ella Howard",
+      "first_name": "Ella",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-5002",
+          "name": "Onboarding Workshop (half day)",
+          "category": "services",
+          "price_display": "450.00 CAD"
+        },
+        {
+          "id": "PRD-5003",
+          "name": "Maintenance Visit (single)",
+          "category": "services",
+          "price_display": "95.00 CAD"
+        }
+      ],
+      "booking_requested": true,
+      "booking": {
+        "topic": "Product demo - Onboarding Workshop (half day) - Ella Howard",
+        "product_id": "PRD-5002",
+        "product_name": "Onboarding Workshop (half day)",
+        "date": "2027-01-06",
+        "weekday": "Wednesday",
+        "start_time": "09:30",
+        "end_time": "10:30",
+        "timezone": "America/Toronto",
+        "duration_minutes": 60,
+        "attendee_email": "meropstestcase006@test.com"
+      },
+      "inquiry": {
+        "from": "Ella Howard <meropstestcase006@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Onboarding Workshop (half day) vs Maintenance Visit (single)",
+        "body": "Hi MerOps team,\n\nMy name is Ella Howard. What are the main differences between the Onboarding Workshop (half day) and the Maintenance Visit (single), including price?\n\nI would also like to book a 60-minute product demo for the Onboarding Workshop (half day) on Wednesday, 2027-01-06 at 09:30 (America/Toronto).\n\nKind regards,\nElla Howard"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Ella Howard <meropstestcase006@test.com>",
+        "subject": "Re: Product comparison: Onboarding Workshop (half day) vs Maintenance Visit (single)",
+        "body": "Hi Ella,\n\nThanks for your inquiry. Here is a quick comparison of the Onboarding Workshop (half day) and the Maintenance Visit (single):\n- Onboarding Workshop (half day): 450.00 CAD; 12 in stock. Half-day on-site workshop covering espresso basics, dial-in and milk texturing, for up to 8 people.\n- Maintenance Visit (single): 95.00 CAD; 999 in stock. Single preventive maintenance visit for one machine, including descaling and gasket replacement.\n\nThe Maintenance Visit (single) is the lower-priced option, while the Onboarding Workshop (half day) costs 355.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\nProduct demo: I have arranged a 60-minute product demo for the Onboarding Workshop (half day) on Wednesday, 2027-01-06 from 09:30 to 10:30 (America/Toronto). A calendar invitation has been sent to meropstestcase006@test.com.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase007",
+      "case_number": 7,
+      "email": "meropstestcase007@test.com",
+      "name": "Zoe Wilson",
+      "first_name": "Zoe",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-1003",
+          "name": "Meridian Filter Coffee Brewer B1",
+          "category": "coffee-machines",
+          "price_display": "249.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Zoe Wilson <meropstestcase007@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Meridian Filter Coffee Brewer B1",
+        "body": "Hi MerOps team,\n\nMy name is Zoe Wilson. Could you please confirm the price and availability of the Meridian Filter Coffee Brewer B1?\n\nKind regards,\nZoe Wilson"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Zoe Wilson <meropstestcase007@test.com>",
+        "subject": "Re: Price inquiry: Meridian Filter Coffee Brewer B1",
+        "body": "Hi Zoe,\n\nThanks for your inquiry. The Meridian Filter Coffee Brewer B1 is priced at 249.00 CAD per unit (list price, excludes VAT and shipping). 34 units are in stock and available for immediate dispatch. Batch filter brewer for up to 12 cups with a timer and a stainless steel carafe.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase008",
+      "case_number": 8,
+      "email": "meropstestcase008@test.com",
+      "name": "Nora Wood",
+      "first_name": "Nora",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-3001",
+          "name": "Scale & Timer S1",
+          "category": "accessories",
+          "price_display": "129.00 CAD"
+        },
+        {
+          "id": "PRD-3002",
+          "name": "Milk Pitcher & Tamper Kit",
+          "category": "accessories",
+          "price_display": "59.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Nora Wood <meropstestcase008@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Scale & Timer S1 vs Milk Pitcher & Tamper Kit",
+        "body": "Hi MerOps team,\n\nMy name is Nora Wood. Could you compare the Scale & Timer S1 and the Milk Pitcher & Tamper Kit for me? I'm trying to decide which one fits my needs.\n\nKind regards,\nNora Wood"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Nora Wood <meropstestcase008@test.com>",
+        "subject": "Re: Product comparison: Scale & Timer S1 vs Milk Pitcher & Tamper Kit",
+        "body": "Hi Nora,\n\nThanks for your inquiry. Here is a quick comparison of the Scale & Timer S1 and the Milk Pitcher & Tamper Kit:\n- Scale & Timer S1: 129.00 CAD; 44 in stock. Brew scale with a built-in timer, 0.1g precision and a silicone mat.\n- Milk Pitcher & Tamper Kit: 59.00 CAD; 58 in stock. 600ml stainless steel milk pitcher with a matching 58mm tamper.\n\nThe Milk Pitcher & Tamper Kit is the lower-priced option, while the Scale & Timer S1 costs 70.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase009",
+      "case_number": 9,
+      "email": "meropstestcase009@test.com",
+      "name": "Lucas Garcia",
+      "first_name": "Lucas",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-2002",
+          "name": "Hand Grinder H2",
+          "category": "grinders",
+          "price_display": "89.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Lucas Garcia <meropstestcase009@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Hand Grinder H2",
+        "body": "Hi MerOps team,\n\nMy name is Lucas Garcia. Can you tell me what the Hand Grinder H2 is and what it is designed for?\n\nKind regards,\nLucas Garcia"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Lucas Garcia <meropstestcase009@test.com>",
+        "subject": "Re: Product overview request: Hand Grinder H2",
+        "body": "Hi Lucas,\n\nThanks for reaching out. The Hand Grinder H2 is a stainless steel hand grinder for filter and immersion brews. It is listed at 89.00 CAD (list price, excludes VAT and shipping), and 76 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase010",
+      "case_number": 10,
+      "email": "meropstestcase010@test.com",
+      "name": "Taylor Ward",
+      "first_name": "Taylor",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-5002",
+          "name": "Onboarding Workshop (half day)",
+          "category": "services",
+          "price_display": "450.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Taylor Ward <meropstestcase010@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Onboarding Workshop (half day)",
+        "body": "Hi MerOps team,\n\nMy name is Taylor Ward. I'm looking for a short overview of the Onboarding Workshop (half day). What kind of product is it and what does it include?\n\nKind regards,\nTaylor Ward"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Taylor Ward <meropstestcase010@test.com>",
+        "subject": "Re: Product overview request: Onboarding Workshop (half day)",
+        "body": "Hi Taylor,\n\nThanks for reaching out. The Onboarding Workshop (half day) is a half-day on-site workshop covering espresso basics, dial-in and milk texturing, for up to 8 people. It is listed at 450.00 CAD (list price, excludes VAT and shipping), and 12 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase011",
+      "case_number": 11,
+      "email": "meropstestcase011@test.com",
+      "name": "Logan Parker",
+      "first_name": "Logan",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-5001",
+          "name": "Service Plan - Coffee (12 months)",
+          "category": "services",
+          "price_display": "179.00 CAD"
+        },
+        {
+          "id": "PRD-5003",
+          "name": "Maintenance Visit (single)",
+          "category": "services",
+          "price_display": "95.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Logan Parker <meropstestcase011@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Service Plan - Coffee (12 months) vs Maintenance Visit (single)",
+        "body": "Hi MerOps team,\n\nMy name is Logan Parker. Could you compare the Service Plan - Coffee (12 months) and the Maintenance Visit (single) for me? I'm trying to decide which one fits my needs.\n\nKind regards,\nLogan Parker"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Logan Parker <meropstestcase011@test.com>",
+        "subject": "Re: Product comparison: Service Plan - Coffee (12 months) vs Maintenance Visit (single)",
+        "body": "Hi Logan,\n\nThanks for your inquiry. Here is a quick comparison of the Service Plan - Coffee (12 months) and the Maintenance Visit (single):\n- Service Plan - Coffee (12 months): 179.00 CAD; 999 in stock. Annual service plan covering one espresso machine: two preventive maintenance visits and unlimited repair labour.\n- Maintenance Visit (single): 95.00 CAD; 999 in stock. Single preventive maintenance visit for one machine, including descaling and gasket replacement.\n\nThe Maintenance Visit (single) is the lower-priced option, while the Service Plan - Coffee (12 months) costs 84.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase012",
+      "case_number": 12,
+      "email": "meropstestcase012@test.com",
+      "name": "Nora Torres",
+      "first_name": "Nora",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-2001",
+          "name": "Burr Grinder G5",
+          "category": "grinders",
+          "price_display": "429.00 CAD"
+        },
+        {
+          "id": "PRD-2002",
+          "name": "Hand Grinder H2",
+          "category": "grinders",
+          "price_display": "89.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Nora Torres <meropstestcase012@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Burr Grinder G5 vs Hand Grinder H2",
+        "body": "Hi MerOps team,\n\nMy name is Nora Torres. I'm considering the Burr Grinder G5 and the Hand Grinder H2. How do they differ in features and price?\n\nKind regards,\nNora Torres"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Nora Torres <meropstestcase012@test.com>",
+        "subject": "Re: Product comparison: Burr Grinder G5 vs Hand Grinder H2",
+        "body": "Hi Nora,\n\nThanks for your inquiry. Here is a quick comparison of the Burr Grinder G5 and the Hand Grinder H2:\n- Burr Grinder G5: 429.00 CAD; 21 in stock. Conical burr grinder with 40 grind settings, timed dosing and a low-noise motor.\n- Hand Grinder H2: 89.00 CAD; 76 in stock. Stainless steel hand grinder for filter and immersion brews.\n\nThe Hand Grinder H2 is the lower-priced option, while the Burr Grinder G5 costs 340.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase013",
+      "case_number": 13,
+      "email": "meropstestcase013@test.com",
+      "name": "Miles Adams",
+      "first_name": "Miles",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-3001",
+          "name": "Scale & Timer S1",
+          "category": "accessories",
+          "price_display": "129.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Miles Adams <meropstestcase013@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Scale & Timer S1",
+        "body": "Hi MerOps team,\n\nMy name is Miles Adams. I'm looking for a short overview of the Scale & Timer S1. What kind of product is it and what does it include?\n\nKind regards,\nMiles Adams"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Miles Adams <meropstestcase013@test.com>",
+        "subject": "Re: Product overview request: Scale & Timer S1",
+        "body": "Hi Miles,\n\nThanks for reaching out. The Scale & Timer S1 is a brew scale with a built-in timer, 0.1g precision and a silicone mat. It is listed at 129.00 CAD (list price, excludes VAT and shipping), and 44 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase014",
+      "case_number": 14,
+      "email": "meropstestcase014@test.com",
+      "name": "Hazel Lewis",
+      "first_name": "Hazel",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-5001",
+          "name": "Service Plan - Coffee (12 months)",
+          "category": "services",
+          "price_display": "179.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Hazel Lewis <meropstestcase014@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Service Plan - Coffee (12 months)",
+        "body": "Hi MerOps team,\n\nMy name is Hazel Lewis. Could you please give me a brief description of the Service Plan - Coffee (12 months)?\n\nKind regards,\nHazel Lewis"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Hazel Lewis <meropstestcase014@test.com>",
+        "subject": "Re: Product overview request: Service Plan - Coffee (12 months)",
+        "body": "Hi Hazel,\n\nThanks for reaching out. The Service Plan - Coffee (12 months) is a annual service plan covering one espresso machine: two preventive maintenance visits and unlimited repair labour. It is listed at 179.00 CAD (list price, excludes VAT and shipping), and 999 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase015",
+      "case_number": 15,
+      "email": "meropstestcase015@test.com",
+      "name": "Clara Scott",
+      "first_name": "Clara",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-3002",
+          "name": "Milk Pitcher & Tamper Kit",
+          "category": "accessories",
+          "price_display": "59.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Clara Scott <meropstestcase015@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Milk Pitcher & Tamper Kit",
+        "body": "Hi MerOps team,\n\nMy name is Clara Scott. I'm looking for a short overview of the Milk Pitcher & Tamper Kit. What kind of product is it and what does it include?\n\nKind regards,\nClara Scott"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Clara Scott <meropstestcase015@test.com>",
+        "subject": "Re: Product overview request: Milk Pitcher & Tamper Kit",
+        "body": "Hi Clara,\n\nThanks for reaching out. The Milk Pitcher & Tamper Kit is a 600ml stainless steel milk pitcher with a matching 58mm tamper. It is listed at 59.00 CAD (list price, excludes VAT and shipping), and 58 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase016",
+      "case_number": 16,
+      "email": "meropstestcase016@test.com",
+      "name": "Leo Wood",
+      "first_name": "Leo",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-4001",
+          "name": "Desk Speaker Pair D3",
+          "category": "audio",
+          "price_display": "349.00 CAD"
+        },
+        {
+          "id": "PRD-4002",
+          "name": "Conference Microphone M2",
+          "category": "audio",
+          "price_display": "199.00 CAD"
+        }
+      ],
+      "booking_requested": true,
+      "booking": {
+        "topic": "Product demo - Desk Speaker Pair D3 - Leo Wood",
+        "product_id": "PRD-4001",
+        "product_name": "Desk Speaker Pair D3",
+        "date": "2027-01-07",
+        "weekday": "Thursday",
+        "start_time": "13:00",
+        "end_time": "14:00",
+        "timezone": "America/Toronto",
+        "duration_minutes": 60,
+        "attendee_email": "meropstestcase016@test.com"
+      },
+      "inquiry": {
+        "from": "Leo Wood <meropstestcase016@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Desk Speaker Pair D3 vs Conference Microphone M2",
+        "body": "Hi MerOps team,\n\nMy name is Leo Wood. I'm considering the Desk Speaker Pair D3 and the Conference Microphone M2. How do they differ in features and price?\n\nI would also like to book a 60-minute product demo for the Desk Speaker Pair D3 on Thursday, 2027-01-07 at 13:00 (America/Toronto).\n\nKind regards,\nLeo Wood"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Leo Wood <meropstestcase016@test.com>",
+        "subject": "Re: Product comparison: Desk Speaker Pair D3 vs Conference Microphone M2",
+        "body": "Hi Leo,\n\nThanks for your inquiry. Here is a quick comparison of the Desk Speaker Pair D3 and the Conference Microphone M2:\n- Desk Speaker Pair D3: 349.00 CAD; 18 in stock. Active desktop speakers with USB-C and Bluetooth 5.3, 2x20W.\n- Conference Microphone M2: 199.00 CAD; 26 in stock. Cardioid USB microphone with a mute button and a zero-latency monitor port.\n\nThe Conference Microphone M2 is the lower-priced option, while the Desk Speaker Pair D3 costs 150.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\nProduct demo: I have arranged a 60-minute product demo for the Desk Speaker Pair D3 on Thursday, 2027-01-07 from 13:00 to 14:00 (America/Toronto). A calendar invitation has been sent to meropstestcase016@test.com.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase017",
+      "case_number": 17,
+      "email": "meropstestcase017@test.com",
+      "name": "Lucas Harris",
+      "first_name": "Lucas",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-5003",
+          "name": "Maintenance Visit (single)",
+          "category": "services",
+          "price_display": "95.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Lucas Harris <meropstestcase017@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Maintenance Visit (single)",
+        "body": "Hi MerOps team,\n\nMy name is Lucas Harris. Can you tell me what the Maintenance Visit (single) is and what it is designed for?\n\nKind regards,\nLucas Harris"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Lucas Harris <meropstestcase017@test.com>",
+        "subject": "Re: Product overview request: Maintenance Visit (single)",
+        "body": "Hi Lucas,\n\nThanks for reaching out. The Maintenance Visit (single) is a single preventive maintenance visit for one machine, including descaling and gasket replacement. It is listed at 95.00 CAD (list price, excludes VAT and shipping), and 999 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase018",
+      "case_number": 18,
+      "email": "meropstestcase018@test.com",
+      "name": "Ethan Lee",
+      "first_name": "Ethan",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-1001",
+          "name": "Meridian Espresso Machine E1",
+          "category": "coffee-machines",
+          "price_display": "1299.00 CAD"
+        },
+        {
+          "id": "PRD-1002",
+          "name": "Meridian Espresso Machine E2 Pro",
+          "category": "coffee-machines",
+          "price_display": "2499.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Ethan Lee <meropstestcase018@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Meridian Espresso Machine E1 vs Meridian Espresso Machine E2 Pro",
+        "body": "Hi MerOps team,\n\nMy name is Ethan Lee. Could you compare the Meridian Espresso Machine E1 and the Meridian Espresso Machine E2 Pro for me? I'm trying to decide which one fits my needs.\n\nKind regards,\nEthan Lee"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Ethan Lee <meropstestcase018@test.com>",
+        "subject": "Re: Product comparison: Meridian Espresso Machine E1 vs Meridian Espresso Machine E2 Pro",
+        "body": "Hi Ethan,\n\nThanks for your inquiry. Here is a quick comparison of the Meridian Espresso Machine E1 and the Meridian Espresso Machine E2 Pro:\n- Meridian Espresso Machine E1: 1299.00 CAD; 12 in stock. Single-boiler espresso machine with PID temperature control, steam wand and a 58mm portafilter. Suitable for a small office or home bar.\n- Meridian Espresso Machine E2 Pro: 2499.00 CAD; 5 in stock. Dual-boiler prosumer espresso machine with saturated group head, PID on both boilers and a rotary pump. Designed for a busy office kitchen.\n\nThe Meridian Espresso Machine E1 is the lower-priced option, while the Meridian Espresso Machine E2 Pro costs 1200.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase019",
+      "case_number": 19,
+      "email": "meropstestcase019@test.com",
+      "name": "Quinn Richardson",
+      "first_name": "Quinn",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-4001",
+          "name": "Desk Speaker Pair D3",
+          "category": "audio",
+          "price_display": "349.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Quinn Richardson <meropstestcase019@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Desk Speaker Pair D3",
+        "body": "Hi MerOps team,\n\nMy name is Quinn Richardson. Could you please confirm the price and availability of the Desk Speaker Pair D3?\n\nKind regards,\nQuinn Richardson"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Quinn Richardson <meropstestcase019@test.com>",
+        "subject": "Re: Price inquiry: Desk Speaker Pair D3",
+        "body": "Hi Quinn,\n\nThanks for your inquiry. The Desk Speaker Pair D3 is priced at 349.00 CAD per unit (list price, excludes VAT and shipping). 18 units are in stock and available for immediate dispatch. Active desktop speakers with USB-C and Bluetooth 5.3, 2x20W.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase020",
+      "case_number": 20,
+      "email": "meropstestcase020@test.com",
+      "name": "Liam Garcia",
+      "first_name": "Liam",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-1002",
+          "name": "Meridian Espresso Machine E2 Pro",
+          "category": "coffee-machines",
+          "price_display": "2499.00 CAD"
+        },
+        {
+          "id": "PRD-1003",
+          "name": "Meridian Filter Coffee Brewer B1",
+          "category": "coffee-machines",
+          "price_display": "249.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Liam Garcia <meropstestcase020@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Meridian Espresso Machine E2 Pro vs Meridian Filter Coffee Brewer B1",
+        "body": "Hi MerOps team,\n\nMy name is Liam Garcia. Could you compare the Meridian Espresso Machine E2 Pro and the Meridian Filter Coffee Brewer B1 for me? I'm trying to decide which one fits my needs.\n\nKind regards,\nLiam Garcia"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Liam Garcia <meropstestcase020@test.com>",
+        "subject": "Re: Product comparison: Meridian Espresso Machine E2 Pro vs Meridian Filter Coffee Brewer B1",
+        "body": "Hi Liam,\n\nThanks for your inquiry. Here is a quick comparison of the Meridian Espresso Machine E2 Pro and the Meridian Filter Coffee Brewer B1:\n- Meridian Espresso Machine E2 Pro: 2499.00 CAD; 5 in stock. Dual-boiler prosumer espresso machine with saturated group head, PID on both boilers and a rotary pump. Designed for a busy office kitchen.\n- Meridian Filter Coffee Brewer B1: 249.00 CAD; 34 in stock. Batch filter brewer for up to 12 cups with a timer and a stainless steel carafe.\n\nThe Meridian Filter Coffee Brewer B1 is the lower-priced option, while the Meridian Espresso Machine E2 Pro costs 2250.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase021",
+      "case_number": 21,
+      "email": "meropstestcase021@test.com",
+      "name": "Celeste Gomez",
+      "first_name": "Celeste",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-4001",
+          "name": "Desk Speaker Pair D3",
+          "category": "audio",
+          "price_display": "349.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Celeste Gomez <meropstestcase021@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Desk Speaker Pair D3",
+        "body": "Hi MerOps team,\n\nMy name is Celeste Gomez. Can you tell me what the Desk Speaker Pair D3 is and what it is designed for?\n\nKind regards,\nCeleste Gomez"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Celeste Gomez <meropstestcase021@test.com>",
+        "subject": "Re: Product overview request: Desk Speaker Pair D3",
+        "body": "Hi Celeste,\n\nThanks for reaching out. The Desk Speaker Pair D3 is a active desktop speakers with USB-C and Bluetooth 5.3, 2x20W. It is listed at 349.00 CAD (list price, excludes VAT and shipping), and 18 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase022",
+      "case_number": 22,
+      "email": "meropstestcase022@test.com",
+      "name": "Lucas Patel",
+      "first_name": "Lucas",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-1001",
+          "name": "Meridian Espresso Machine E1",
+          "category": "coffee-machines",
+          "price_display": "1299.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Lucas Patel <meropstestcase022@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Meridian Espresso Machine E1",
+        "body": "Hi MerOps team,\n\nMy name is Lucas Patel. Could you please give me a brief description of the Meridian Espresso Machine E1?\n\nKind regards,\nLucas Patel"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Lucas Patel <meropstestcase022@test.com>",
+        "subject": "Re: Product overview request: Meridian Espresso Machine E1",
+        "body": "Hi Lucas,\n\nThanks for reaching out. The Meridian Espresso Machine E1 is a single-boiler espresso machine with PID temperature control, steam wand and a 58mm portafilter. Suitable for a small office or home bar. It is listed at 1299.00 CAD (list price, excludes VAT and shipping), and 12 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase023",
+      "case_number": 23,
+      "email": "meropstestcase023@test.com",
+      "name": "Freya Lee",
+      "first_name": "Freya",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-4001",
+          "name": "Desk Speaker Pair D3",
+          "category": "audio",
+          "price_display": "349.00 CAD"
+        },
+        {
+          "id": "PRD-4002",
+          "name": "Conference Microphone M2",
+          "category": "audio",
+          "price_display": "199.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Freya Lee <meropstestcase023@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Desk Speaker Pair D3 vs Conference Microphone M2",
+        "body": "Hi MerOps team,\n\nMy name is Freya Lee. I'm considering the Desk Speaker Pair D3 and the Conference Microphone M2. How do they differ in features and price?\n\nKind regards,\nFreya Lee"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Freya Lee <meropstestcase023@test.com>",
+        "subject": "Re: Product comparison: Desk Speaker Pair D3 vs Conference Microphone M2",
+        "body": "Hi Freya,\n\nThanks for your inquiry. Here is a quick comparison of the Desk Speaker Pair D3 and the Conference Microphone M2:\n- Desk Speaker Pair D3: 349.00 CAD; 18 in stock. Active desktop speakers with USB-C and Bluetooth 5.3, 2x20W.\n- Conference Microphone M2: 199.00 CAD; 26 in stock. Cardioid USB microphone with a mute button and a zero-latency monitor port.\n\nThe Conference Microphone M2 is the lower-priced option, while the Desk Speaker Pair D3 costs 150.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase024",
+      "case_number": 24,
+      "email": "meropstestcase024@test.com",
+      "name": "Tessa Garcia",
+      "first_name": "Tessa",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-2002",
+          "name": "Hand Grinder H2",
+          "category": "grinders",
+          "price_display": "89.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Tessa Garcia <meropstestcase024@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Hand Grinder H2",
+        "body": "Hi MerOps team,\n\nMy name is Tessa Garcia. How much does the Hand Grinder H2 cost, and is it currently in stock?\n\nKind regards,\nTessa Garcia"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Tessa Garcia <meropstestcase024@test.com>",
+        "subject": "Re: Price inquiry: Hand Grinder H2",
+        "body": "Hi Tessa,\n\nThanks for your inquiry. The Hand Grinder H2 is priced at 89.00 CAD per unit (list price, excludes VAT and shipping). 76 units are in stock and available for immediate dispatch. Stainless steel hand grinder for filter and immersion brews.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase025",
+      "case_number": 25,
+      "email": "meropstestcase025@test.com",
+      "name": "Chloe Anderson",
+      "first_name": "Chloe",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-1003",
+          "name": "Meridian Filter Coffee Brewer B1",
+          "category": "coffee-machines",
+          "price_display": "249.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Chloe Anderson <meropstestcase025@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Meridian Filter Coffee Brewer B1",
+        "body": "Hi MerOps team,\n\nMy name is Chloe Anderson. Could you please give me a brief description of the Meridian Filter Coffee Brewer B1?\n\nKind regards,\nChloe Anderson"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Chloe Anderson <meropstestcase025@test.com>",
+        "subject": "Re: Product overview request: Meridian Filter Coffee Brewer B1",
+        "body": "Hi Chloe,\n\nThanks for reaching out. The Meridian Filter Coffee Brewer B1 is a batch filter brewer for up to 12 cups with a timer and a stainless steel carafe. It is listed at 249.00 CAD (list price, excludes VAT and shipping), and 34 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase026",
+      "case_number": 26,
+      "email": "meropstestcase026@test.com",
+      "name": "Clara Morgan",
+      "first_name": "Clara",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-4002",
+          "name": "Conference Microphone M2",
+          "category": "audio",
+          "price_display": "199.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Clara Morgan <meropstestcase026@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Conference Microphone M2",
+        "body": "Hi MerOps team,\n\nMy name is Clara Morgan. Could you please give me a brief description of the Conference Microphone M2?\n\nKind regards,\nClara Morgan"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Clara Morgan <meropstestcase026@test.com>",
+        "subject": "Re: Product overview request: Conference Microphone M2",
+        "body": "Hi Clara,\n\nThanks for reaching out. The Conference Microphone M2 is a cardioid USB microphone with a mute button and a zero-latency monitor port. It is listed at 199.00 CAD (list price, excludes VAT and shipping), and 26 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase027",
+      "case_number": 27,
+      "email": "meropstestcase027@test.com",
+      "name": "Nathan Cox",
+      "first_name": "Nathan",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-1002",
+          "name": "Meridian Espresso Machine E2 Pro",
+          "category": "coffee-machines",
+          "price_display": "2499.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Nathan Cox <meropstestcase027@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Meridian Espresso Machine E2 Pro",
+        "body": "Hi MerOps team,\n\nMy name is Nathan Cox. Could you please give me a brief description of the Meridian Espresso Machine E2 Pro?\n\nKind regards,\nNathan Cox"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Nathan Cox <meropstestcase027@test.com>",
+        "subject": "Re: Product overview request: Meridian Espresso Machine E2 Pro",
+        "body": "Hi Nathan,\n\nThanks for reaching out. The Meridian Espresso Machine E2 Pro is a dual-boiler prosumer espresso machine with saturated group head, PID on both boilers and a rotary pump. Designed for a busy office kitchen. It is listed at 2499.00 CAD (list price, excludes VAT and shipping), and 5 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase028",
+      "case_number": 28,
+      "email": "meropstestcase028@test.com",
+      "name": "Stella Nguyen",
+      "first_name": "Stella",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-5002",
+          "name": "Onboarding Workshop (half day)",
+          "category": "services",
+          "price_display": "450.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Stella Nguyen <meropstestcase028@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Onboarding Workshop (half day)",
+        "body": "Hi MerOps team,\n\nMy name is Stella Nguyen. How much does the Onboarding Workshop (half day) cost, and is it currently in stock?\n\nKind regards,\nStella Nguyen"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Stella Nguyen <meropstestcase028@test.com>",
+        "subject": "Re: Price inquiry: Onboarding Workshop (half day)",
+        "body": "Hi Stella,\n\nThanks for your inquiry. The Onboarding Workshop (half day) is priced at 450.00 CAD per unit (list price, excludes VAT and shipping). 12 units are in stock and available for immediate dispatch. Half-day on-site workshop covering espresso basics, dial-in and milk texturing, for up to 8 people.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase029",
+      "case_number": 29,
+      "email": "meropstestcase029@test.com",
+      "name": "Hannah Moore",
+      "first_name": "Hannah",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-1003",
+          "name": "Meridian Filter Coffee Brewer B1",
+          "category": "coffee-machines",
+          "price_display": "249.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Hannah Moore <meropstestcase029@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Meridian Filter Coffee Brewer B1",
+        "body": "Hi MerOps team,\n\nMy name is Hannah Moore. Can you tell me what the Meridian Filter Coffee Brewer B1 is and what it is designed for?\n\nKind regards,\nHannah Moore"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Hannah Moore <meropstestcase029@test.com>",
+        "subject": "Re: Product overview request: Meridian Filter Coffee Brewer B1",
+        "body": "Hi Hannah,\n\nThanks for reaching out. The Meridian Filter Coffee Brewer B1 is a batch filter brewer for up to 12 cups with a timer and a stainless steel carafe. It is listed at 249.00 CAD (list price, excludes VAT and shipping), and 34 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase030",
+      "case_number": 30,
+      "email": "meropstestcase030@test.com",
+      "name": "Alice Howard",
+      "first_name": "Alice",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-5001",
+          "name": "Service Plan - Coffee (12 months)",
+          "category": "services",
+          "price_display": "179.00 CAD"
+        },
+        {
+          "id": "PRD-5003",
+          "name": "Maintenance Visit (single)",
+          "category": "services",
+          "price_display": "95.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Alice Howard <meropstestcase030@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Service Plan - Coffee (12 months) vs Maintenance Visit (single)",
+        "body": "Hi MerOps team,\n\nMy name is Alice Howard. Could you compare the Service Plan - Coffee (12 months) and the Maintenance Visit (single) for me? I'm trying to decide which one fits my needs.\n\nKind regards,\nAlice Howard"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Alice Howard <meropstestcase030@test.com>",
+        "subject": "Re: Product comparison: Service Plan - Coffee (12 months) vs Maintenance Visit (single)",
+        "body": "Hi Alice,\n\nThanks for your inquiry. Here is a quick comparison of the Service Plan - Coffee (12 months) and the Maintenance Visit (single):\n- Service Plan - Coffee (12 months): 179.00 CAD; 999 in stock. Annual service plan covering one espresso machine: two preventive maintenance visits and unlimited repair labour.\n- Maintenance Visit (single): 95.00 CAD; 999 in stock. Single preventive maintenance visit for one machine, including descaling and gasket replacement.\n\nThe Maintenance Visit (single) is the lower-priced option, while the Service Plan - Coffee (12 months) costs 84.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase031",
+      "case_number": 31,
+      "email": "meropstestcase031@test.com",
+      "name": "Zoe Garcia",
+      "first_name": "Zoe",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-3001",
+          "name": "Scale & Timer S1",
+          "category": "accessories",
+          "price_display": "129.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Zoe Garcia <meropstestcase031@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Scale & Timer S1",
+        "body": "Hi MerOps team,\n\nMy name is Zoe Garcia. I'm looking for a short overview of the Scale & Timer S1. What kind of product is it and what does it include?\n\nKind regards,\nZoe Garcia"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Zoe Garcia <meropstestcase031@test.com>",
+        "subject": "Re: Product overview request: Scale & Timer S1",
+        "body": "Hi Zoe,\n\nThanks for reaching out. The Scale & Timer S1 is a brew scale with a built-in timer, 0.1g precision and a silicone mat. It is listed at 129.00 CAD (list price, excludes VAT and shipping), and 44 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase032",
+      "case_number": 32,
+      "email": "meropstestcase032@test.com",
+      "name": "Aria Howard",
+      "first_name": "Aria",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-3002",
+          "name": "Milk Pitcher & Tamper Kit",
+          "category": "accessories",
+          "price_display": "59.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Aria Howard <meropstestcase032@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Milk Pitcher & Tamper Kit",
+        "body": "Hi MerOps team,\n\nMy name is Aria Howard. Could you please give me a brief description of the Milk Pitcher & Tamper Kit?\n\nKind regards,\nAria Howard"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Aria Howard <meropstestcase032@test.com>",
+        "subject": "Re: Product overview request: Milk Pitcher & Tamper Kit",
+        "body": "Hi Aria,\n\nThanks for reaching out. The Milk Pitcher & Tamper Kit is a 600ml stainless steel milk pitcher with a matching 58mm tamper. It is listed at 59.00 CAD (list price, excludes VAT and shipping), and 58 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase033",
+      "case_number": 33,
+      "email": "meropstestcase033@test.com",
+      "name": "Adam Anderson",
+      "first_name": "Adam",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-5001",
+          "name": "Service Plan - Coffee (12 months)",
+          "category": "services",
+          "price_display": "179.00 CAD"
+        },
+        {
+          "id": "PRD-5002",
+          "name": "Onboarding Workshop (half day)",
+          "category": "services",
+          "price_display": "450.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Adam Anderson <meropstestcase033@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Service Plan - Coffee (12 months) vs Onboarding Workshop (half day)",
+        "body": "Hi MerOps team,\n\nMy name is Adam Anderson. I'm considering the Service Plan - Coffee (12 months) and the Onboarding Workshop (half day). How do they differ in features and price?\n\nKind regards,\nAdam Anderson"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Adam Anderson <meropstestcase033@test.com>",
+        "subject": "Re: Product comparison: Service Plan - Coffee (12 months) vs Onboarding Workshop (half day)",
+        "body": "Hi Adam,\n\nThanks for your inquiry. Here is a quick comparison of the Service Plan - Coffee (12 months) and the Onboarding Workshop (half day):\n- Service Plan - Coffee (12 months): 179.00 CAD; 999 in stock. Annual service plan covering one espresso machine: two preventive maintenance visits and unlimited repair labour.\n- Onboarding Workshop (half day): 450.00 CAD; 12 in stock. Half-day on-site workshop covering espresso basics, dial-in and milk texturing, for up to 8 people.\n\nThe Service Plan - Coffee (12 months) is the lower-priced option, while the Onboarding Workshop (half day) costs 271.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase034",
+      "case_number": 34,
+      "email": "meropstestcase034@test.com",
+      "name": "Wyatt Bailey",
+      "first_name": "Wyatt",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-5001",
+          "name": "Service Plan - Coffee (12 months)",
+          "category": "services",
+          "price_display": "179.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Wyatt Bailey <meropstestcase034@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Service Plan - Coffee (12 months)",
+        "body": "Hi MerOps team,\n\nMy name is Wyatt Bailey. How much does the Service Plan - Coffee (12 months) cost, and is it currently in stock?\n\nKind regards,\nWyatt Bailey"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Wyatt Bailey <meropstestcase034@test.com>",
+        "subject": "Re: Price inquiry: Service Plan - Coffee (12 months)",
+        "body": "Hi Wyatt,\n\nThanks for your inquiry. The Service Plan - Coffee (12 months) is priced at 179.00 CAD per unit (list price, excludes VAT and shipping). 999 units are in stock and available for immediate dispatch. Annual service plan covering one espresso machine: two preventive maintenance visits and unlimited repair labour.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase035",
+      "case_number": 35,
+      "email": "meropstestcase035@test.com",
+      "name": "Hunter Walker",
+      "first_name": "Hunter",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-1001",
+          "name": "Meridian Espresso Machine E1",
+          "category": "coffee-machines",
+          "price_display": "1299.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Hunter Walker <meropstestcase035@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Meridian Espresso Machine E1",
+        "body": "Hi MerOps team,\n\nMy name is Hunter Walker. How much does the Meridian Espresso Machine E1 cost, and is it currently in stock?\n\nKind regards,\nHunter Walker"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Hunter Walker <meropstestcase035@test.com>",
+        "subject": "Re: Price inquiry: Meridian Espresso Machine E1",
+        "body": "Hi Hunter,\n\nThanks for your inquiry. The Meridian Espresso Machine E1 is priced at 1299.00 CAD per unit (list price, excludes VAT and shipping). 12 units are in stock and available for immediate dispatch. Single-boiler espresso machine with PID temperature control, steam wand and a 58mm portafilter. Suitable for a small office or home bar.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase036",
+      "case_number": 36,
+      "email": "meropstestcase036@test.com",
+      "name": "Jordan Rogers",
+      "first_name": "Jordan",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-1002",
+          "name": "Meridian Espresso Machine E2 Pro",
+          "category": "coffee-machines",
+          "price_display": "2499.00 CAD"
+        },
+        {
+          "id": "PRD-1003",
+          "name": "Meridian Filter Coffee Brewer B1",
+          "category": "coffee-machines",
+          "price_display": "249.00 CAD"
+        }
+      ],
+      "booking_requested": true,
+      "booking": {
+        "topic": "Product demo - Meridian Espresso Machine E2 Pro - Jordan Rogers",
+        "product_id": "PRD-1002",
+        "product_name": "Meridian Espresso Machine E2 Pro",
+        "date": "2027-01-08",
+        "weekday": "Friday",
+        "start_time": "13:00",
+        "end_time": "14:00",
+        "timezone": "America/Toronto",
+        "duration_minutes": 60,
+        "attendee_email": "meropstestcase036@test.com"
+      },
+      "inquiry": {
+        "from": "Jordan Rogers <meropstestcase036@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Meridian Espresso Machine E2 Pro vs Meridian Filter Coffee Brewer B1",
+        "body": "Hi MerOps team,\n\nMy name is Jordan Rogers. What are the main differences between the Meridian Espresso Machine E2 Pro and the Meridian Filter Coffee Brewer B1, including price?\n\nI would also like to book a 60-minute product demo for the Meridian Espresso Machine E2 Pro on Friday, 2027-01-08 at 13:00 (America/Toronto).\n\nKind regards,\nJordan Rogers"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Jordan Rogers <meropstestcase036@test.com>",
+        "subject": "Re: Product comparison: Meridian Espresso Machine E2 Pro vs Meridian Filter Coffee Brewer B1",
+        "body": "Hi Jordan,\n\nThanks for your inquiry. Here is a quick comparison of the Meridian Espresso Machine E2 Pro and the Meridian Filter Coffee Brewer B1:\n- Meridian Espresso Machine E2 Pro: 2499.00 CAD; 5 in stock. Dual-boiler prosumer espresso machine with saturated group head, PID on both boilers and a rotary pump. Designed for a busy office kitchen.\n- Meridian Filter Coffee Brewer B1: 249.00 CAD; 34 in stock. Batch filter brewer for up to 12 cups with a timer and a stainless steel carafe.\n\nThe Meridian Filter Coffee Brewer B1 is the lower-priced option, while the Meridian Espresso Machine E2 Pro costs 2250.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\nProduct demo: I have arranged a 60-minute product demo for the Meridian Espresso Machine E2 Pro on Friday, 2027-01-08 from 13:00 to 14:00 (America/Toronto). A calendar invitation has been sent to meropstestcase036@test.com.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase037",
+      "case_number": 37,
+      "email": "meropstestcase037@test.com",
+      "name": "Blake Kelly",
+      "first_name": "Blake",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-3001",
+          "name": "Scale & Timer S1",
+          "category": "accessories",
+          "price_display": "129.00 CAD"
+        },
+        {
+          "id": "PRD-3002",
+          "name": "Milk Pitcher & Tamper Kit",
+          "category": "accessories",
+          "price_display": "59.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Blake Kelly <meropstestcase037@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Scale & Timer S1 vs Milk Pitcher & Tamper Kit",
+        "body": "Hi MerOps team,\n\nMy name is Blake Kelly. What are the main differences between the Scale & Timer S1 and the Milk Pitcher & Tamper Kit, including price?\n\nKind regards,\nBlake Kelly"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Blake Kelly <meropstestcase037@test.com>",
+        "subject": "Re: Product comparison: Scale & Timer S1 vs Milk Pitcher & Tamper Kit",
+        "body": "Hi Blake,\n\nThanks for your inquiry. Here is a quick comparison of the Scale & Timer S1 and the Milk Pitcher & Tamper Kit:\n- Scale & Timer S1: 129.00 CAD; 44 in stock. Brew scale with a built-in timer, 0.1g precision and a silicone mat.\n- Milk Pitcher & Tamper Kit: 59.00 CAD; 58 in stock. 600ml stainless steel milk pitcher with a matching 58mm tamper.\n\nThe Milk Pitcher & Tamper Kit is the lower-priced option, while the Scale & Timer S1 costs 70.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase038",
+      "case_number": 38,
+      "email": "meropstestcase038@test.com",
+      "name": "Nathan Wood",
+      "first_name": "Nathan",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-2001",
+          "name": "Burr Grinder G5",
+          "category": "grinders",
+          "price_display": "429.00 CAD"
+        }
+      ],
+      "booking_requested": true,
+      "booking": {
+        "topic": "Product demo - Burr Grinder G5 - Nathan Wood",
+        "product_id": "PRD-2001",
+        "product_name": "Burr Grinder G5",
+        "date": "2027-01-11",
+        "weekday": "Monday",
+        "start_time": "15:00",
+        "end_time": "16:00",
+        "timezone": "America/Toronto",
+        "duration_minutes": 60,
+        "attendee_email": "meropstestcase038@test.com"
+      },
+      "inquiry": {
+        "from": "Nathan Wood <meropstestcase038@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Burr Grinder G5",
+        "body": "Hi MerOps team,\n\nMy name is Nathan Wood. I'm looking for a short overview of the Burr Grinder G5. What kind of product is it and what does it include?\n\nI would also like to book a 60-minute product demo for the Burr Grinder G5 on Monday, 2027-01-11 at 15:00 (America/Toronto).\n\nKind regards,\nNathan Wood"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Nathan Wood <meropstestcase038@test.com>",
+        "subject": "Re: Product overview request: Burr Grinder G5",
+        "body": "Hi Nathan,\n\nThanks for reaching out. The Burr Grinder G5 is a conical burr grinder with 40 grind settings, timed dosing and a low-noise motor. It is listed at 429.00 CAD (list price, excludes VAT and shipping), and 21 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\nProduct demo: I have arranged a 60-minute product demo for the Burr Grinder G5 on Monday, 2027-01-11 from 15:00 to 16:00 (America/Toronto). A calendar invitation has been sent to meropstestcase038@test.com.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase039",
+      "case_number": 39,
+      "email": "meropstestcase039@test.com",
+      "name": "Ryan Thompson",
+      "first_name": "Ryan",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-1001",
+          "name": "Meridian Espresso Machine E1",
+          "category": "coffee-machines",
+          "price_display": "1299.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Ryan Thompson <meropstestcase039@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Meridian Espresso Machine E1",
+        "body": "Hi MerOps team,\n\nMy name is Ryan Thompson. Could you please give me a brief description of the Meridian Espresso Machine E1?\n\nKind regards,\nRyan Thompson"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Ryan Thompson <meropstestcase039@test.com>",
+        "subject": "Re: Product overview request: Meridian Espresso Machine E1",
+        "body": "Hi Ryan,\n\nThanks for reaching out. The Meridian Espresso Machine E1 is a single-boiler espresso machine with PID temperature control, steam wand and a 58mm portafilter. Suitable for a small office or home bar. It is listed at 1299.00 CAD (list price, excludes VAT and shipping), and 12 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase040",
+      "case_number": 40,
+      "email": "meropstestcase040@test.com",
+      "name": "Caleb Howard",
+      "first_name": "Caleb",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-4002",
+          "name": "Conference Microphone M2",
+          "category": "audio",
+          "price_display": "199.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Caleb Howard <meropstestcase040@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Conference Microphone M2",
+        "body": "Hi MerOps team,\n\nMy name is Caleb Howard. Can you tell me what the Conference Microphone M2 is and what it is designed for?\n\nKind regards,\nCaleb Howard"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Caleb Howard <meropstestcase040@test.com>",
+        "subject": "Re: Product overview request: Conference Microphone M2",
+        "body": "Hi Caleb,\n\nThanks for reaching out. The Conference Microphone M2 is a cardioid USB microphone with a mute button and a zero-latency monitor port. It is listed at 199.00 CAD (list price, excludes VAT and shipping), and 26 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase041",
+      "case_number": 41,
+      "email": "meropstestcase041@test.com",
+      "name": "Hannah Turner",
+      "first_name": "Hannah",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-1001",
+          "name": "Meridian Espresso Machine E1",
+          "category": "coffee-machines",
+          "price_display": "1299.00 CAD"
+        },
+        {
+          "id": "PRD-1003",
+          "name": "Meridian Filter Coffee Brewer B1",
+          "category": "coffee-machines",
+          "price_display": "249.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Hannah Turner <meropstestcase041@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Meridian Espresso Machine E1 vs Meridian Filter Coffee Brewer B1",
+        "body": "Hi MerOps team,\n\nMy name is Hannah Turner. I'm considering the Meridian Espresso Machine E1 and the Meridian Filter Coffee Brewer B1. How do they differ in features and price?\n\nKind regards,\nHannah Turner"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Hannah Turner <meropstestcase041@test.com>",
+        "subject": "Re: Product comparison: Meridian Espresso Machine E1 vs Meridian Filter Coffee Brewer B1",
+        "body": "Hi Hannah,\n\nThanks for your inquiry. Here is a quick comparison of the Meridian Espresso Machine E1 and the Meridian Filter Coffee Brewer B1:\n- Meridian Espresso Machine E1: 1299.00 CAD; 12 in stock. Single-boiler espresso machine with PID temperature control, steam wand and a 58mm portafilter. Suitable for a small office or home bar.\n- Meridian Filter Coffee Brewer B1: 249.00 CAD; 34 in stock. Batch filter brewer for up to 12 cups with a timer and a stainless steel carafe.\n\nThe Meridian Filter Coffee Brewer B1 is the lower-priced option, while the Meridian Espresso Machine E1 costs 1050.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase042",
+      "case_number": 42,
+      "email": "meropstestcase042@test.com",
+      "name": "Liam Brooks",
+      "first_name": "Liam",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-1001",
+          "name": "Meridian Espresso Machine E1",
+          "category": "coffee-machines",
+          "price_display": "1299.00 CAD"
+        },
+        {
+          "id": "PRD-1002",
+          "name": "Meridian Espresso Machine E2 Pro",
+          "category": "coffee-machines",
+          "price_display": "2499.00 CAD"
+        }
+      ],
+      "booking_requested": true,
+      "booking": {
+        "topic": "Product demo - Meridian Espresso Machine E1 - Liam Brooks",
+        "product_id": "PRD-1001",
+        "product_name": "Meridian Espresso Machine E1",
+        "date": "2027-01-12",
+        "weekday": "Tuesday",
+        "start_time": "09:30",
+        "end_time": "10:30",
+        "timezone": "America/Toronto",
+        "duration_minutes": 60,
+        "attendee_email": "meropstestcase042@test.com"
+      },
+      "inquiry": {
+        "from": "Liam Brooks <meropstestcase042@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Meridian Espresso Machine E1 vs Meridian Espresso Machine E2 Pro",
+        "body": "Hi MerOps team,\n\nMy name is Liam Brooks. I'm considering the Meridian Espresso Machine E1 and the Meridian Espresso Machine E2 Pro. How do they differ in features and price?\n\nI would also like to book a 60-minute product demo for the Meridian Espresso Machine E1 on Tuesday, 2027-01-12 at 09:30 (America/Toronto).\n\nKind regards,\nLiam Brooks"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Liam Brooks <meropstestcase042@test.com>",
+        "subject": "Re: Product comparison: Meridian Espresso Machine E1 vs Meridian Espresso Machine E2 Pro",
+        "body": "Hi Liam,\n\nThanks for your inquiry. Here is a quick comparison of the Meridian Espresso Machine E1 and the Meridian Espresso Machine E2 Pro:\n- Meridian Espresso Machine E1: 1299.00 CAD; 12 in stock. Single-boiler espresso machine with PID temperature control, steam wand and a 58mm portafilter. Suitable for a small office or home bar.\n- Meridian Espresso Machine E2 Pro: 2499.00 CAD; 5 in stock. Dual-boiler prosumer espresso machine with saturated group head, PID on both boilers and a rotary pump. Designed for a busy office kitchen.\n\nThe Meridian Espresso Machine E1 is the lower-priced option, while the Meridian Espresso Machine E2 Pro costs 1200.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\nProduct demo: I have arranged a 60-minute product demo for the Meridian Espresso Machine E1 on Tuesday, 2027-01-12 from 09:30 to 10:30 (America/Toronto). A calendar invitation has been sent to meropstestcase042@test.com.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase043",
+      "case_number": 43,
+      "email": "meropstestcase043@test.com",
+      "name": "Mason Lee",
+      "first_name": "Mason",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-5001",
+          "name": "Service Plan - Coffee (12 months)",
+          "category": "services",
+          "price_display": "179.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Mason Lee <meropstestcase043@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Service Plan - Coffee (12 months)",
+        "body": "Hi MerOps team,\n\nMy name is Mason Lee. Could you please give me a brief description of the Service Plan - Coffee (12 months)?\n\nKind regards,\nMason Lee"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Mason Lee <meropstestcase043@test.com>",
+        "subject": "Re: Product overview request: Service Plan - Coffee (12 months)",
+        "body": "Hi Mason,\n\nThanks for reaching out. The Service Plan - Coffee (12 months) is a annual service plan covering one espresso machine: two preventive maintenance visits and unlimited repair labour. It is listed at 179.00 CAD (list price, excludes VAT and shipping), and 999 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase044",
+      "case_number": 44,
+      "email": "meropstestcase044@test.com",
+      "name": "Ruby Bennett",
+      "first_name": "Ruby",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-3002",
+          "name": "Milk Pitcher & Tamper Kit",
+          "category": "accessories",
+          "price_display": "59.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Ruby Bennett <meropstestcase044@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Milk Pitcher & Tamper Kit",
+        "body": "Hi MerOps team,\n\nMy name is Ruby Bennett. How much does the Milk Pitcher & Tamper Kit cost, and is it currently in stock?\n\nKind regards,\nRuby Bennett"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Ruby Bennett <meropstestcase044@test.com>",
+        "subject": "Re: Price inquiry: Milk Pitcher & Tamper Kit",
+        "body": "Hi Ruby,\n\nThanks for your inquiry. The Milk Pitcher & Tamper Kit is priced at 59.00 CAD per unit (list price, excludes VAT and shipping). 58 units are in stock and available for immediate dispatch. 600ml stainless steel milk pitcher with a matching 58mm tamper.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase045",
+      "case_number": 45,
+      "email": "meropstestcase045@test.com",
+      "name": "Quinn Hill",
+      "first_name": "Quinn",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-3001",
+          "name": "Scale & Timer S1",
+          "category": "accessories",
+          "price_display": "129.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Quinn Hill <meropstestcase045@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Scale & Timer S1",
+        "body": "Hi MerOps team,\n\nMy name is Quinn Hill. How much does the Scale & Timer S1 cost, and is it currently in stock?\n\nKind regards,\nQuinn Hill"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Quinn Hill <meropstestcase045@test.com>",
+        "subject": "Re: Price inquiry: Scale & Timer S1",
+        "body": "Hi Quinn,\n\nThanks for your inquiry. The Scale & Timer S1 is priced at 129.00 CAD per unit (list price, excludes VAT and shipping). 44 units are in stock and available for immediate dispatch. Brew scale with a built-in timer, 0.1g precision and a silicone mat.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase046",
+      "case_number": 46,
+      "email": "meropstestcase046@test.com",
+      "name": "Wyatt Kelly",
+      "first_name": "Wyatt",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-4002",
+          "name": "Conference Microphone M2",
+          "category": "audio",
+          "price_display": "199.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Wyatt Kelly <meropstestcase046@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Conference Microphone M2",
+        "body": "Hi MerOps team,\n\nMy name is Wyatt Kelly. How much does the Conference Microphone M2 cost, and is it currently in stock?\n\nKind regards,\nWyatt Kelly"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Wyatt Kelly <meropstestcase046@test.com>",
+        "subject": "Re: Price inquiry: Conference Microphone M2",
+        "body": "Hi Wyatt,\n\nThanks for your inquiry. The Conference Microphone M2 is priced at 199.00 CAD per unit (list price, excludes VAT and shipping). 26 units are in stock and available for immediate dispatch. Cardioid USB microphone with a mute button and a zero-latency monitor port.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase047",
+      "case_number": 47,
+      "email": "meropstestcase047@test.com",
+      "name": "Ryan Murphy",
+      "first_name": "Ryan",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-2001",
+          "name": "Burr Grinder G5",
+          "category": "grinders",
+          "price_display": "429.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Ryan Murphy <meropstestcase047@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Burr Grinder G5",
+        "body": "Hi MerOps team,\n\nMy name is Ryan Murphy. Could you please confirm the price and availability of the Burr Grinder G5?\n\nKind regards,\nRyan Murphy"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Ryan Murphy <meropstestcase047@test.com>",
+        "subject": "Re: Price inquiry: Burr Grinder G5",
+        "body": "Hi Ryan,\n\nThanks for your inquiry. The Burr Grinder G5 is priced at 429.00 CAD per unit (list price, excludes VAT and shipping). 21 units are in stock and available for immediate dispatch. Conical burr grinder with 40 grind settings, timed dosing and a low-noise motor.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase048",
+      "case_number": 48,
+      "email": "meropstestcase048@test.com",
+      "name": "Ella Baker",
+      "first_name": "Ella",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-5003",
+          "name": "Maintenance Visit (single)",
+          "category": "services",
+          "price_display": "95.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Ella Baker <meropstestcase048@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Maintenance Visit (single)",
+        "body": "Hi MerOps team,\n\nMy name is Ella Baker. Can you tell me what the Maintenance Visit (single) is and what it is designed for?\n\nKind regards,\nElla Baker"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Ella Baker <meropstestcase048@test.com>",
+        "subject": "Re: Product overview request: Maintenance Visit (single)",
+        "body": "Hi Ella,\n\nThanks for reaching out. The Maintenance Visit (single) is a single preventive maintenance visit for one machine, including descaling and gasket replacement. It is listed at 95.00 CAD (list price, excludes VAT and shipping), and 999 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase049",
+      "case_number": 49,
+      "email": "meropstestcase049@test.com",
+      "name": "Tessa Lee",
+      "first_name": "Tessa",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-5002",
+          "name": "Onboarding Workshop (half day)",
+          "category": "services",
+          "price_display": "450.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Tessa Lee <meropstestcase049@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Onboarding Workshop (half day)",
+        "body": "Hi MerOps team,\n\nMy name is Tessa Lee. I'd like to know the list price of the Onboarding Workshop (half day) and whether it is available for immediate dispatch.\n\nKind regards,\nTessa Lee"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Tessa Lee <meropstestcase049@test.com>",
+        "subject": "Re: Price inquiry: Onboarding Workshop (half day)",
+        "body": "Hi Tessa,\n\nThanks for your inquiry. The Onboarding Workshop (half day) is priced at 450.00 CAD per unit (list price, excludes VAT and shipping). 12 units are in stock and available for immediate dispatch. Half-day on-site workshop covering espresso basics, dial-in and milk texturing, for up to 8 people.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase050",
+      "case_number": 50,
+      "email": "meropstestcase050@test.com",
+      "name": "Scarlett Walker",
+      "first_name": "Scarlett",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-2001",
+          "name": "Burr Grinder G5",
+          "category": "grinders",
+          "price_display": "429.00 CAD"
+        },
+        {
+          "id": "PRD-2002",
+          "name": "Hand Grinder H2",
+          "category": "grinders",
+          "price_display": "89.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Scarlett Walker <meropstestcase050@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Burr Grinder G5 vs Hand Grinder H2",
+        "body": "Hi MerOps team,\n\nMy name is Scarlett Walker. What are the main differences between the Burr Grinder G5 and the Hand Grinder H2, including price?\n\nKind regards,\nScarlett Walker"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Scarlett Walker <meropstestcase050@test.com>",
+        "subject": "Re: Product comparison: Burr Grinder G5 vs Hand Grinder H2",
+        "body": "Hi Scarlett,\n\nThanks for your inquiry. Here is a quick comparison of the Burr Grinder G5 and the Hand Grinder H2:\n- Burr Grinder G5: 429.00 CAD; 21 in stock. Conical burr grinder with 40 grind settings, timed dosing and a low-noise motor.\n- Hand Grinder H2: 89.00 CAD; 76 in stock. Stainless steel hand grinder for filter and immersion brews.\n\nThe Hand Grinder H2 is the lower-priced option, while the Burr Grinder G5 costs 340.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase051",
+      "case_number": 51,
+      "email": "meropstestcase051@test.com",
+      "name": "Taylor Jackson",
+      "first_name": "Taylor",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-5002",
+          "name": "Onboarding Workshop (half day)",
+          "category": "services",
+          "price_display": "450.00 CAD"
+        },
+        {
+          "id": "PRD-5003",
+          "name": "Maintenance Visit (single)",
+          "category": "services",
+          "price_display": "95.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Taylor Jackson <meropstestcase051@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Onboarding Workshop (half day) vs Maintenance Visit (single)",
+        "body": "Hi MerOps team,\n\nMy name is Taylor Jackson. Could you compare the Onboarding Workshop (half day) and the Maintenance Visit (single) for me? I'm trying to decide which one fits my needs.\n\nKind regards,\nTaylor Jackson"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Taylor Jackson <meropstestcase051@test.com>",
+        "subject": "Re: Product comparison: Onboarding Workshop (half day) vs Maintenance Visit (single)",
+        "body": "Hi Taylor,\n\nThanks for your inquiry. Here is a quick comparison of the Onboarding Workshop (half day) and the Maintenance Visit (single):\n- Onboarding Workshop (half day): 450.00 CAD; 12 in stock. Half-day on-site workshop covering espresso basics, dial-in and milk texturing, for up to 8 people.\n- Maintenance Visit (single): 95.00 CAD; 999 in stock. Single preventive maintenance visit for one machine, including descaling and gasket replacement.\n\nThe Maintenance Visit (single) is the lower-priced option, while the Onboarding Workshop (half day) costs 355.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase052",
+      "case_number": 52,
+      "email": "meropstestcase052@test.com",
+      "name": "Hazel Nelson",
+      "first_name": "Hazel",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-5001",
+          "name": "Service Plan - Coffee (12 months)",
+          "category": "services",
+          "price_display": "179.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Hazel Nelson <meropstestcase052@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Service Plan - Coffee (12 months)",
+        "body": "Hi MerOps team,\n\nMy name is Hazel Nelson. How much does the Service Plan - Coffee (12 months) cost, and is it currently in stock?\n\nKind regards,\nHazel Nelson"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Hazel Nelson <meropstestcase052@test.com>",
+        "subject": "Re: Price inquiry: Service Plan - Coffee (12 months)",
+        "body": "Hi Hazel,\n\nThanks for your inquiry. The Service Plan - Coffee (12 months) is priced at 179.00 CAD per unit (list price, excludes VAT and shipping). 999 units are in stock and available for immediate dispatch. Annual service plan covering one espresso machine: two preventive maintenance visits and unlimited repair labour.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase053",
+      "case_number": 53,
+      "email": "meropstestcase053@test.com",
+      "name": "Noah Patel",
+      "first_name": "Noah",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-5003",
+          "name": "Maintenance Visit (single)",
+          "category": "services",
+          "price_display": "95.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Noah Patel <meropstestcase053@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Maintenance Visit (single)",
+        "body": "Hi MerOps team,\n\nMy name is Noah Patel. How much does the Maintenance Visit (single) cost, and is it currently in stock?\n\nKind regards,\nNoah Patel"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Noah Patel <meropstestcase053@test.com>",
+        "subject": "Re: Price inquiry: Maintenance Visit (single)",
+        "body": "Hi Noah,\n\nThanks for your inquiry. The Maintenance Visit (single) is priced at 95.00 CAD per unit (list price, excludes VAT and shipping). 999 units are in stock and available for immediate dispatch. Single preventive maintenance visit for one machine, including descaling and gasket replacement.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase054",
+      "case_number": 54,
+      "email": "meropstestcase054@test.com",
+      "name": "Lucas Green",
+      "first_name": "Lucas",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-2002",
+          "name": "Hand Grinder H2",
+          "category": "grinders",
+          "price_display": "89.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Lucas Green <meropstestcase054@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Hand Grinder H2",
+        "body": "Hi MerOps team,\n\nMy name is Lucas Green. How much does the Hand Grinder H2 cost, and is it currently in stock?\n\nKind regards,\nLucas Green"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Lucas Green <meropstestcase054@test.com>",
+        "subject": "Re: Price inquiry: Hand Grinder H2",
+        "body": "Hi Lucas,\n\nThanks for your inquiry. The Hand Grinder H2 is priced at 89.00 CAD per unit (list price, excludes VAT and shipping). 76 units are in stock and available for immediate dispatch. Stainless steel hand grinder for filter and immersion brews.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase055",
+      "case_number": 55,
+      "email": "meropstestcase055@test.com",
+      "name": "Ethan Bell",
+      "first_name": "Ethan",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-2002",
+          "name": "Hand Grinder H2",
+          "category": "grinders",
+          "price_display": "89.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Ethan Bell <meropstestcase055@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Hand Grinder H2",
+        "body": "Hi MerOps team,\n\nMy name is Ethan Bell. Could you please give me a brief description of the Hand Grinder H2?\n\nKind regards,\nEthan Bell"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Ethan Bell <meropstestcase055@test.com>",
+        "subject": "Re: Product overview request: Hand Grinder H2",
+        "body": "Hi Ethan,\n\nThanks for reaching out. The Hand Grinder H2 is a stainless steel hand grinder for filter and immersion brews. It is listed at 89.00 CAD (list price, excludes VAT and shipping), and 76 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase056",
+      "case_number": 56,
+      "email": "meropstestcase056@test.com",
+      "name": "Reid Evans",
+      "first_name": "Reid",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-4001",
+          "name": "Desk Speaker Pair D3",
+          "category": "audio",
+          "price_display": "349.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Reid Evans <meropstestcase056@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Desk Speaker Pair D3",
+        "body": "Hi MerOps team,\n\nMy name is Reid Evans. Can you tell me what the Desk Speaker Pair D3 is and what it is designed for?\n\nKind regards,\nReid Evans"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Reid Evans <meropstestcase056@test.com>",
+        "subject": "Re: Product overview request: Desk Speaker Pair D3",
+        "body": "Hi Reid,\n\nThanks for reaching out. The Desk Speaker Pair D3 is a active desktop speakers with USB-C and Bluetooth 5.3, 2x20W. It is listed at 349.00 CAD (list price, excludes VAT and shipping), and 18 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase057",
+      "case_number": 57,
+      "email": "meropstestcase057@test.com",
+      "name": "Lydia Cox",
+      "first_name": "Lydia",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-3002",
+          "name": "Milk Pitcher & Tamper Kit",
+          "category": "accessories",
+          "price_display": "59.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Lydia Cox <meropstestcase057@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Milk Pitcher & Tamper Kit",
+        "body": "Hi MerOps team,\n\nMy name is Lydia Cox. I'd like to know the list price of the Milk Pitcher & Tamper Kit and whether it is available for immediate dispatch.\n\nKind regards,\nLydia Cox"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Lydia Cox <meropstestcase057@test.com>",
+        "subject": "Re: Price inquiry: Milk Pitcher & Tamper Kit",
+        "body": "Hi Lydia,\n\nThanks for your inquiry. The Milk Pitcher & Tamper Kit is priced at 59.00 CAD per unit (list price, excludes VAT and shipping). 58 units are in stock and available for immediate dispatch. 600ml stainless steel milk pitcher with a matching 58mm tamper.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase058",
+      "case_number": 58,
+      "email": "meropstestcase058@test.com",
+      "name": "Owen Hill",
+      "first_name": "Owen",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-4001",
+          "name": "Desk Speaker Pair D3",
+          "category": "audio",
+          "price_display": "349.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Owen Hill <meropstestcase058@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Desk Speaker Pair D3",
+        "body": "Hi MerOps team,\n\nMy name is Owen Hill. How much does the Desk Speaker Pair D3 cost, and is it currently in stock?\n\nKind regards,\nOwen Hill"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Owen Hill <meropstestcase058@test.com>",
+        "subject": "Re: Price inquiry: Desk Speaker Pair D3",
+        "body": "Hi Owen,\n\nThanks for your inquiry. The Desk Speaker Pair D3 is priced at 349.00 CAD per unit (list price, excludes VAT and shipping). 18 units are in stock and available for immediate dispatch. Active desktop speakers with USB-C and Bluetooth 5.3, 2x20W.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase059",
+      "case_number": 59,
+      "email": "meropstestcase059@test.com",
+      "name": "Naomi Wilson",
+      "first_name": "Naomi",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-2001",
+          "name": "Burr Grinder G5",
+          "category": "grinders",
+          "price_display": "429.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Naomi Wilson <meropstestcase059@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Burr Grinder G5",
+        "body": "Hi MerOps team,\n\nMy name is Naomi Wilson. How much does the Burr Grinder G5 cost, and is it currently in stock?\n\nKind regards,\nNaomi Wilson"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Naomi Wilson <meropstestcase059@test.com>",
+        "subject": "Re: Price inquiry: Burr Grinder G5",
+        "body": "Hi Naomi,\n\nThanks for your inquiry. The Burr Grinder G5 is priced at 429.00 CAD per unit (list price, excludes VAT and shipping). 21 units are in stock and available for immediate dispatch. Conical burr grinder with 40 grind settings, timed dosing and a low-noise motor.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase060",
+      "case_number": 60,
+      "email": "meropstestcase060@test.com",
+      "name": "Violet Moore",
+      "first_name": "Violet",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-1003",
+          "name": "Meridian Filter Coffee Brewer B1",
+          "category": "coffee-machines",
+          "price_display": "249.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Violet Moore <meropstestcase060@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Meridian Filter Coffee Brewer B1",
+        "body": "Hi MerOps team,\n\nMy name is Violet Moore. I'd like to know the list price of the Meridian Filter Coffee Brewer B1 and whether it is available for immediate dispatch.\n\nKind regards,\nViolet Moore"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Violet Moore <meropstestcase060@test.com>",
+        "subject": "Re: Price inquiry: Meridian Filter Coffee Brewer B1",
+        "body": "Hi Violet,\n\nThanks for your inquiry. The Meridian Filter Coffee Brewer B1 is priced at 249.00 CAD per unit (list price, excludes VAT and shipping). 34 units are in stock and available for immediate dispatch. Batch filter brewer for up to 12 cups with a timer and a stainless steel carafe.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase061",
+      "case_number": 61,
+      "email": "meropstestcase061@test.com",
+      "name": "Ruby Evans",
+      "first_name": "Ruby",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-5002",
+          "name": "Onboarding Workshop (half day)",
+          "category": "services",
+          "price_display": "450.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Ruby Evans <meropstestcase061@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Onboarding Workshop (half day)",
+        "body": "Hi MerOps team,\n\nMy name is Ruby Evans. I'm looking for a short overview of the Onboarding Workshop (half day). What kind of product is it and what does it include?\n\nKind regards,\nRuby Evans"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Ruby Evans <meropstestcase061@test.com>",
+        "subject": "Re: Product overview request: Onboarding Workshop (half day)",
+        "body": "Hi Ruby,\n\nThanks for reaching out. The Onboarding Workshop (half day) is a half-day on-site workshop covering espresso basics, dial-in and milk texturing, for up to 8 people. It is listed at 450.00 CAD (list price, excludes VAT and shipping), and 12 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase062",
+      "case_number": 62,
+      "email": "meropstestcase062@test.com",
+      "name": "Violet Wood",
+      "first_name": "Violet",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-5001",
+          "name": "Service Plan - Coffee (12 months)",
+          "category": "services",
+          "price_display": "179.00 CAD"
+        },
+        {
+          "id": "PRD-5003",
+          "name": "Maintenance Visit (single)",
+          "category": "services",
+          "price_display": "95.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Violet Wood <meropstestcase062@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Service Plan - Coffee (12 months) vs Maintenance Visit (single)",
+        "body": "Hi MerOps team,\n\nMy name is Violet Wood. What are the main differences between the Service Plan - Coffee (12 months) and the Maintenance Visit (single), including price?\n\nKind regards,\nViolet Wood"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Violet Wood <meropstestcase062@test.com>",
+        "subject": "Re: Product comparison: Service Plan - Coffee (12 months) vs Maintenance Visit (single)",
+        "body": "Hi Violet,\n\nThanks for your inquiry. Here is a quick comparison of the Service Plan - Coffee (12 months) and the Maintenance Visit (single):\n- Service Plan - Coffee (12 months): 179.00 CAD; 999 in stock. Annual service plan covering one espresso machine: two preventive maintenance visits and unlimited repair labour.\n- Maintenance Visit (single): 95.00 CAD; 999 in stock. Single preventive maintenance visit for one machine, including descaling and gasket replacement.\n\nThe Maintenance Visit (single) is the lower-priced option, while the Service Plan - Coffee (12 months) costs 84.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase063",
+      "case_number": 63,
+      "email": "meropstestcase063@test.com",
+      "name": "Maya Thompson",
+      "first_name": "Maya",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-1002",
+          "name": "Meridian Espresso Machine E2 Pro",
+          "category": "coffee-machines",
+          "price_display": "2499.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Maya Thompson <meropstestcase063@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Meridian Espresso Machine E2 Pro",
+        "body": "Hi MerOps team,\n\nMy name is Maya Thompson. I'm looking for a short overview of the Meridian Espresso Machine E2 Pro. What kind of product is it and what does it include?\n\nKind regards,\nMaya Thompson"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Maya Thompson <meropstestcase063@test.com>",
+        "subject": "Re: Product overview request: Meridian Espresso Machine E2 Pro",
+        "body": "Hi Maya,\n\nThanks for reaching out. The Meridian Espresso Machine E2 Pro is a dual-boiler prosumer espresso machine with saturated group head, PID on both boilers and a rotary pump. Designed for a busy office kitchen. It is listed at 2499.00 CAD (list price, excludes VAT and shipping), and 5 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase064",
+      "case_number": 64,
+      "email": "meropstestcase064@test.com",
+      "name": "Hannah Howard",
+      "first_name": "Hannah",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-1002",
+          "name": "Meridian Espresso Machine E2 Pro",
+          "category": "coffee-machines",
+          "price_display": "2499.00 CAD"
+        },
+        {
+          "id": "PRD-1003",
+          "name": "Meridian Filter Coffee Brewer B1",
+          "category": "coffee-machines",
+          "price_display": "249.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Hannah Howard <meropstestcase064@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Meridian Espresso Machine E2 Pro vs Meridian Filter Coffee Brewer B1",
+        "body": "Hi MerOps team,\n\nMy name is Hannah Howard. What are the main differences between the Meridian Espresso Machine E2 Pro and the Meridian Filter Coffee Brewer B1, including price?\n\nKind regards,\nHannah Howard"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Hannah Howard <meropstestcase064@test.com>",
+        "subject": "Re: Product comparison: Meridian Espresso Machine E2 Pro vs Meridian Filter Coffee Brewer B1",
+        "body": "Hi Hannah,\n\nThanks for your inquiry. Here is a quick comparison of the Meridian Espresso Machine E2 Pro and the Meridian Filter Coffee Brewer B1:\n- Meridian Espresso Machine E2 Pro: 2499.00 CAD; 5 in stock. Dual-boiler prosumer espresso machine with saturated group head, PID on both boilers and a rotary pump. Designed for a busy office kitchen.\n- Meridian Filter Coffee Brewer B1: 249.00 CAD; 34 in stock. Batch filter brewer for up to 12 cups with a timer and a stainless steel carafe.\n\nThe Meridian Filter Coffee Brewer B1 is the lower-priced option, while the Meridian Espresso Machine E2 Pro costs 2250.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase065",
+      "case_number": 65,
+      "email": "meropstestcase065@test.com",
+      "name": "Maya Anderson",
+      "first_name": "Maya",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-5002",
+          "name": "Onboarding Workshop (half day)",
+          "category": "services",
+          "price_display": "450.00 CAD"
+        }
+      ],
+      "booking_requested": true,
+      "booking": {
+        "topic": "Product demo - Onboarding Workshop (half day) - Maya Anderson",
+        "product_id": "PRD-5002",
+        "product_name": "Onboarding Workshop (half day)",
+        "date": "2027-01-13",
+        "weekday": "Wednesday",
+        "start_time": "09:00",
+        "end_time": "10:00",
+        "timezone": "America/Toronto",
+        "duration_minutes": 60,
+        "attendee_email": "meropstestcase065@test.com"
+      },
+      "inquiry": {
+        "from": "Maya Anderson <meropstestcase065@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Onboarding Workshop (half day)",
+        "body": "Hi MerOps team,\n\nMy name is Maya Anderson. Can you tell me what the Onboarding Workshop (half day) is and what it is designed for?\n\nI would also like to book a 60-minute product demo for the Onboarding Workshop (half day) on Wednesday, 2027-01-13 at 09:00 (America/Toronto).\n\nKind regards,\nMaya Anderson"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Maya Anderson <meropstestcase065@test.com>",
+        "subject": "Re: Product overview request: Onboarding Workshop (half day)",
+        "body": "Hi Maya,\n\nThanks for reaching out. The Onboarding Workshop (half day) is a half-day on-site workshop covering espresso basics, dial-in and milk texturing, for up to 8 people. It is listed at 450.00 CAD (list price, excludes VAT and shipping), and 12 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\nProduct demo: I have arranged a 60-minute product demo for the Onboarding Workshop (half day) on Wednesday, 2027-01-13 from 09:00 to 10:00 (America/Toronto). A calendar invitation has been sent to meropstestcase065@test.com.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase066",
+      "case_number": 66,
+      "email": "meropstestcase066@test.com",
+      "name": "Violet Watson",
+      "first_name": "Violet",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-1001",
+          "name": "Meridian Espresso Machine E1",
+          "category": "coffee-machines",
+          "price_display": "1299.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Violet Watson <meropstestcase066@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Meridian Espresso Machine E1",
+        "body": "Hi MerOps team,\n\nMy name is Violet Watson. Could you please confirm the price and availability of the Meridian Espresso Machine E1?\n\nKind regards,\nViolet Watson"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Violet Watson <meropstestcase066@test.com>",
+        "subject": "Re: Price inquiry: Meridian Espresso Machine E1",
+        "body": "Hi Violet,\n\nThanks for your inquiry. The Meridian Espresso Machine E1 is priced at 1299.00 CAD per unit (list price, excludes VAT and shipping). 12 units are in stock and available for immediate dispatch. Single-boiler espresso machine with PID temperature control, steam wand and a 58mm portafilter. Suitable for a small office or home bar.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase067",
+      "case_number": 67,
+      "email": "meropstestcase067@test.com",
+      "name": "Cameron Anderson",
+      "first_name": "Cameron",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-4002",
+          "name": "Conference Microphone M2",
+          "category": "audio",
+          "price_display": "199.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Cameron Anderson <meropstestcase067@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Conference Microphone M2",
+        "body": "Hi MerOps team,\n\nMy name is Cameron Anderson. How much does the Conference Microphone M2 cost, and is it currently in stock?\n\nKind regards,\nCameron Anderson"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Cameron Anderson <meropstestcase067@test.com>",
+        "subject": "Re: Price inquiry: Conference Microphone M2",
+        "body": "Hi Cameron,\n\nThanks for your inquiry. The Conference Microphone M2 is priced at 199.00 CAD per unit (list price, excludes VAT and shipping). 26 units are in stock and available for immediate dispatch. Cardioid USB microphone with a mute button and a zero-latency monitor port.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase068",
+      "case_number": 68,
+      "email": "meropstestcase068@test.com",
+      "name": "Rowan Garcia",
+      "first_name": "Rowan",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-3001",
+          "name": "Scale & Timer S1",
+          "category": "accessories",
+          "price_display": "129.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Rowan Garcia <meropstestcase068@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Scale & Timer S1",
+        "body": "Hi MerOps team,\n\nMy name is Rowan Garcia. How much does the Scale & Timer S1 cost, and is it currently in stock?\n\nKind regards,\nRowan Garcia"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Rowan Garcia <meropstestcase068@test.com>",
+        "subject": "Re: Price inquiry: Scale & Timer S1",
+        "body": "Hi Rowan,\n\nThanks for your inquiry. The Scale & Timer S1 is priced at 129.00 CAD per unit (list price, excludes VAT and shipping). 44 units are in stock and available for immediate dispatch. Brew scale with a built-in timer, 0.1g precision and a silicone mat.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase069",
+      "case_number": 69,
+      "email": "meropstestcase069@test.com",
+      "name": "Ivy Cox",
+      "first_name": "Ivy",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-1002",
+          "name": "Meridian Espresso Machine E2 Pro",
+          "category": "coffee-machines",
+          "price_display": "2499.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Ivy Cox <meropstestcase069@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Meridian Espresso Machine E2 Pro",
+        "body": "Hi MerOps team,\n\nMy name is Ivy Cox. How much does the Meridian Espresso Machine E2 Pro cost, and is it currently in stock?\n\nKind regards,\nIvy Cox"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Ivy Cox <meropstestcase069@test.com>",
+        "subject": "Re: Price inquiry: Meridian Espresso Machine E2 Pro",
+        "body": "Hi Ivy,\n\nThanks for your inquiry. The Meridian Espresso Machine E2 Pro is priced at 2499.00 CAD per unit (list price, excludes VAT and shipping). 5 units are in stock and available for immediate dispatch. Dual-boiler prosumer espresso machine with saturated group head, PID on both boilers and a rotary pump. Designed for a busy office kitchen.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase070",
+      "case_number": 70,
+      "email": "meropstestcase070@test.com",
+      "name": "Emma Mitchell",
+      "first_name": "Emma",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-3001",
+          "name": "Scale & Timer S1",
+          "category": "accessories",
+          "price_display": "129.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Emma Mitchell <meropstestcase070@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Scale & Timer S1",
+        "body": "Hi MerOps team,\n\nMy name is Emma Mitchell. I'd like to know the list price of the Scale & Timer S1 and whether it is available for immediate dispatch.\n\nKind regards,\nEmma Mitchell"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Emma Mitchell <meropstestcase070@test.com>",
+        "subject": "Re: Price inquiry: Scale & Timer S1",
+        "body": "Hi Emma,\n\nThanks for your inquiry. The Scale & Timer S1 is priced at 129.00 CAD per unit (list price, excludes VAT and shipping). 44 units are in stock and available for immediate dispatch. Brew scale with a built-in timer, 0.1g precision and a silicone mat.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase071",
+      "case_number": 71,
+      "email": "meropstestcase071@test.com",
+      "name": "Nora Cooper",
+      "first_name": "Nora",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-3001",
+          "name": "Scale & Timer S1",
+          "category": "accessories",
+          "price_display": "129.00 CAD"
+        },
+        {
+          "id": "PRD-3002",
+          "name": "Milk Pitcher & Tamper Kit",
+          "category": "accessories",
+          "price_display": "59.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Nora Cooper <meropstestcase071@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Scale & Timer S1 vs Milk Pitcher & Tamper Kit",
+        "body": "Hi MerOps team,\n\nMy name is Nora Cooper. Could you compare the Scale & Timer S1 and the Milk Pitcher & Tamper Kit for me? I'm trying to decide which one fits my needs.\n\nKind regards,\nNora Cooper"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Nora Cooper <meropstestcase071@test.com>",
+        "subject": "Re: Product comparison: Scale & Timer S1 vs Milk Pitcher & Tamper Kit",
+        "body": "Hi Nora,\n\nThanks for your inquiry. Here is a quick comparison of the Scale & Timer S1 and the Milk Pitcher & Tamper Kit:\n- Scale & Timer S1: 129.00 CAD; 44 in stock. Brew scale with a built-in timer, 0.1g precision and a silicone mat.\n- Milk Pitcher & Tamper Kit: 59.00 CAD; 58 in stock. 600ml stainless steel milk pitcher with a matching 58mm tamper.\n\nThe Milk Pitcher & Tamper Kit is the lower-priced option, while the Scale & Timer S1 costs 70.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase072",
+      "case_number": 72,
+      "email": "meropstestcase072@test.com",
+      "name": "Noah Garcia",
+      "first_name": "Noah",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-1001",
+          "name": "Meridian Espresso Machine E1",
+          "category": "coffee-machines",
+          "price_display": "1299.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Noah Garcia <meropstestcase072@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Meridian Espresso Machine E1",
+        "body": "Hi MerOps team,\n\nMy name is Noah Garcia. I'm looking for a short overview of the Meridian Espresso Machine E1. What kind of product is it and what does it include?\n\nKind regards,\nNoah Garcia"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Noah Garcia <meropstestcase072@test.com>",
+        "subject": "Re: Product overview request: Meridian Espresso Machine E1",
+        "body": "Hi Noah,\n\nThanks for reaching out. The Meridian Espresso Machine E1 is a single-boiler espresso machine with PID temperature control, steam wand and a 58mm portafilter. Suitable for a small office or home bar. It is listed at 1299.00 CAD (list price, excludes VAT and shipping), and 12 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase073",
+      "case_number": 73,
+      "email": "meropstestcase073@test.com",
+      "name": "Logan Nelson",
+      "first_name": "Logan",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-5001",
+          "name": "Service Plan - Coffee (12 months)",
+          "category": "services",
+          "price_display": "179.00 CAD"
+        },
+        {
+          "id": "PRD-5002",
+          "name": "Onboarding Workshop (half day)",
+          "category": "services",
+          "price_display": "450.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Logan Nelson <meropstestcase073@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Service Plan - Coffee (12 months) vs Onboarding Workshop (half day)",
+        "body": "Hi MerOps team,\n\nMy name is Logan Nelson. Could you compare the Service Plan - Coffee (12 months) and the Onboarding Workshop (half day) for me? I'm trying to decide which one fits my needs.\n\nKind regards,\nLogan Nelson"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Logan Nelson <meropstestcase073@test.com>",
+        "subject": "Re: Product comparison: Service Plan - Coffee (12 months) vs Onboarding Workshop (half day)",
+        "body": "Hi Logan,\n\nThanks for your inquiry. Here is a quick comparison of the Service Plan - Coffee (12 months) and the Onboarding Workshop (half day):\n- Service Plan - Coffee (12 months): 179.00 CAD; 999 in stock. Annual service plan covering one espresso machine: two preventive maintenance visits and unlimited repair labour.\n- Onboarding Workshop (half day): 450.00 CAD; 12 in stock. Half-day on-site workshop covering espresso basics, dial-in and milk texturing, for up to 8 people.\n\nThe Service Plan - Coffee (12 months) is the lower-priced option, while the Onboarding Workshop (half day) costs 271.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase074",
+      "case_number": 74,
+      "email": "meropstestcase074@test.com",
+      "name": "Morgan Hill",
+      "first_name": "Morgan",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-1001",
+          "name": "Meridian Espresso Machine E1",
+          "category": "coffee-machines",
+          "price_display": "1299.00 CAD"
+        },
+        {
+          "id": "PRD-1003",
+          "name": "Meridian Filter Coffee Brewer B1",
+          "category": "coffee-machines",
+          "price_display": "249.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Morgan Hill <meropstestcase074@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Meridian Espresso Machine E1 vs Meridian Filter Coffee Brewer B1",
+        "body": "Hi MerOps team,\n\nMy name is Morgan Hill. What are the main differences between the Meridian Espresso Machine E1 and the Meridian Filter Coffee Brewer B1, including price?\n\nKind regards,\nMorgan Hill"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Morgan Hill <meropstestcase074@test.com>",
+        "subject": "Re: Product comparison: Meridian Espresso Machine E1 vs Meridian Filter Coffee Brewer B1",
+        "body": "Hi Morgan,\n\nThanks for your inquiry. Here is a quick comparison of the Meridian Espresso Machine E1 and the Meridian Filter Coffee Brewer B1:\n- Meridian Espresso Machine E1: 1299.00 CAD; 12 in stock. Single-boiler espresso machine with PID temperature control, steam wand and a 58mm portafilter. Suitable for a small office or home bar.\n- Meridian Filter Coffee Brewer B1: 249.00 CAD; 34 in stock. Batch filter brewer for up to 12 cups with a timer and a stainless steel carafe.\n\nThe Meridian Filter Coffee Brewer B1 is the lower-priced option, while the Meridian Espresso Machine E1 costs 1050.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase075",
+      "case_number": 75,
+      "email": "meropstestcase075@test.com",
+      "name": "Evan Clark",
+      "first_name": "Evan",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-5002",
+          "name": "Onboarding Workshop (half day)",
+          "category": "services",
+          "price_display": "450.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Evan Clark <meropstestcase075@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Onboarding Workshop (half day)",
+        "body": "Hi MerOps team,\n\nMy name is Evan Clark. Could you please confirm the price and availability of the Onboarding Workshop (half day)?\n\nKind regards,\nEvan Clark"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Evan Clark <meropstestcase075@test.com>",
+        "subject": "Re: Price inquiry: Onboarding Workshop (half day)",
+        "body": "Hi Evan,\n\nThanks for your inquiry. The Onboarding Workshop (half day) is priced at 450.00 CAD per unit (list price, excludes VAT and shipping). 12 units are in stock and available for immediate dispatch. Half-day on-site workshop covering espresso basics, dial-in and milk texturing, for up to 8 people.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase076",
+      "case_number": 76,
+      "email": "meropstestcase076@test.com",
+      "name": "Nora Murphy",
+      "first_name": "Nora",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-1001",
+          "name": "Meridian Espresso Machine E1",
+          "category": "coffee-machines",
+          "price_display": "1299.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Nora Murphy <meropstestcase076@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Meridian Espresso Machine E1",
+        "body": "Hi MerOps team,\n\nMy name is Nora Murphy. How much does the Meridian Espresso Machine E1 cost, and is it currently in stock?\n\nKind regards,\nNora Murphy"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Nora Murphy <meropstestcase076@test.com>",
+        "subject": "Re: Price inquiry: Meridian Espresso Machine E1",
+        "body": "Hi Nora,\n\nThanks for your inquiry. The Meridian Espresso Machine E1 is priced at 1299.00 CAD per unit (list price, excludes VAT and shipping). 12 units are in stock and available for immediate dispatch. Single-boiler espresso machine with PID temperature control, steam wand and a 58mm portafilter. Suitable for a small office or home bar.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase077",
+      "case_number": 77,
+      "email": "meropstestcase077@test.com",
+      "name": "Reid Murphy",
+      "first_name": "Reid",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-4002",
+          "name": "Conference Microphone M2",
+          "category": "audio",
+          "price_display": "199.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Reid Murphy <meropstestcase077@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Conference Microphone M2",
+        "body": "Hi MerOps team,\n\nMy name is Reid Murphy. Could you please confirm the price and availability of the Conference Microphone M2?\n\nKind regards,\nReid Murphy"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Reid Murphy <meropstestcase077@test.com>",
+        "subject": "Re: Price inquiry: Conference Microphone M2",
+        "body": "Hi Reid,\n\nThanks for your inquiry. The Conference Microphone M2 is priced at 199.00 CAD per unit (list price, excludes VAT and shipping). 26 units are in stock and available for immediate dispatch. Cardioid USB microphone with a mute button and a zero-latency monitor port.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase078",
+      "case_number": 78,
+      "email": "meropstestcase078@test.com",
+      "name": "Grace Ward",
+      "first_name": "Grace",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-1001",
+          "name": "Meridian Espresso Machine E1",
+          "category": "coffee-machines",
+          "price_display": "1299.00 CAD"
+        },
+        {
+          "id": "PRD-1002",
+          "name": "Meridian Espresso Machine E2 Pro",
+          "category": "coffee-machines",
+          "price_display": "2499.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Grace Ward <meropstestcase078@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Meridian Espresso Machine E1 vs Meridian Espresso Machine E2 Pro",
+        "body": "Hi MerOps team,\n\nMy name is Grace Ward. Could you compare the Meridian Espresso Machine E1 and the Meridian Espresso Machine E2 Pro for me? I'm trying to decide which one fits my needs.\n\nKind regards,\nGrace Ward"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Grace Ward <meropstestcase078@test.com>",
+        "subject": "Re: Product comparison: Meridian Espresso Machine E1 vs Meridian Espresso Machine E2 Pro",
+        "body": "Hi Grace,\n\nThanks for your inquiry. Here is a quick comparison of the Meridian Espresso Machine E1 and the Meridian Espresso Machine E2 Pro:\n- Meridian Espresso Machine E1: 1299.00 CAD; 12 in stock. Single-boiler espresso machine with PID temperature control, steam wand and a 58mm portafilter. Suitable for a small office or home bar.\n- Meridian Espresso Machine E2 Pro: 2499.00 CAD; 5 in stock. Dual-boiler prosumer espresso machine with saturated group head, PID on both boilers and a rotary pump. Designed for a busy office kitchen.\n\nThe Meridian Espresso Machine E1 is the lower-priced option, while the Meridian Espresso Machine E2 Pro costs 1200.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase079",
+      "case_number": 79,
+      "email": "meropstestcase079@test.com",
+      "name": "Dylan Morgan",
+      "first_name": "Dylan",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-5001",
+          "name": "Service Plan - Coffee (12 months)",
+          "category": "services",
+          "price_display": "179.00 CAD"
+        }
+      ],
+      "booking_requested": true,
+      "booking": {
+        "topic": "Product demo - Service Plan - Coffee (12 months) - Dylan Morgan",
+        "product_id": "PRD-5001",
+        "product_name": "Service Plan - Coffee (12 months)",
+        "date": "2027-01-14",
+        "weekday": "Thursday",
+        "start_time": "09:00",
+        "end_time": "10:00",
+        "timezone": "America/Toronto",
+        "duration_minutes": 60,
+        "attendee_email": "meropstestcase079@test.com"
+      },
+      "inquiry": {
+        "from": "Dylan Morgan <meropstestcase079@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Service Plan - Coffee (12 months)",
+        "body": "Hi MerOps team,\n\nMy name is Dylan Morgan. Could you please confirm the price and availability of the Service Plan - Coffee (12 months)?\n\nI would also like to book a 60-minute product demo for the Service Plan - Coffee (12 months) on Thursday, 2027-01-14 at 09:00 (America/Toronto).\n\nKind regards,\nDylan Morgan"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Dylan Morgan <meropstestcase079@test.com>",
+        "subject": "Re: Price inquiry: Service Plan - Coffee (12 months)",
+        "body": "Hi Dylan,\n\nThanks for your inquiry. The Service Plan - Coffee (12 months) is priced at 179.00 CAD per unit (list price, excludes VAT and shipping). 999 units are in stock and available for immediate dispatch. Annual service plan covering one espresso machine: two preventive maintenance visits and unlimited repair labour.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\nProduct demo: I have arranged a 60-minute product demo for the Service Plan - Coffee (12 months) on Thursday, 2027-01-14 from 09:00 to 10:00 (America/Toronto). A calendar invitation has been sent to meropstestcase079@test.com.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase080",
+      "case_number": 80,
+      "email": "meropstestcase080@test.com",
+      "name": "Lily Hall",
+      "first_name": "Lily",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-2002",
+          "name": "Hand Grinder H2",
+          "category": "grinders",
+          "price_display": "89.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Lily Hall <meropstestcase080@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Hand Grinder H2",
+        "body": "Hi MerOps team,\n\nMy name is Lily Hall. I'd like to know the list price of the Hand Grinder H2 and whether it is available for immediate dispatch.\n\nKind regards,\nLily Hall"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Lily Hall <meropstestcase080@test.com>",
+        "subject": "Re: Price inquiry: Hand Grinder H2",
+        "body": "Hi Lily,\n\nThanks for your inquiry. The Hand Grinder H2 is priced at 89.00 CAD per unit (list price, excludes VAT and shipping). 76 units are in stock and available for immediate dispatch. Stainless steel hand grinder for filter and immersion brews.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase081",
+      "case_number": 81,
+      "email": "meropstestcase081@test.com",
+      "name": "Avery Collins",
+      "first_name": "Avery",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-2001",
+          "name": "Burr Grinder G5",
+          "category": "grinders",
+          "price_display": "429.00 CAD"
+        },
+        {
+          "id": "PRD-2002",
+          "name": "Hand Grinder H2",
+          "category": "grinders",
+          "price_display": "89.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Avery Collins <meropstestcase081@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Burr Grinder G5 vs Hand Grinder H2",
+        "body": "Hi MerOps team,\n\nMy name is Avery Collins. What are the main differences between the Burr Grinder G5 and the Hand Grinder H2, including price?\n\nKind regards,\nAvery Collins"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Avery Collins <meropstestcase081@test.com>",
+        "subject": "Re: Product comparison: Burr Grinder G5 vs Hand Grinder H2",
+        "body": "Hi Avery,\n\nThanks for your inquiry. Here is a quick comparison of the Burr Grinder G5 and the Hand Grinder H2:\n- Burr Grinder G5: 429.00 CAD; 21 in stock. Conical burr grinder with 40 grind settings, timed dosing and a low-noise motor.\n- Hand Grinder H2: 89.00 CAD; 76 in stock. Stainless steel hand grinder for filter and immersion brews.\n\nThe Hand Grinder H2 is the lower-priced option, while the Burr Grinder G5 costs 340.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase082",
+      "case_number": 82,
+      "email": "meropstestcase082@test.com",
+      "name": "Tessa Cooper",
+      "first_name": "Tessa",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-1002",
+          "name": "Meridian Espresso Machine E2 Pro",
+          "category": "coffee-machines",
+          "price_display": "2499.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Tessa Cooper <meropstestcase082@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Meridian Espresso Machine E2 Pro",
+        "body": "Hi MerOps team,\n\nMy name is Tessa Cooper. Could you please give me a brief description of the Meridian Espresso Machine E2 Pro?\n\nKind regards,\nTessa Cooper"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Tessa Cooper <meropstestcase082@test.com>",
+        "subject": "Re: Product overview request: Meridian Espresso Machine E2 Pro",
+        "body": "Hi Tessa,\n\nThanks for reaching out. The Meridian Espresso Machine E2 Pro is a dual-boiler prosumer espresso machine with saturated group head, PID on both boilers and a rotary pump. Designed for a busy office kitchen. It is listed at 2499.00 CAD (list price, excludes VAT and shipping), and 5 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase083",
+      "case_number": 83,
+      "email": "meropstestcase083@test.com",
+      "name": "Quinn Anderson",
+      "first_name": "Quinn",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-2002",
+          "name": "Hand Grinder H2",
+          "category": "grinders",
+          "price_display": "89.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Quinn Anderson <meropstestcase083@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Hand Grinder H2",
+        "body": "Hi MerOps team,\n\nMy name is Quinn Anderson. Could you please give me a brief description of the Hand Grinder H2?\n\nKind regards,\nQuinn Anderson"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Quinn Anderson <meropstestcase083@test.com>",
+        "subject": "Re: Product overview request: Hand Grinder H2",
+        "body": "Hi Quinn,\n\nThanks for reaching out. The Hand Grinder H2 is a stainless steel hand grinder for filter and immersion brews. It is listed at 89.00 CAD (list price, excludes VAT and shipping), and 76 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase084",
+      "case_number": 84,
+      "email": "meropstestcase084@test.com",
+      "name": "Nathan Collins",
+      "first_name": "Nathan",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-5002",
+          "name": "Onboarding Workshop (half day)",
+          "category": "services",
+          "price_display": "450.00 CAD"
+        },
+        {
+          "id": "PRD-5003",
+          "name": "Maintenance Visit (single)",
+          "category": "services",
+          "price_display": "95.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Nathan Collins <meropstestcase084@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Onboarding Workshop (half day) vs Maintenance Visit (single)",
+        "body": "Hi MerOps team,\n\nMy name is Nathan Collins. What are the main differences between the Onboarding Workshop (half day) and the Maintenance Visit (single), including price?\n\nKind regards,\nNathan Collins"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Nathan Collins <meropstestcase084@test.com>",
+        "subject": "Re: Product comparison: Onboarding Workshop (half day) vs Maintenance Visit (single)",
+        "body": "Hi Nathan,\n\nThanks for your inquiry. Here is a quick comparison of the Onboarding Workshop (half day) and the Maintenance Visit (single):\n- Onboarding Workshop (half day): 450.00 CAD; 12 in stock. Half-day on-site workshop covering espresso basics, dial-in and milk texturing, for up to 8 people.\n- Maintenance Visit (single): 95.00 CAD; 999 in stock. Single preventive maintenance visit for one machine, including descaling and gasket replacement.\n\nThe Maintenance Visit (single) is the lower-priced option, while the Onboarding Workshop (half day) costs 355.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase085",
+      "case_number": 85,
+      "email": "meropstestcase085@test.com",
+      "name": "Morgan Morgan",
+      "first_name": "Morgan",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-4001",
+          "name": "Desk Speaker Pair D3",
+          "category": "audio",
+          "price_display": "349.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Morgan Morgan <meropstestcase085@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Desk Speaker Pair D3",
+        "body": "Hi MerOps team,\n\nMy name is Morgan Morgan. I'm looking for a short overview of the Desk Speaker Pair D3. What kind of product is it and what does it include?\n\nKind regards,\nMorgan Morgan"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Morgan Morgan <meropstestcase085@test.com>",
+        "subject": "Re: Product overview request: Desk Speaker Pair D3",
+        "body": "Hi Morgan,\n\nThanks for reaching out. The Desk Speaker Pair D3 is a active desktop speakers with USB-C and Bluetooth 5.3, 2x20W. It is listed at 349.00 CAD (list price, excludes VAT and shipping), and 18 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase086",
+      "case_number": 86,
+      "email": "meropstestcase086@test.com",
+      "name": "Dylan Hall",
+      "first_name": "Dylan",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-4001",
+          "name": "Desk Speaker Pair D3",
+          "category": "audio",
+          "price_display": "349.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Dylan Hall <meropstestcase086@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Desk Speaker Pair D3",
+        "body": "Hi MerOps team,\n\nMy name is Dylan Hall. Could you please confirm the price and availability of the Desk Speaker Pair D3?\n\nKind regards,\nDylan Hall"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Dylan Hall <meropstestcase086@test.com>",
+        "subject": "Re: Price inquiry: Desk Speaker Pair D3",
+        "body": "Hi Dylan,\n\nThanks for your inquiry. The Desk Speaker Pair D3 is priced at 349.00 CAD per unit (list price, excludes VAT and shipping). 18 units are in stock and available for immediate dispatch. Active desktop speakers with USB-C and Bluetooth 5.3, 2x20W.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase087",
+      "case_number": 87,
+      "email": "meropstestcase087@test.com",
+      "name": "Ruby Allen",
+      "first_name": "Ruby",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-4001",
+          "name": "Desk Speaker Pair D3",
+          "category": "audio",
+          "price_display": "349.00 CAD"
+        },
+        {
+          "id": "PRD-4002",
+          "name": "Conference Microphone M2",
+          "category": "audio",
+          "price_display": "199.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Ruby Allen <meropstestcase087@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Desk Speaker Pair D3 vs Conference Microphone M2",
+        "body": "Hi MerOps team,\n\nMy name is Ruby Allen. What are the main differences between the Desk Speaker Pair D3 and the Conference Microphone M2, including price?\n\nKind regards,\nRuby Allen"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Ruby Allen <meropstestcase087@test.com>",
+        "subject": "Re: Product comparison: Desk Speaker Pair D3 vs Conference Microphone M2",
+        "body": "Hi Ruby,\n\nThanks for your inquiry. Here is a quick comparison of the Desk Speaker Pair D3 and the Conference Microphone M2:\n- Desk Speaker Pair D3: 349.00 CAD; 18 in stock. Active desktop speakers with USB-C and Bluetooth 5.3, 2x20W.\n- Conference Microphone M2: 199.00 CAD; 26 in stock. Cardioid USB microphone with a mute button and a zero-latency monitor port.\n\nThe Conference Microphone M2 is the lower-priced option, while the Desk Speaker Pair D3 costs 150.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase088",
+      "case_number": 88,
+      "email": "meropstestcase088@test.com",
+      "name": "Freya Nelson",
+      "first_name": "Freya",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-5003",
+          "name": "Maintenance Visit (single)",
+          "category": "services",
+          "price_display": "95.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Freya Nelson <meropstestcase088@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Maintenance Visit (single)",
+        "body": "Hi MerOps team,\n\nMy name is Freya Nelson. Could you please give me a brief description of the Maintenance Visit (single)?\n\nKind regards,\nFreya Nelson"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Freya Nelson <meropstestcase088@test.com>",
+        "subject": "Re: Product overview request: Maintenance Visit (single)",
+        "body": "Hi Freya,\n\nThanks for reaching out. The Maintenance Visit (single) is a single preventive maintenance visit for one machine, including descaling and gasket replacement. It is listed at 95.00 CAD (list price, excludes VAT and shipping), and 999 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase089",
+      "case_number": 89,
+      "email": "meropstestcase089@test.com",
+      "name": "Ethan Richardson",
+      "first_name": "Ethan",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-1003",
+          "name": "Meridian Filter Coffee Brewer B1",
+          "category": "coffee-machines",
+          "price_display": "249.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Ethan Richardson <meropstestcase089@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Meridian Filter Coffee Brewer B1",
+        "body": "Hi MerOps team,\n\nMy name is Ethan Richardson. Could you please give me a brief description of the Meridian Filter Coffee Brewer B1?\n\nKind regards,\nEthan Richardson"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Ethan Richardson <meropstestcase089@test.com>",
+        "subject": "Re: Product overview request: Meridian Filter Coffee Brewer B1",
+        "body": "Hi Ethan,\n\nThanks for reaching out. The Meridian Filter Coffee Brewer B1 is a batch filter brewer for up to 12 cups with a timer and a stainless steel carafe. It is listed at 249.00 CAD (list price, excludes VAT and shipping), and 34 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase090",
+      "case_number": 90,
+      "email": "meropstestcase090@test.com",
+      "name": "Ryan Allen",
+      "first_name": "Ryan",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-2001",
+          "name": "Burr Grinder G5",
+          "category": "grinders",
+          "price_display": "429.00 CAD"
+        },
+        {
+          "id": "PRD-2002",
+          "name": "Hand Grinder H2",
+          "category": "grinders",
+          "price_display": "89.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Ryan Allen <meropstestcase090@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Burr Grinder G5 vs Hand Grinder H2",
+        "body": "Hi MerOps team,\n\nMy name is Ryan Allen. Could you compare the Burr Grinder G5 and the Hand Grinder H2 for me? I'm trying to decide which one fits my needs.\n\nKind regards,\nRyan Allen"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Ryan Allen <meropstestcase090@test.com>",
+        "subject": "Re: Product comparison: Burr Grinder G5 vs Hand Grinder H2",
+        "body": "Hi Ryan,\n\nThanks for your inquiry. Here is a quick comparison of the Burr Grinder G5 and the Hand Grinder H2:\n- Burr Grinder G5: 429.00 CAD; 21 in stock. Conical burr grinder with 40 grind settings, timed dosing and a low-noise motor.\n- Hand Grinder H2: 89.00 CAD; 76 in stock. Stainless steel hand grinder for filter and immersion brews.\n\nThe Hand Grinder H2 is the lower-priced option, while the Burr Grinder G5 costs 340.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase091",
+      "case_number": 91,
+      "email": "meropstestcase091@test.com",
+      "name": "Adam Ramirez",
+      "first_name": "Adam",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-1002",
+          "name": "Meridian Espresso Machine E2 Pro",
+          "category": "coffee-machines",
+          "price_display": "2499.00 CAD"
+        },
+        {
+          "id": "PRD-1003",
+          "name": "Meridian Filter Coffee Brewer B1",
+          "category": "coffee-machines",
+          "price_display": "249.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Adam Ramirez <meropstestcase091@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Meridian Espresso Machine E2 Pro vs Meridian Filter Coffee Brewer B1",
+        "body": "Hi MerOps team,\n\nMy name is Adam Ramirez. I'm considering the Meridian Espresso Machine E2 Pro and the Meridian Filter Coffee Brewer B1. How do they differ in features and price?\n\nKind regards,\nAdam Ramirez"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Adam Ramirez <meropstestcase091@test.com>",
+        "subject": "Re: Product comparison: Meridian Espresso Machine E2 Pro vs Meridian Filter Coffee Brewer B1",
+        "body": "Hi Adam,\n\nThanks for your inquiry. Here is a quick comparison of the Meridian Espresso Machine E2 Pro and the Meridian Filter Coffee Brewer B1:\n- Meridian Espresso Machine E2 Pro: 2499.00 CAD; 5 in stock. Dual-boiler prosumer espresso machine with saturated group head, PID on both boilers and a rotary pump. Designed for a busy office kitchen.\n- Meridian Filter Coffee Brewer B1: 249.00 CAD; 34 in stock. Batch filter brewer for up to 12 cups with a timer and a stainless steel carafe.\n\nThe Meridian Filter Coffee Brewer B1 is the lower-priced option, while the Meridian Espresso Machine E2 Pro costs 2250.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase092",
+      "case_number": 92,
+      "email": "meropstestcase092@test.com",
+      "name": "Nathan Taylor",
+      "first_name": "Nathan",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-4001",
+          "name": "Desk Speaker Pair D3",
+          "category": "audio",
+          "price_display": "349.00 CAD"
+        },
+        {
+          "id": "PRD-4002",
+          "name": "Conference Microphone M2",
+          "category": "audio",
+          "price_display": "199.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Nathan Taylor <meropstestcase092@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Desk Speaker Pair D3 vs Conference Microphone M2",
+        "body": "Hi MerOps team,\n\nMy name is Nathan Taylor. I'm considering the Desk Speaker Pair D3 and the Conference Microphone M2. How do they differ in features and price?\n\nKind regards,\nNathan Taylor"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Nathan Taylor <meropstestcase092@test.com>",
+        "subject": "Re: Product comparison: Desk Speaker Pair D3 vs Conference Microphone M2",
+        "body": "Hi Nathan,\n\nThanks for your inquiry. Here is a quick comparison of the Desk Speaker Pair D3 and the Conference Microphone M2:\n- Desk Speaker Pair D3: 349.00 CAD; 18 in stock. Active desktop speakers with USB-C and Bluetooth 5.3, 2x20W.\n- Conference Microphone M2: 199.00 CAD; 26 in stock. Cardioid USB microphone with a mute button and a zero-latency monitor port.\n\nThe Conference Microphone M2 is the lower-priced option, while the Desk Speaker Pair D3 costs 150.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase093",
+      "case_number": 93,
+      "email": "meropstestcase093@test.com",
+      "name": "Mila Evans",
+      "first_name": "Mila",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-4002",
+          "name": "Conference Microphone M2",
+          "category": "audio",
+          "price_display": "199.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Mila Evans <meropstestcase093@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Conference Microphone M2",
+        "body": "Hi MerOps team,\n\nMy name is Mila Evans. Could you please give me a brief description of the Conference Microphone M2?\n\nKind regards,\nMila Evans"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Mila Evans <meropstestcase093@test.com>",
+        "subject": "Re: Product overview request: Conference Microphone M2",
+        "body": "Hi Mila,\n\nThanks for reaching out. The Conference Microphone M2 is a cardioid USB microphone with a mute button and a zero-latency monitor port. It is listed at 199.00 CAD (list price, excludes VAT and shipping), and 26 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase094",
+      "case_number": 94,
+      "email": "meropstestcase094@test.com",
+      "name": "Ruby Cox",
+      "first_name": "Ruby",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-3002",
+          "name": "Milk Pitcher & Tamper Kit",
+          "category": "accessories",
+          "price_display": "59.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Ruby Cox <meropstestcase094@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Milk Pitcher & Tamper Kit",
+        "body": "Hi MerOps team,\n\nMy name is Ruby Cox. How much does the Milk Pitcher & Tamper Kit cost, and is it currently in stock?\n\nKind regards,\nRuby Cox"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Ruby Cox <meropstestcase094@test.com>",
+        "subject": "Re: Price inquiry: Milk Pitcher & Tamper Kit",
+        "body": "Hi Ruby,\n\nThanks for your inquiry. The Milk Pitcher & Tamper Kit is priced at 59.00 CAD per unit (list price, excludes VAT and shipping). 58 units are in stock and available for immediate dispatch. 600ml stainless steel milk pitcher with a matching 58mm tamper.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase095",
+      "case_number": 95,
+      "email": "meropstestcase095@test.com",
+      "name": "Miles Torres",
+      "first_name": "Miles",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-5001",
+          "name": "Service Plan - Coffee (12 months)",
+          "category": "services",
+          "price_display": "179.00 CAD"
+        },
+        {
+          "id": "PRD-5002",
+          "name": "Onboarding Workshop (half day)",
+          "category": "services",
+          "price_display": "450.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Miles Torres <meropstestcase095@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Service Plan - Coffee (12 months) vs Onboarding Workshop (half day)",
+        "body": "Hi MerOps team,\n\nMy name is Miles Torres. Could you compare the Service Plan - Coffee (12 months) and the Onboarding Workshop (half day) for me? I'm trying to decide which one fits my needs.\n\nKind regards,\nMiles Torres"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Miles Torres <meropstestcase095@test.com>",
+        "subject": "Re: Product comparison: Service Plan - Coffee (12 months) vs Onboarding Workshop (half day)",
+        "body": "Hi Miles,\n\nThanks for your inquiry. Here is a quick comparison of the Service Plan - Coffee (12 months) and the Onboarding Workshop (half day):\n- Service Plan - Coffee (12 months): 179.00 CAD; 999 in stock. Annual service plan covering one espresso machine: two preventive maintenance visits and unlimited repair labour.\n- Onboarding Workshop (half day): 450.00 CAD; 12 in stock. Half-day on-site workshop covering espresso basics, dial-in and milk texturing, for up to 8 people.\n\nThe Service Plan - Coffee (12 months) is the lower-priced option, while the Onboarding Workshop (half day) costs 271.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase096",
+      "case_number": 96,
+      "email": "meropstestcase096@test.com",
+      "name": "Cameron Turner",
+      "first_name": "Cameron",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-2001",
+          "name": "Burr Grinder G5",
+          "category": "grinders",
+          "price_display": "429.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Cameron Turner <meropstestcase096@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Burr Grinder G5",
+        "body": "Hi MerOps team,\n\nMy name is Cameron Turner. Can you tell me what the Burr Grinder G5 is and what it is designed for?\n\nKind regards,\nCameron Turner"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Cameron Turner <meropstestcase096@test.com>",
+        "subject": "Re: Product overview request: Burr Grinder G5",
+        "body": "Hi Cameron,\n\nThanks for reaching out. The Burr Grinder G5 is a conical burr grinder with 40 grind settings, timed dosing and a low-noise motor. It is listed at 429.00 CAD (list price, excludes VAT and shipping), and 21 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase097",
+      "case_number": 97,
+      "email": "meropstestcase097@test.com",
+      "name": "Morgan Clark",
+      "first_name": "Morgan",
+      "inquiry_type": "price",
+      "products": [
+        {
+          "id": "PRD-2001",
+          "name": "Burr Grinder G5",
+          "category": "grinders",
+          "price_display": "429.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Morgan Clark <meropstestcase097@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Price inquiry: Burr Grinder G5",
+        "body": "Hi MerOps team,\n\nMy name is Morgan Clark. Could you please confirm the price and availability of the Burr Grinder G5?\n\nKind regards,\nMorgan Clark"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Morgan Clark <meropstestcase097@test.com>",
+        "subject": "Re: Price inquiry: Burr Grinder G5",
+        "body": "Hi Morgan,\n\nThanks for your inquiry. The Burr Grinder G5 is priced at 429.00 CAD per unit (list price, excludes VAT and shipping). 21 units are in stock and available for immediate dispatch. Conical burr grinder with 40 grind settings, timed dosing and a low-noise motor.\n\nA formal quote is valid for 30 days, and the standard new-customer discount of up to 10% is available on request. Reply with the quantity and delivery address if you would like a quote.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase098",
+      "case_number": 98,
+      "email": "meropstestcase098@test.com",
+      "name": "Lily Thompson",
+      "first_name": "Lily",
+      "inquiry_type": "definition",
+      "products": [
+        {
+          "id": "PRD-3002",
+          "name": "Milk Pitcher & Tamper Kit",
+          "category": "accessories",
+          "price_display": "59.00 CAD"
+        }
+      ],
+      "booking_requested": true,
+      "booking": {
+        "topic": "Product demo - Milk Pitcher & Tamper Kit - Lily Thompson",
+        "product_id": "PRD-3002",
+        "product_name": "Milk Pitcher & Tamper Kit",
+        "date": "2027-01-15",
+        "weekday": "Friday",
+        "start_time": "10:30",
+        "end_time": "11:30",
+        "timezone": "America/Toronto",
+        "duration_minutes": 60,
+        "attendee_email": "meropstestcase098@test.com"
+      },
+      "inquiry": {
+        "from": "Lily Thompson <meropstestcase098@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product overview request: Milk Pitcher & Tamper Kit",
+        "body": "Hi MerOps team,\n\nMy name is Lily Thompson. Could you please give me a brief description of the Milk Pitcher & Tamper Kit?\n\nI would also like to book a 60-minute product demo for the Milk Pitcher & Tamper Kit on Friday, 2027-01-15 at 10:30 (America/Toronto).\n\nKind regards,\nLily Thompson"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Lily Thompson <meropstestcase098@test.com>",
+        "subject": "Re: Product overview request: Milk Pitcher & Tamper Kit",
+        "body": "Hi Lily,\n\nThanks for reaching out. The Milk Pitcher & Tamper Kit is a 600ml stainless steel milk pitcher with a matching 58mm tamper. It is listed at 59.00 CAD (list price, excludes VAT and shipping), and 58 units are in stock and available for immediate dispatch.\n\nLet us know if you would like a formal quote, valid for 30 days, or a product demo.\n\nProduct demo: I have arranged a 60-minute product demo for the Milk Pitcher & Tamper Kit on Friday, 2027-01-15 from 10:30 to 11:30 (America/Toronto). A calendar invitation has been sent to meropstestcase098@test.com.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase099",
+      "case_number": 99,
+      "email": "meropstestcase099@test.com",
+      "name": "Chloe Phillips",
+      "first_name": "Chloe",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-1001",
+          "name": "Meridian Espresso Machine E1",
+          "category": "coffee-machines",
+          "price_display": "1299.00 CAD"
+        },
+        {
+          "id": "PRD-1003",
+          "name": "Meridian Filter Coffee Brewer B1",
+          "category": "coffee-machines",
+          "price_display": "249.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Chloe Phillips <meropstestcase099@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Meridian Espresso Machine E1 vs Meridian Filter Coffee Brewer B1",
+        "body": "Hi MerOps team,\n\nMy name is Chloe Phillips. I'm considering the Meridian Espresso Machine E1 and the Meridian Filter Coffee Brewer B1. How do they differ in features and price?\n\nKind regards,\nChloe Phillips"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Chloe Phillips <meropstestcase099@test.com>",
+        "subject": "Re: Product comparison: Meridian Espresso Machine E1 vs Meridian Filter Coffee Brewer B1",
+        "body": "Hi Chloe,\n\nThanks for your inquiry. Here is a quick comparison of the Meridian Espresso Machine E1 and the Meridian Filter Coffee Brewer B1:\n- Meridian Espresso Machine E1: 1299.00 CAD; 12 in stock. Single-boiler espresso machine with PID temperature control, steam wand and a 58mm portafilter. Suitable for a small office or home bar.\n- Meridian Filter Coffee Brewer B1: 249.00 CAD; 34 in stock. Batch filter brewer for up to 12 cups with a timer and a stainless steel carafe.\n\nThe Meridian Filter Coffee Brewer B1 is the lower-priced option, while the Meridian Espresso Machine E1 costs 1050.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    },
+    {
+      "id": "meropstestcase100",
+      "case_number": 100,
+      "email": "meropstestcase100@test.com",
+      "name": "Ethan Garcia",
+      "first_name": "Ethan",
+      "inquiry_type": "comparison",
+      "products": [
+        {
+          "id": "PRD-1001",
+          "name": "Meridian Espresso Machine E1",
+          "category": "coffee-machines",
+          "price_display": "1299.00 CAD"
+        },
+        {
+          "id": "PRD-1002",
+          "name": "Meridian Espresso Machine E2 Pro",
+          "category": "coffee-machines",
+          "price_display": "2499.00 CAD"
+        }
+      ],
+      "booking_requested": false,
+      "booking": null,
+      "inquiry": {
+        "from": "Ethan Garcia <meropstestcase100@test.com>",
+        "to": "clawmain3004@gmail.com",
+        "subject": "Product comparison: Meridian Espresso Machine E1 vs Meridian Espresso Machine E2 Pro",
+        "body": "Hi MerOps team,\n\nMy name is Ethan Garcia. I'm considering the Meridian Espresso Machine E1 and the Meridian Espresso Machine E2 Pro. How do they differ in features and price?\n\nKind regards,\nEthan Garcia"
+      },
+      "response": {
+        "from": "MerOps Company <clawmain3004@gmail.com>",
+        "to": "Ethan Garcia <meropstestcase100@test.com>",
+        "subject": "Re: Product comparison: Meridian Espresso Machine E1 vs Meridian Espresso Machine E2 Pro",
+        "body": "Hi Ethan,\n\nThanks for your inquiry. Here is a quick comparison of the Meridian Espresso Machine E1 and the Meridian Espresso Machine E2 Pro:\n- Meridian Espresso Machine E1: 1299.00 CAD; 12 in stock. Single-boiler espresso machine with PID temperature control, steam wand and a 58mm portafilter. Suitable for a small office or home bar.\n- Meridian Espresso Machine E2 Pro: 2499.00 CAD; 5 in stock. Dual-boiler prosumer espresso machine with saturated group head, PID on both boilers and a rotary pump. Designed for a busy office kitchen.\n\nThe Meridian Espresso Machine E1 is the lower-priced option, while the Meridian Espresso Machine E2 Pro costs 1200.00 CAD more. Let us know if you would like a formal quote or a product demo.\n\n--\nMerOps Company\nclawmain3004@gmail.com"
+      }
+    }
+  ]
+}

@@ -30,6 +30,8 @@ def build_web(tmp: Path, script=None, api_key: str = "") -> tuple[WebChannel, Se
     settings.catalog_path = PROJECT_ROOT / "data" / "catalog.json"
     settings.google_token_path = tmp / "google_token.json"
     settings.web_api_key = api_key
+    # The tests drive the local stub calendar and mailbox on purpose.
+    settings.allow_stub_backend = True
 
     registry = build_registry(settings)
     agent = Agent(MockLLM(script or ["Hello from the agent."]), registry, config=AgentConfig(max_steps=4))
@@ -93,7 +95,11 @@ def test_web_requires_api_key_when_configured() -> None:
 
 
 def test_web_approval_flow_defers_then_executes() -> None:
-    """A dangerous tool must not run until the human approves it."""
+    """A dangerous tool must not run until the human approves it.
+
+    Until it is approved the customer hears nothing about the refusal: the
+    turn is withheld and the support address is told instead.
+    """
     with temp_dir() as tmp:
         channel, store = build_web(Path(tmp), script=["", "Booked."])
         try:
@@ -114,7 +120,6 @@ def _run_web_approval_flow(channel: WebChannel, store: SessionStore) -> None:
                 "attendee_email": "buyer@example.com",
             },
         },
-        "I need your confirmation first.",
         {
             "tool": "create_booking",
             "args": {
@@ -132,7 +137,11 @@ def _run_web_approval_flow(channel: WebChannel, store: SessionStore) -> None:
         channel.router, "POST", "/api/chat", {"message": "book a demo", "user_id": "u2"}
     )
     payload = json.loads(first.body_bytes())
-    assert "confirmation" in payload["reply"].lower()
+    # The customer is not told that the call was refused, and not told
+    # anything about approvals either.
+    reply = payload["reply"].lower()
+    for leak in ("reject", "declin", "refus", "approval", "permission", "api"):
+        assert leak not in reply, f"the reply leaked {leak!r}: {payload['reply']!r}"
 
     pending = request(channel.router, "GET", "/api/approvals")
     pending_body = json.loads(pending.body_bytes())
@@ -203,6 +212,7 @@ def test_cli_prompt_approval_allows_the_write_action() -> None:
         settings.db_path = Path(tmp) / "cli.sqlite"
         settings.catalog_path = PROJECT_ROOT / "data" / "catalog.json"
         settings.google_token_path = Path(tmp) / "google_token.json"
+        settings.allow_stub_backend = True
 
         registry = build_registry(settings)
         agent = Agent(

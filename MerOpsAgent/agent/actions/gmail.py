@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from ..clients import Clients
+from ..clients import Clients, require_live_backend
 from ..config import Settings
 from ..tools import ToolRegistry
 
@@ -20,6 +20,12 @@ def register_gmail_tools(registry: ToolRegistry, clients: Clients, settings: Set
         sender and body text. Returns a list with id, subject, sender, date
         and a short snippet - not the full body.
         """
+        require_live_backend(
+            clients,
+            settings,
+            kind="Gmail",
+            backend=clients.mail_backend,
+        )
         results = mail.list_messages(query=query, max_results=max_results)
         return {"query": query, "count": len(results), "messages": results}
 
@@ -29,6 +35,12 @@ def register_gmail_tools(registry: ToolRegistry, clients: Clients, settings: Set
         Use the id returned by search_emails. Returns subject, sender,
         recipient, date and the body text.
         """
+        require_live_backend(
+            clients,
+            settings,
+            kind="Gmail",
+            backend=clients.mail_backend,
+        )
         message = mail.get_message(message_id)
         if not message:
             return {"found": False, "message_id": message_id}
@@ -49,6 +61,12 @@ def register_gmail_tools(registry: ToolRegistry, clients: Clients, settings: Set
         thread. Sending is irreversible - confirm the recipient and content
         with the user first.
         """
+        require_live_backend(
+            clients,
+            settings,
+            kind="Gmail",
+            backend=clients.mail_backend,
+        )
         recipients = [address.strip() for address in to.split(",") if address.strip()]
         if not recipients:
             raise ValueError("at least one recipient is required")

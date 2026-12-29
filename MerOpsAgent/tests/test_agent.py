@@ -54,6 +54,8 @@ def make_settings(tmp: Path) -> Settings:
     settings.sandbox_roots = [str(PROJECT_ROOT / "knowledge")]
     settings.max_steps = 6
     settings.llm_api_key = ""
+    # The tests run against the local stub calendar and mailbox on purpose.
+    settings.allow_stub_backend = True
     return settings
 
 
@@ -491,13 +493,13 @@ def test_trajectory_dangerous_tool_is_refused_without_approval() -> None:
 
 
 def test_trajectory_chat_approval_allows_second_call() -> None:
+    """A refused call stays pending; the customer's 'yes' releases it."""
     with temp_dir() as tmp:
         broker = ApprovalBroker("chat")
         agent, _, _ = build_test_agent(
             Path(tmp),
             script=[
                 {"tool": "create_booking", "args": {"title": "Demo", "date": "2026-03-04", "start_time": "10:00"}},
-                "Booking held - please confirm.",
                 {"tool": "create_booking", "args": {"title": "Demo", "date": "2026-03-04", "start_time": "10:00"}},
                 "Booked.",
             ],
@@ -509,6 +511,9 @@ def test_trajectory_chat_approval_allows_second_call() -> None:
 
         first = agent.run("book a demo on 2026-03-04 at 10:00")
         assert first.tool_calls[0]["ok"] is False
+        # The refusal is ours: no reply is produced and it is not described.
+        assert first.stopped_reason == "tool_error"
+        assert first.output == ""
 
         second = agent.run("yes, confirm the booking")
         assert second.tool_calls[0]["ok"] is True, second.tool_calls
@@ -691,6 +696,50 @@ def test_outcomes_against_real_model() -> None:
     for note in skipped:
         print(f"    (skipped {note})")
     assert not failures, "\n".join(failures)
+
+
+def test_booking_title_puts_customer_name_after_reason() -> None:
+    from agent.actions.calendar import booking_title
+    from agent.context import TurnContext, reset_turn_context, set_turn_context
+    from agent.customers import CustomerStore
+
+    assert (
+        booking_title("Product demo - espresso machine", "Taylor Torres")
+        == "Product demo - espresso machine - Taylor Torres"
+    )
+    assert (
+        booking_title("Product demo - Taylor Torres", "Taylor Torres")
+        == "Product demo - Taylor Torres"
+    )
+
+    with temp_dir() as tmp:
+        settings = make_settings(Path(tmp))
+        customers = CustomerStore(settings.db_path)
+        customers.upsert(
+            channel="email",
+            external_id="meropstestcase001@test.com",
+            first_name="Taylor",
+            last_name="Torres",
+        )
+        registry = build_registry(settings, build_clients(settings), customers)
+        token = set_turn_context(
+            TurnContext(channel="email", external_id="meropstestcase001@test.com")
+        )
+        try:
+            create = registry.get("create_booking")
+            assert create is not None
+            booked = create.fn(
+                title="Product demo - espresso machine",
+                date="2026-03-04",
+                start_time="14:00",
+                duration_minutes=30,
+                attendee_email="meropstestcase001@test.com",
+            )
+            assert booked["ok"] is True, booked
+            assert booked["title"] == "Product demo - espresso machine - Taylor Torres"
+        finally:
+            reset_turn_context(token)
+            customers.close()
 
 
 # ---------------------------------------------------------------------------

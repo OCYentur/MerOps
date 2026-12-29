@@ -5,8 +5,10 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 from typing import Any
 
-from ..clients import Clients
+from ..clients import Clients, require_live_backend
 from ..config import Settings
+from ..context import get_turn_context
+from ..customers import CustomerStore, split_display_name
 from ..timeutil import parse_when
 from ..tools import ToolRegistry
 
@@ -37,8 +39,40 @@ def _slots(start: datetime, end: datetime, duration: int, busy: list[dict[str, A
     return free
 
 
+def _current_customer_name(customers: CustomerStore | None) -> str:
+    """The full name of the customer for the turn in progress, if known."""
+    context = get_turn_context()
+    if customers is not None and context.is_known:
+        customer = customers.find_by_identity(context.channel, context.external_id)
+        if customer is not None and customer.full_name:
+            return customer.full_name
+    if context.display_name:
+        first, last = split_display_name(context.display_name)
+        return " ".join(part for part in (first, last) if part)
+    return ""
+
+
+def booking_title(reason: str, customer_name: str) -> str:
+    """Put the customer's full name after the booking reason.
+
+    ``"Product demo - espresso machine"`` + ``"Taylor Torres"`` becomes
+    ``"Product demo - espresso machine - Taylor Torres"``.  If the reason
+    already contains the name, it is left untouched.
+    """
+    clean_reason = " ".join((reason or "").split())
+    clean_name = " ".join((customer_name or "").split())
+    if not clean_name:
+        return clean_reason
+    if clean_name.casefold() in clean_reason.casefold():
+        return clean_reason
+    return f"{clean_reason} - {clean_name}" if clean_reason else clean_name
+
+
 def register_calendar_tools(
-    registry: ToolRegistry, clients: Clients, settings: Settings
+    registry: ToolRegistry,
+    clients: Clients,
+    settings: Settings,
+    customers: CustomerStore | None = None,
 ) -> ToolRegistry:
     calendar = clients.calendar
     default_tz = settings.google_calendar_timezone or settings.timezone
@@ -56,6 +90,14 @@ def register_calendar_tools(
         window and a list of free slots of `duration_minutes` each. Dates are
         YYYY-MM-DD and times are HH:MM in 24-hour clock.
         """
+        # A free slot that is only free in a local file is worse than no
+        # answer: the customer would be told a time that was never free.
+        require_live_backend(
+            clients,
+            settings,
+            kind="Google Calendar",
+            backend=clients.calendar_backend,
+        )
         tz = timezone or default_tz
         start = parse_when(date, start_time, tz)
         end = parse_when(date, end_time, tz)
@@ -96,6 +138,13 @@ def register_calendar_tools(
         duration = max(15, min(int(duration_minutes), 480))
         end = start + timedelta(minutes=duration)
 
+        require_live_backend(
+            clients,
+            settings,
+            kind="Google Calendar",
+            backend=clients.calendar_backend,
+        )
+
         status = calendar.free_busy(start, end, tz)
         if status.get("busy"):
             return {
@@ -105,9 +154,10 @@ def register_calendar_tools(
                 "busy": status.get("busy", []),
             }
 
+        effective_title = booking_title(title, _current_customer_name(customers))
         attendees = [attendee_email] if attendee_email else []
         event = calendar.create_event(
-            title,
+            effective_title,
             start,
             end,
             attendees=attendees,
@@ -117,7 +167,7 @@ def register_calendar_tools(
         return {
             "ok": True,
             "event_id": event.get("id"),
-            "title": event.get("summary", title),
+            "title": event.get("summary", effective_title),
             "start": event.get("start") or start.isoformat(),
             "end": event.get("end") or end.isoformat(),
             "timezone": tz,
@@ -133,6 +183,12 @@ def register_calendar_tools(
         """
         if not event_id.strip():
             raise ValueError("event_id is required")
+        require_live_backend(
+            clients,
+            settings,
+            kind="Google Calendar",
+            backend=clients.calendar_backend,
+        )
         result = calendar.delete_event(event_id.strip())
         return {"ok": True, "cancelled": result.get("deleted", True), "event_id": event_id}
 
@@ -164,7 +220,7 @@ def register_calendar_tools(
         {
             "type": "object",
             "properties": {
-                "title": {"type": "string", "description": "Title of the booking, e.g. 'Product demo - espresso machine'.", "minLength": 1, "maxLength": 200},
+                "title": {"type": "string", "description": "Booking reason/title, e.g. 'Product demo - espresso machine'. The customer's first and last name is appended after the reason automatically.", "minLength": 1, "maxLength": 200},
                 "date": {"type": "string", "description": "The date of the booking, YYYY-MM-DD.", "minLength": 8, "maxLength": 10},
                 "start_time": {"type": "string", "description": "Start time, HH:MM 24-hour.", "minLength": 4, "maxLength": 5},
                 "duration_minutes": {"type": "integer", "description": "Duration in minutes.", "minimum": 15, "maximum": 480, "default": 30},

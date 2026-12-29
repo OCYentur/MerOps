@@ -17,6 +17,40 @@ from .integrations.google_calendar import CalendarClient, RealCalendarClient, St
 from .integrations.google_oauth import GoogleAuth
 
 
+class BackendUnavailable(RuntimeError):
+    """The real system is not connected, so the call cannot be trusted.
+
+    The stub backend exists so the agent can be developed offline. It is
+    not a calendar and it is not a mailbox: a booking written to it is a
+    booking that never happened. So a customer-facing call that needs the
+    real system raises this instead of quietly using the stub.
+    """
+
+
+def require_live_backend(
+    clients: Clients,
+    settings: Settings,
+    *,
+    kind: str,
+    backend: str,
+) -> None:
+    """Raise :class:`BackendUnavailable` when the real system is not linked.
+
+    ``settings.allow_stub_backend`` turns the check off, which is what the
+    local development setup and the tests use.
+    """
+    if settings.allow_stub_backend:
+        return
+    if backend in {"google", "gmail"}:
+        return
+    raise BackendUnavailable(
+        f"{kind} is not connected: the agent is running on the local stub backend, "
+        f"so nothing would reach {kind} for real. "
+        f"Link the account with 'python -m agent.main auth-google' "
+        f"(credentials are read from {settings.google_token_path})."
+    )
+
+
 @dataclass
 class Clients:
     catalog: CatalogStore

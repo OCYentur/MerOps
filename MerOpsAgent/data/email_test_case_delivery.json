@@ -1,0 +1,811 @@
+{
+  "run_id": "20261229T162926Z-ac41e3c9",
+  "completed_at": "2026-12-29T16:31:00.607808+00:00",
+  "transport": "imap",
+  "support_email": "clawmain3004@gmail.com",
+  "total": 100,
+  "succeeded": 100,
+  "failed": 0,
+  "results": [
+    {
+      "id": "meropstestcase001",
+      "email": "meropstestcase001@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Meridian Espresso Machine E2 Pro",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 37] (Success)"
+    },
+    {
+      "id": "meropstestcase002",
+      "email": "meropstestcase002@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Service Plan - Coffee (12 months) vs Onboarding Workshop (half day)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 38] (Success)"
+    },
+    {
+      "id": "meropstestcase003",
+      "email": "meropstestcase003@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Maintenance Visit (single)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 39] (Success)"
+    },
+    {
+      "id": "meropstestcase004",
+      "email": "meropstestcase004@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Meridian Espresso Machine E1 vs Meridian Filter Coffee Brewer B1",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 40] (Success)"
+    },
+    {
+      "id": "meropstestcase005",
+      "email": "meropstestcase005@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Burr Grinder G5",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 41] (Success)"
+    },
+    {
+      "id": "meropstestcase006",
+      "email": "meropstestcase006@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Onboarding Workshop (half day) vs Maintenance Visit (single)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 42] (Success)"
+    },
+    {
+      "id": "meropstestcase007",
+      "email": "meropstestcase007@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Meridian Filter Coffee Brewer B1",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 43] (Success)"
+    },
+    {
+      "id": "meropstestcase008",
+      "email": "meropstestcase008@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Scale & Timer S1 vs Milk Pitcher & Tamper Kit",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 44] (Success)"
+    },
+    {
+      "id": "meropstestcase009",
+      "email": "meropstestcase009@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Hand Grinder H2",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 45] (Success)"
+    },
+    {
+      "id": "meropstestcase010",
+      "email": "meropstestcase010@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Onboarding Workshop (half day)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 46] (Success)"
+    },
+    {
+      "id": "meropstestcase011",
+      "email": "meropstestcase011@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Service Plan - Coffee (12 months) vs Maintenance Visit (single)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 47] (Success)"
+    },
+    {
+      "id": "meropstestcase012",
+      "email": "meropstestcase012@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Burr Grinder G5 vs Hand Grinder H2",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 48] (Success)"
+    },
+    {
+      "id": "meropstestcase013",
+      "email": "meropstestcase013@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Scale & Timer S1",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 49] (Success)"
+    },
+    {
+      "id": "meropstestcase014",
+      "email": "meropstestcase014@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Service Plan - Coffee (12 months)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 50] (Success)"
+    },
+    {
+      "id": "meropstestcase015",
+      "email": "meropstestcase015@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Milk Pitcher & Tamper Kit",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 51] (Success)"
+    },
+    {
+      "id": "meropstestcase016",
+      "email": "meropstestcase016@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Desk Speaker Pair D3 vs Conference Microphone M2",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 52] (Success)"
+    },
+    {
+      "id": "meropstestcase017",
+      "email": "meropstestcase017@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Maintenance Visit (single)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 53] (Success)"
+    },
+    {
+      "id": "meropstestcase018",
+      "email": "meropstestcase018@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Meridian Espresso Machine E1 vs Meridian Espresso Machine E2 Pro",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 54] (Success)"
+    },
+    {
+      "id": "meropstestcase019",
+      "email": "meropstestcase019@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Desk Speaker Pair D3",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 55] (Success)"
+    },
+    {
+      "id": "meropstestcase020",
+      "email": "meropstestcase020@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Meridian Espresso Machine E2 Pro vs Meridian Filter Coffee Brewer B1",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 56] (Success)"
+    },
+    {
+      "id": "meropstestcase021",
+      "email": "meropstestcase021@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Desk Speaker Pair D3",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 57] (Success)"
+    },
+    {
+      "id": "meropstestcase022",
+      "email": "meropstestcase022@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Meridian Espresso Machine E1",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 58] (Success)"
+    },
+    {
+      "id": "meropstestcase023",
+      "email": "meropstestcase023@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Desk Speaker Pair D3 vs Conference Microphone M2",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 59] (Success)"
+    },
+    {
+      "id": "meropstestcase024",
+      "email": "meropstestcase024@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Hand Grinder H2",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 60] (Success)"
+    },
+    {
+      "id": "meropstestcase025",
+      "email": "meropstestcase025@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Meridian Filter Coffee Brewer B1",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 61] (Success)"
+    },
+    {
+      "id": "meropstestcase026",
+      "email": "meropstestcase026@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Conference Microphone M2",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 62] (Success)"
+    },
+    {
+      "id": "meropstestcase027",
+      "email": "meropstestcase027@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Meridian Espresso Machine E2 Pro",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 63] (Success)"
+    },
+    {
+      "id": "meropstestcase028",
+      "email": "meropstestcase028@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Onboarding Workshop (half day)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 64] (Success)"
+    },
+    {
+      "id": "meropstestcase029",
+      "email": "meropstestcase029@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Meridian Filter Coffee Brewer B1",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 65] (Success)"
+    },
+    {
+      "id": "meropstestcase030",
+      "email": "meropstestcase030@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Service Plan - Coffee (12 months) vs Maintenance Visit (single)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 66] (Success)"
+    },
+    {
+      "id": "meropstestcase031",
+      "email": "meropstestcase031@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Scale & Timer S1",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 67] (Success)"
+    },
+    {
+      "id": "meropstestcase032",
+      "email": "meropstestcase032@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Milk Pitcher & Tamper Kit",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 68] (Success)"
+    },
+    {
+      "id": "meropstestcase033",
+      "email": "meropstestcase033@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Service Plan - Coffee (12 months) vs Onboarding Workshop (half day)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 69] (Success)"
+    },
+    {
+      "id": "meropstestcase034",
+      "email": "meropstestcase034@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Service Plan - Coffee (12 months)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 70] (Success)"
+    },
+    {
+      "id": "meropstestcase035",
+      "email": "meropstestcase035@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Meridian Espresso Machine E1",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 71] (Success)"
+    },
+    {
+      "id": "meropstestcase036",
+      "email": "meropstestcase036@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Meridian Espresso Machine E2 Pro vs Meridian Filter Coffee Brewer B1",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 72] (Success)"
+    },
+    {
+      "id": "meropstestcase037",
+      "email": "meropstestcase037@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Scale & Timer S1 vs Milk Pitcher & Tamper Kit",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 73] (Success)"
+    },
+    {
+      "id": "meropstestcase038",
+      "email": "meropstestcase038@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Burr Grinder G5",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 74] (Success)"
+    },
+    {
+      "id": "meropstestcase039",
+      "email": "meropstestcase039@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Meridian Espresso Machine E1",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 75] (Success)"
+    },
+    {
+      "id": "meropstestcase040",
+      "email": "meropstestcase040@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Conference Microphone M2",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 76] (Success)"
+    },
+    {
+      "id": "meropstestcase041",
+      "email": "meropstestcase041@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Meridian Espresso Machine E1 vs Meridian Filter Coffee Brewer B1",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 77] (Success)"
+    },
+    {
+      "id": "meropstestcase042",
+      "email": "meropstestcase042@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Meridian Espresso Machine E1 vs Meridian Espresso Machine E2 Pro",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 78] (Success)"
+    },
+    {
+      "id": "meropstestcase043",
+      "email": "meropstestcase043@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Service Plan - Coffee (12 months)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 79] (Success)"
+    },
+    {
+      "id": "meropstestcase044",
+      "email": "meropstestcase044@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Milk Pitcher & Tamper Kit",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 80] (Success)"
+    },
+    {
+      "id": "meropstestcase045",
+      "email": "meropstestcase045@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Scale & Timer S1",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 81] (Success)"
+    },
+    {
+      "id": "meropstestcase046",
+      "email": "meropstestcase046@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Conference Microphone M2",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 82] (Success)"
+    },
+    {
+      "id": "meropstestcase047",
+      "email": "meropstestcase047@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Burr Grinder G5",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 83] (Success)"
+    },
+    {
+      "id": "meropstestcase048",
+      "email": "meropstestcase048@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Maintenance Visit (single)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 84] (Success)"
+    },
+    {
+      "id": "meropstestcase049",
+      "email": "meropstestcase049@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Onboarding Workshop (half day)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 85] (Success)"
+    },
+    {
+      "id": "meropstestcase050",
+      "email": "meropstestcase050@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Burr Grinder G5 vs Hand Grinder H2",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 86] (Success)"
+    },
+    {
+      "id": "meropstestcase051",
+      "email": "meropstestcase051@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Onboarding Workshop (half day) vs Maintenance Visit (single)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 87] (Success)"
+    },
+    {
+      "id": "meropstestcase052",
+      "email": "meropstestcase052@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Service Plan - Coffee (12 months)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 88] (Success)"
+    },
+    {
+      "id": "meropstestcase053",
+      "email": "meropstestcase053@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Maintenance Visit (single)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 89] (Success)"
+    },
+    {
+      "id": "meropstestcase054",
+      "email": "meropstestcase054@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Hand Grinder H2",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 90] (Success)"
+    },
+    {
+      "id": "meropstestcase055",
+      "email": "meropstestcase055@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Hand Grinder H2",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 91] (Success)"
+    },
+    {
+      "id": "meropstestcase056",
+      "email": "meropstestcase056@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Desk Speaker Pair D3",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 92] (Success)"
+    },
+    {
+      "id": "meropstestcase057",
+      "email": "meropstestcase057@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Milk Pitcher & Tamper Kit",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 93] (Success)"
+    },
+    {
+      "id": "meropstestcase058",
+      "email": "meropstestcase058@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Desk Speaker Pair D3",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 94] (Success)"
+    },
+    {
+      "id": "meropstestcase059",
+      "email": "meropstestcase059@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Burr Grinder G5",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 95] (Success)"
+    },
+    {
+      "id": "meropstestcase060",
+      "email": "meropstestcase060@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Meridian Filter Coffee Brewer B1",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 96] (Success)"
+    },
+    {
+      "id": "meropstestcase061",
+      "email": "meropstestcase061@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Onboarding Workshop (half day)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 97] (Success)"
+    },
+    {
+      "id": "meropstestcase062",
+      "email": "meropstestcase062@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Service Plan - Coffee (12 months) vs Maintenance Visit (single)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 98] (Success)"
+    },
+    {
+      "id": "meropstestcase063",
+      "email": "meropstestcase063@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Meridian Espresso Machine E2 Pro",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 99] (Success)"
+    },
+    {
+      "id": "meropstestcase064",
+      "email": "meropstestcase064@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Meridian Espresso Machine E2 Pro vs Meridian Filter Coffee Brewer B1",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 100] (Success)"
+    },
+    {
+      "id": "meropstestcase065",
+      "email": "meropstestcase065@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Onboarding Workshop (half day)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 101] (Success)"
+    },
+    {
+      "id": "meropstestcase066",
+      "email": "meropstestcase066@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Meridian Espresso Machine E1",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 102] (Success)"
+    },
+    {
+      "id": "meropstestcase067",
+      "email": "meropstestcase067@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Conference Microphone M2",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 103] (Success)"
+    },
+    {
+      "id": "meropstestcase068",
+      "email": "meropstestcase068@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Scale & Timer S1",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 104] (Success)"
+    },
+    {
+      "id": "meropstestcase069",
+      "email": "meropstestcase069@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Meridian Espresso Machine E2 Pro",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 105] (Success)"
+    },
+    {
+      "id": "meropstestcase070",
+      "email": "meropstestcase070@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Scale & Timer S1",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 106] (Success)"
+    },
+    {
+      "id": "meropstestcase071",
+      "email": "meropstestcase071@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Scale & Timer S1 vs Milk Pitcher & Tamper Kit",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 107] (Success)"
+    },
+    {
+      "id": "meropstestcase072",
+      "email": "meropstestcase072@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Meridian Espresso Machine E1",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 108] (Success)"
+    },
+    {
+      "id": "meropstestcase073",
+      "email": "meropstestcase073@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Service Plan - Coffee (12 months) vs Onboarding Workshop (half day)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 109] (Success)"
+    },
+    {
+      "id": "meropstestcase074",
+      "email": "meropstestcase074@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Meridian Espresso Machine E1 vs Meridian Filter Coffee Brewer B1",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 110] (Success)"
+    },
+    {
+      "id": "meropstestcase075",
+      "email": "meropstestcase075@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Onboarding Workshop (half day)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 111] (Success)"
+    },
+    {
+      "id": "meropstestcase076",
+      "email": "meropstestcase076@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Meridian Espresso Machine E1",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 112] (Success)"
+    },
+    {
+      "id": "meropstestcase077",
+      "email": "meropstestcase077@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Conference Microphone M2",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 113] (Success)"
+    },
+    {
+      "id": "meropstestcase078",
+      "email": "meropstestcase078@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Meridian Espresso Machine E1 vs Meridian Espresso Machine E2 Pro",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 114] (Success)"
+    },
+    {
+      "id": "meropstestcase079",
+      "email": "meropstestcase079@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Service Plan - Coffee (12 months)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 115] (Success)"
+    },
+    {
+      "id": "meropstestcase080",
+      "email": "meropstestcase080@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Hand Grinder H2",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 116] (Success)"
+    },
+    {
+      "id": "meropstestcase081",
+      "email": "meropstestcase081@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Burr Grinder G5 vs Hand Grinder H2",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 117] (Success)"
+    },
+    {
+      "id": "meropstestcase082",
+      "email": "meropstestcase082@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Meridian Espresso Machine E2 Pro",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 118] (Success)"
+    },
+    {
+      "id": "meropstestcase083",
+      "email": "meropstestcase083@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Hand Grinder H2",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 119] (Success)"
+    },
+    {
+      "id": "meropstestcase084",
+      "email": "meropstestcase084@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Onboarding Workshop (half day) vs Maintenance Visit (single)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 120] (Success)"
+    },
+    {
+      "id": "meropstestcase085",
+      "email": "meropstestcase085@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Desk Speaker Pair D3",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 121] (Success)"
+    },
+    {
+      "id": "meropstestcase086",
+      "email": "meropstestcase086@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Desk Speaker Pair D3",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 122] (Success)"
+    },
+    {
+      "id": "meropstestcase087",
+      "email": "meropstestcase087@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Desk Speaker Pair D3 vs Conference Microphone M2",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 123] (Success)"
+    },
+    {
+      "id": "meropstestcase088",
+      "email": "meropstestcase088@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Maintenance Visit (single)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 124] (Success)"
+    },
+    {
+      "id": "meropstestcase089",
+      "email": "meropstestcase089@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Meridian Filter Coffee Brewer B1",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 125] (Success)"
+    },
+    {
+      "id": "meropstestcase090",
+      "email": "meropstestcase090@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Burr Grinder G5 vs Hand Grinder H2",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 126] (Success)"
+    },
+    {
+      "id": "meropstestcase091",
+      "email": "meropstestcase091@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Meridian Espresso Machine E2 Pro vs Meridian Filter Coffee Brewer B1",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 127] (Success)"
+    },
+    {
+      "id": "meropstestcase092",
+      "email": "meropstestcase092@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Desk Speaker Pair D3 vs Conference Microphone M2",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 128] (Success)"
+    },
+    {
+      "id": "meropstestcase093",
+      "email": "meropstestcase093@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Conference Microphone M2",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 129] (Success)"
+    },
+    {
+      "id": "meropstestcase094",
+      "email": "meropstestcase094@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Milk Pitcher & Tamper Kit",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 130] (Success)"
+    },
+    {
+      "id": "meropstestcase095",
+      "email": "meropstestcase095@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Service Plan - Coffee (12 months) vs Onboarding Workshop (half day)",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 131] (Success)"
+    },
+    {
+      "id": "meropstestcase096",
+      "email": "meropstestcase096@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Burr Grinder G5",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 132] (Success)"
+    },
+    {
+      "id": "meropstestcase097",
+      "email": "meropstestcase097@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Price inquiry: Burr Grinder G5",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 133] (Success)"
+    },
+    {
+      "id": "meropstestcase098",
+      "email": "meropstestcase098@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product overview request: Milk Pitcher & Tamper Kit",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 134] (Success)"
+    },
+    {
+      "id": "meropstestcase099",
+      "email": "meropstestcase099@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Meridian Espresso Machine E1 vs Meridian Filter Coffee Brewer B1",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 135] (Success)"
+    },
+    {
+      "id": "meropstestcase100",
+      "email": "meropstestcase100@test.com",
+      "to": "clawmain3004@gmail.com",
+      "subject": "Product comparison: Meridian Espresso Machine E1 vs Meridian Espresso Machine E2 Pro",
+      "status": "appended",
+      "server_response": "[APPENDUID 1 136] (Success)"
+    }
+  ]
+}

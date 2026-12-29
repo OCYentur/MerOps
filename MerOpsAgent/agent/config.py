@@ -27,6 +27,25 @@ def _load_dotenv(path: Path | None = None) -> None:
         os.environ.setdefault(key, value)
 
 
+def dotenv_value(key: str, path: Path | None = None) -> str:
+    """Read one key straight from ``.env``, ignoring the process environment.
+
+    ``_load_dotenv`` uses ``setdefault`` so a variable exported in the shell
+    wins over the file. Diagnostics use this to spot that case.
+    """
+    path = path or (PROJECT_ROOT / ".env")
+    if not path.exists():
+        return ""
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key_in_line, _, value = line.partition("=")
+        if key_in_line.strip() == key:
+            return value.strip().strip('"').strip("'")
+    return ""
+
+
 def env(key: str, default: str = "") -> str:
     return os.environ.get(key, default)
 
@@ -106,10 +125,19 @@ class Settings:
     google_token_path: Path = PROJECT_ROOT / "data" / "google_token.json"
     google_client_id: str = ""
     google_client_secret: str = ""
+    # Loopback redirect used by `auth-google`. Must be a localhost URL; a
+    # "Desktop app" OAuth client accepts any port, a "Web application" client
+    # needs this exact URI registered as an Authorized redirect URI.
+    google_redirect_uri: str = "http://localhost:8765/"
     google_calendar_id: str = "primary"
     google_calendar_timezone: str = "UTC"
     gmail_send_as: str = "me"
     gmail_signature: str = ""
+    # When False (the default) a booking or an email that needs Google runs
+    # only if the account is really linked. The stub backend is for local
+    # development, where a "booking" in a local file must not be reported to
+    # a customer as a real appointment.
+    allow_stub_backend: bool = False
 
     # Web channel
     web_host: str = "127.0.0.1"
@@ -161,10 +189,12 @@ def load_settings() -> Settings:
         google_token_path=env_path("GOOGLE_TOKEN_PATH", "data/google_token.json"),
         google_client_id=env("GOOGLE_CLIENT_ID"),
         google_client_secret=env("GOOGLE_CLIENT_SECRET"),
+        google_redirect_uri=env("GOOGLE_REDIRECT_URI", "http://localhost:8765/"),
         google_calendar_id=env("GOOGLE_CALENDAR_ID", "primary"),
         google_calendar_timezone=env("GOOGLE_CALENDAR_TIMEZONE", "UTC"),
         gmail_send_as=env("GMAIL_SEND_AS", "me"),
         gmail_signature=env("GMAIL_SIGNATURE"),
+        allow_stub_backend=env_bool("AGENT_ALLOW_STUB_BACKEND", False),
         web_host=env("WEB_HOST", "127.0.0.1"),
         web_port=env_int("WEB_PORT", 8080),
         web_api_key=env("WEB_API_KEY"),

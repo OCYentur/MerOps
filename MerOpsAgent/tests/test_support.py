@@ -325,7 +325,7 @@ def test_the_channel_turns_a_crash_into_a_failed_turn() -> None:
 
         assert turn.ok is False
         # The user gets a human explanation, never the traceback.
-        assert "went wrong" in turn.output
+        assert "not able to finish" in turn.output
         assert "ZeroDivisionError" not in turn.output
         # The operator gets exactly one mail.
         assert len(sender.sent) == 1

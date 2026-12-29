@@ -26,7 +26,7 @@ def build_registry(
     registry = ToolRegistry()
     register_builtin_tools(registry, settings)
     register_catalog_tools(registry, clients, settings)
-    register_calendar_tools(registry, clients, settings)
+    register_calendar_tools(registry, clients, settings, customers)
     register_gmail_tools(registry, clients, settings)
     register_customer_tools(registry, customers)
     return registry

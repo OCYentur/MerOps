@@ -13,8 +13,18 @@ from typing import Any, Callable, Sequence
 from .context import get_turn_context
 from .llm import LLMError, LLMReply
 from .prompts import build_system_prompt
-from .support import AGENT_ERROR, MODEL_ERROR, SupportNotifier
+from .support import AGENT_ERROR, MODEL_ERROR, REPLY_BLOCKED, TOOL_ERROR, SupportNotifier
+from .toolfailures import (
+    BUSINESS,
+    DECLINED,
+    INTERNAL,
+    PENDING,
+    REPAIRABLE,
+    ToolFailure,
+    classify,
+)
 from .tools import Tool, ToolCall, ToolEnvelope, ToolRegistry
+from .validation import find_leak
 
 Tracer = Callable[[str, dict[str, Any]], None]
 
@@ -40,6 +50,9 @@ class AgentResult:
     stopped_reason: str = "completed"
     error: str = ""
     usage: dict[str, Any] = field(default_factory=dict)
+    # Failures that were our fault, not the customer's. When this list is
+    # not empty the reply is withheld and support has been notified.
+    internal_failures: list[dict[str, Any]] = field(default_factory=list)
 
     @property
     def tools_used(self) -> list[str]:
@@ -91,7 +104,7 @@ class Agent:
         *,
         system_prompt: str | None = None,
         config: AgentConfig | None = None,
-        confirm_fn: Callable[[Tool, dict[str, Any], str], bool] | None = None,
+        confirm_fn: Callable[[Tool, dict[str, Any], str], Any] | None = None,
         tracer: Tracer | None = None,
         notifier: SupportNotifier | None = None,
     ) -> None:
@@ -169,11 +182,21 @@ class Agent:
             return True, ""
         if self.confirm_fn is not None:
             try:
-                if self.confirm_fn(tool, args, self._current_user_text):
-                    return True, ""
-                return False, "the user declined this action"
+                outcome = self.confirm_fn(tool, args, self._current_user_text)
             except Exception as exc:  # noqa: BLE001
                 return False, f"approval handler failed: {exc}"
+            # The handler may return a plain bool or a (approved, reason)
+            # pair. The reason matters: it decides whether the refusal is
+            # ours to hide (an approval) or the agent overreaching.
+            if isinstance(outcome, tuple):
+                approved = bool(outcome[0])
+                reason = str(outcome[1]) if len(outcome) > 1 else ""
+            else:
+                approved = bool(outcome)
+                reason = ""
+            if approved:
+                return True, ""
+            return False, reason or "the user declined this action"
         if self.config.require_approval:
             return (
                 False,
@@ -230,6 +253,23 @@ class Agent:
                     result.stopped_reason = "completed"
                     if not result.output:
                         result.error = "the model returned an empty answer"
+                    else:
+                        # The model may describe our own machinery in a reply
+                        # the customer would read. It never gets that far.
+                        leak = find_leak(result.output)
+                        if leak:
+                            result.output = ""
+                            result.stopped_reason = "blocked_reply"
+                            result.error = (
+                                f"the reply mentioned {leak!r} and was withheld"
+                            )
+                            # The same wording as the channel's report, so
+                            # one failure means one mail.
+                            self._report_text(
+                                result.error,
+                                category=REPLY_BLOCKED,
+                                detail=self._where(),
+                            )
                     messages.append({"role": "assistant", "content": reply.output})
                     break
 
@@ -244,6 +284,7 @@ class Agent:
                 ]
                 messages.append(assistant_message)
 
+                blocked: ToolFailure | None = None
                 for call in reply.tool_calls:
                     envelope = self._execute(call, step)
                     result.tool_calls.append(
@@ -264,6 +305,41 @@ class Agent:
                             "content": _stringify(envelope.to_observation()),
                         }
                     )
+
+                    if envelope.ok:
+                        continue
+
+                    failure = classify(call.name, envelope.error)
+                    if failure is None or failure.kind == REPAIRABLE or failure.kind == BUSINESS:
+                        # Repairable or the customer's business: the model
+                        # sees the error and carries on.
+                        continue
+
+                    # Ours, or waiting for a human. Either way the turn stops
+                    # here: no further side effects and no reply.
+                    blocked = failure
+                    if failure.kind == INTERNAL:
+                        result.internal_failures.append(failure.as_dict())
+                    break
+
+                if blocked is not None:
+                    result.output = ""
+                    result.error = blocked.describe()
+                    if blocked.kind == PENDING:
+                        # A human has to say yes. Nothing is broken, so
+                        # nobody is told - the channel shows the request.
+                        result.stopped_reason = "awaiting_approval"
+                    elif blocked.kind == DECLINED:
+                        # A human said no. A decision, not a fault.
+                        result.stopped_reason = "declined"
+                    else:
+                        result.stopped_reason = "tool_error"
+                        self._report_text(
+                            f"{blocked.category} failure in '{blocked.tool}': {blocked.error}",
+                            category=TOOL_ERROR,
+                            detail=self._where(),
+                        )
+                    break
             else:
                 result.stopped_reason = "max_steps"
                 result.error = (
@@ -297,6 +373,28 @@ class Agent:
             )
         except Exception:  # noqa: BLE001 - reporting must not break the run
             return False
+
+    def _report_text(self, text: str, *, category: str, detail: str = "") -> bool:
+        """Report a failure that is not an exception object. Never raises."""
+        if self.notifier is None:
+            return False
+        try:
+            return self.notifier.notify(
+                text,
+                category=category,
+                channel=get_turn_context().channel,
+                detail=detail,
+            )
+        except Exception:  # noqa: BLE001 - reporting must not break the run
+            return False
+
+    @staticmethod
+    def _where() -> str:
+        """Where the turn came from, for the support report."""
+        context = get_turn_context()
+        if not context.channel:
+            return ""
+        return f"channel={context.channel} customer={context.external_id}"
 
     # -- tool execution --------------------------------------------------
     def _execute(self, call: ToolCall, step: int) -> ToolEnvelope:

@@ -122,6 +122,51 @@ def _display_name(from_header: str) -> str:
     return " ".join(name.split())
 
 
+# Lines that start the quoted part of a reply.
+_QUOTE_SEPARATORS = (
+    "-----original message-----",
+    "________________________________",
+)
+
+
+def _new_text(body: str) -> str:
+    """The part of the mail the customer wrote, without the quoted thread.
+
+    A reply carries the previous exchange below a separator. That quoted
+    part contains the agent's own words - including, sometimes, "yes, book
+    it" - so it must never be used to decide whether a dangerous action
+    was requested. Only the lines above the quote are the customer's.
+    """
+    text = body or ""
+    lines = text.splitlines()
+    kept: list[str] = []
+
+    for index, line in enumerate(lines):
+        stripped = line.strip()
+        if stripped.startswith(">"):
+            continue
+        lowered = stripped.lower()
+        if any(lowered.startswith(marker) for marker in _QUOTE_SEPARATORS):
+            break
+        if lowered.startswith("on ") and lowered.endswith(" wrote:"):
+            break
+        if lowered.startswith("from:"):
+            # Outlook starts its quote with a From:/Sent:/To: block. Look
+            # ahead so a line that merely starts with "From:" is not cut.
+            following = [
+                (lines[offset] or "").strip().lower()
+                for offset in range(index + 1, min(index + 4, len(lines)))
+            ]
+            if any(item.startswith(("sent:", "to:", "subject:")) for item in following):
+                break
+        kept.append(line)
+
+    new_text = "\n".join(kept).strip()
+    # Never throw the whole message away: an unusual quoting style must not
+    # make the customer's request invisible.
+    return new_text or text.strip()
+
+
 class EmailChannel(Channel):
     """IMAP in, SMTP out."""
 
@@ -211,6 +256,10 @@ class EmailChannel(Channel):
         if subject and subject.lower() not in text.lower()[:200]:
             text = f"{subject}\n\n{body}"
 
+        # What the customer wrote in this mail, without the quoted thread.
+        # The model sees the whole mail; the approval decision uses this.
+        new_text = _new_text(body)
+
         # Automated senders cannot receive a reply. Answering a no-reply
         # address is noise, so do not even try.
         skip_reason = _no_reply_reason(sender_addr, subject, body)
@@ -247,6 +296,7 @@ class EmailChannel(Channel):
                         "subject": subject,
                         "from": sender,
                         "display_name": _display_name(sender),
+                        "new_text": new_text,
                     },
                 )
             )
